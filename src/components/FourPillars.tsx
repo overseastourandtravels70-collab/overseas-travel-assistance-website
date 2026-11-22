@@ -1,0 +1,184 @@
+import React from 'react';
+import { Reveal } from './Reveal.tsx';
+import { Compass, HeartPulse, Sparkles, Stethoscope, ArrowUpRight, Check } from 'lucide-react';
+
+interface FourPillarsProps {
+  onSelectPillar: (pillar: 'trekking' | 'medical' | 'wellness' | 'tourism') => void;
+  onOpenInquiry: (subject?: string) => void;
+}
+
+export const FourPillars: React.FC<FourPillarsProps> = ({
+  onSelectPillar,
+}) => {
+  const pillars = [
+    {
+      num: '01',
+      id: 'trekking' as const,
+      title: 'Himalayan Trekking',
+      tagline: 'Everest · Annapurna · Manaslu · Langtang · Mardi',
+      icon: Compass,
+      accentText: 'text-rose-600',
+      spanClass: 'lg:col-span-7',
+      surfaceClass: 'bg-slate-950 text-white border-slate-800',
+      mutedText: 'text-slate-300',
+      featureText: 'text-slate-200',
+      dividerClass: 'border-white/10',
+      buttonClass: 'bg-rose-600 hover:bg-rose-500 text-white',
+      description:
+        'Iconic and restricted Himalayan corridors managed with certified Sherpa guides, paced acclimatization schedules, and private teahouse logistics.',
+      features: [
+        'Everest Base Camp & Kala Patthar (5,545m)',
+        'Annapurna Circuit & Thorong La Pass (5,416m)',
+        'Restricted Manaslu Circuit wilderness expedition',
+        'Langtang Valley & sacred high-altitude glacial lakes',
+      ],
+      cta: 'Explore Trek Packages',
+    },
+    {
+      num: '02',
+      id: 'medical' as const,
+      title: 'Medical Altitude Support',
+      tagline: 'Pre-Travel Screening · Vitals Tracking · Telemedicine',
+      icon: Stethoscope,
+      accentText: 'text-emerald-600',
+      spanClass: 'lg:col-span-5',
+      surfaceClass: 'bg-[#F8FAFC] text-slate-950 border-slate-200',
+      mutedText: 'text-slate-600',
+      featureText: 'text-slate-700',
+      dividerClass: 'border-slate-200',
+      buttonClass: 'bg-slate-950 hover:bg-emerald-700 text-white',
+      description:
+        'Physician-supervised risk mitigation embedded into every climb: pre-departure tele-screening, twice-daily SpO2 monitoring, and 24/7 satellite oversight.',
+      features: [
+        '1-on-1 pre-departure clinical altitude assessment',
+        'Twice-daily pulse oximetry (SpO2) & vitals log',
+        'Expedition oxygen & Gamow hyperbaric protocols',
+        'Direct helicopter evacuation dispatch coordination',
+      ],
+      cta: 'Review Safety Protocols',
+    },
+    {
+      num: '03',
+      id: 'wellness' as const,
+      title: 'Himalayan Wellness Retreats',
+      tagline: 'Ayurveda · Tibetan Sound Baths · Prana Yoga',
+      icon: Sparkles,
+      accentText: 'text-amber-600',
+      spanClass: 'lg:col-span-5',
+      surfaceClass: 'bg-[#F8FAFC] text-slate-950 border-slate-200',
+      mutedText: 'text-slate-600',
+      featureText: 'text-slate-700',
+      dividerClass: 'border-slate-200',
+      buttonClass: 'bg-slate-950 hover:bg-amber-700 text-white',
+      description:
+        'Post-trek musculoskeletal recovery and standalone mountain sanctuaries blending Ayurvedic herbal therapies with Tibetan singing bowl resonance.',
+      features: [
+        'Abhyanga herbal oil therapy for knees & spine',
+        'Authentic Tibetan singing bowl sound baths',
+        'Pranayama breathwork & thermal hot springs',
+        'Organic Sattvic mountain cuisine',
+      ],
+      cta: 'Discover Wellness Retreats',
+    },
+    {
+      num: '04',
+      id: 'tourism' as const,
+      title: 'Medical Tourism Facilitation',
+      tagline: 'Accredited Hospitals · Executive Health · Elective Care',
+      icon: HeartPulse,
+      accentText: 'text-cyan-600',
+      spanClass: 'lg:col-span-7',
+      surfaceClass: 'bg-white text-slate-950 border-slate-200',
+      mutedText: 'text-slate-600',
+      featureText: 'text-slate-700',
+      dividerClass: 'border-slate-200',
+      buttonClass: 'bg-slate-950 hover:bg-cyan-700 text-white',
+      description:
+        'Transparent international patient facilitation in Kathmandu. Save 60%–80% on executive cardiac screens, dentistry, and vision care paired with peaceful Himalayan recovery.',
+      features: [
+        'Executive full-body & cardiology diagnostics',
+        'Cosmetic & restorative dental implants and crowns',
+        'Zeiss SMILE laser vision correction',
+        'VIP clinical concierge & zero waiting lists',
+      ],
+      cta: 'Explore Clinical Care',
+    },
+  ];
+
+  return (
+    <section id="pillars" className="py-20 sm:py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+            <div className="lg:col-span-7">
+              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-rose-600 mb-2">
+                04 / Integrated Architecture
+              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
+                More Than a Trekking Agency
+              </h2>
+            </div>
+            <p className="lg:col-span-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Four coordinated disciplines linking high-altitude adventure with clinical preparedness, restorative recovery, and Kathmandu patient facilitation.
+            </p>
+          </div>
+        </Reveal>
+
+        {/* Asymmetric 12-Column Bento Matrix */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {pillars.map((pillar, idx) => {
+            const Icon = pillar.icon;
+            return (
+              <Reveal key={pillar.id} delay={idx * 0.05} className={pillar.spanClass}>
+                <div
+                  className={`h-full p-7 sm:p-8 rounded-2xl border transition-colors duration-200 flex flex-col justify-between gap-7 ${pillar.surfaceClass}`}
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em]">
+                      <span className={pillar.accentText}>
+                        Pillar {pillar.num} · {pillar.tagline.split('·')[0].trim()}
+                      </span>
+                      <Icon className={`w-5 h-5 ${pillar.accentText}`} />
+                    </div>
+
+                    <div>
+                      <h3 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight">
+                        {pillar.title}
+                      </h3>
+                      <p className={`text-sm leading-relaxed mt-2.5 ${pillar.mutedText}`}>
+                        {pillar.description}
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                      {pillar.features.map((feature, i) => (
+                        <div key={i} className={`flex items-start gap-2 text-xs ${pillar.featureText}`}>
+                          <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                          <span>{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className={`pt-5 border-t ${pillar.dividerClass} flex items-center justify-between gap-4`}>
+                    <span className={`text-[11px] truncate ${pillar.mutedText}`}>
+                      {pillar.tagline}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onSelectPillar(pillar.id)}
+                      className={`shrink-0 py-2.5 px-4 rounded-lg text-xs font-bold uppercase tracking-[0.1em] inline-flex items-center gap-1.5 transition-colors duration-150 cursor-pointer ${pillar.buttonClass}`}
+                    >
+                      <span>{pillar.cta}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};

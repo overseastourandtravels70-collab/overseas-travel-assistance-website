@@ -1,0 +1,6 @@
+{
+  "name": "Overseas Travel Assistance",
+  "description": "Explore Nepal & Tibet with clinical confidence. Book Kailash Mansarovar Yatra, Everest Base Camp, Muktinath packages with 24/7 medical support & pure Jain food.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
