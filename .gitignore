@@ -10,3 +10,4 @@ coverage/
 public_html/
 *.zip
 public/*.zip
+.data/

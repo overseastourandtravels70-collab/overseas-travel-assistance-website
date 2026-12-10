@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Currency, Trek } from '../types.ts';
 import { MediaFrame } from './MediaFrame.tsx';
 import {
@@ -27,6 +27,32 @@ export const TrekModal: React.FC<TrekModalProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'itinerary' | 'altitude' | 'medical' | 'inclusions'>('itinerary');
   const [expandedDay, setExpandedDay] = useState<number>(1);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!trek) return;
+    lastTriggerRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const focusTimer = window.setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 20);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      lastTriggerRef.current?.focus();
+    };
+  }, [trek, onClose]);
 
   if (!trek) return null;
 
@@ -37,7 +63,15 @@ export const TrekModal: React.FC<TrekModalProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-fadeIn">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="trek-modal-title"
+      className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-fadeIn"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div className="relative w-full max-w-5xl bg-[#070B14] border border-white/15 rounded-2xl shadow-2xl overflow-hidden my-8 max-h-[90vh] flex flex-col text-white">
         {/* Modal Banner Header */}
         <div className="relative h-60 sm:h-72 shrink-0 overflow-hidden">
@@ -45,28 +79,29 @@ export const TrekModal: React.FC<TrekModalProps> = ({
           <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/65 to-transparent" />
 
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-lg bg-slate-900/85 hover:bg-slate-800 text-white backdrop-blur-md transition-colors cursor-pointer"
+            className="absolute top-4 right-4 min-w-[44px] min-h-[44px] rounded-lg bg-slate-900/90 hover:bg-slate-800 text-white backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close details"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
 
           <div className="absolute bottom-5 left-5 right-5 sm:left-8 sm:right-8">
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-amber-300 mb-2">
               <span>{trek.region} Region</span>
-              <span aria-hidden="true" className="text-slate-500">·</span>
+              <span aria-hidden="true" className="text-slate-400">·</span>
               <span className="text-slate-200">{trek.difficulty}</span>
               {trek.badge && (
                 <>
-                  <span aria-hidden="true" className="text-slate-500">·</span>
+                  <span aria-hidden="true" className="text-slate-400">·</span>
                   <span className="text-emerald-300">{trek.badge}</span>
                 </>
               )}
             </div>
 
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white font-display">
+            <h2 id="trek-modal-title" className="text-2xl sm:text-4xl font-extrabold text-white font-display">
               {trek.title}
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 font-medium mt-1">{trek.subtitle}</p>
@@ -74,7 +109,11 @@ export const TrekModal: React.FC<TrekModalProps> = ({
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-2 px-4 sm:px-8 bg-[#0C1322] border-b border-white/10 overflow-x-auto shrink-0">
+        <div
+          role="tablist"
+          aria-label="Expedition details sections"
+          className="flex items-center gap-2 px-4 sm:px-8 bg-[#0C1322] border-b border-white/10 overflow-x-auto shrink-0"
+        >
           {[
             { id: 'itinerary' as const, label: `Daily Itinerary (${trek.itinerary.length} Days)` },
             { id: 'altitude' as const, label: 'Elevation Profile' },
@@ -83,12 +122,16 @@ export const TrekModal: React.FC<TrekModalProps> = ({
           ].map((tab) => (
             <button
               key={tab.id}
+              id={`trek-tab-${tab.id}`}
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              aria-controls="trek-tabpanel"
               type="button"
               onClick={() => setActiveTab(tab.id)}
               className={`py-3.5 px-4 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === tab.id
                   ? 'border-rose-500 text-white'
-                  : 'border-transparent text-slate-400 hover:text-white'
+                  : 'border-transparent text-slate-300 hover:text-white'
               }`}
             >
               {tab.label}
@@ -97,7 +140,12 @@ export const TrekModal: React.FC<TrekModalProps> = ({
         </div>
 
         {/* Scrollable Body */}
-        <div className="p-4 sm:p-8 overflow-y-auto space-y-6 flex-1">
+        <div
+          id="trek-tabpanel"
+          role="tabpanel"
+          aria-labelledby={`trek-tab-${activeTab}`}
+          className="p-4 sm:p-8 overflow-y-auto space-y-6 flex-1"
+        >
           {activeTab === 'itinerary' && (
             <div className="space-y-4">
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
@@ -113,61 +161,65 @@ export const TrekModal: React.FC<TrekModalProps> = ({
                       key={dayNum}
                       className="rounded-xl bg-[#0C1322] border border-white/10 overflow-hidden"
                     >
-                      <button
-                        type="button"
-                        onClick={() => setExpandedDay(isExpanded ? 0 : dayNum)}
-                        className="w-full text-left p-4 flex items-center justify-between hover:bg-white/[0.03] cursor-pointer"
-                      >
-                        <div className="flex items-center gap-3">
-                          <span className="w-9 h-9 rounded-lg bg-slate-900 border border-white/10 text-amber-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">
-                            D{dayNum}
+                      <h3 className="m-0">
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          aria-controls={isExpanded ? `trek-day-panel-${dayNum}` : undefined}
+                          onClick={() => setExpandedDay(isExpanded ? 0 : dayNum)}
+                          className="w-full text-left p-4 flex items-center justify-between hover:bg-white/[0.03] cursor-pointer"
+                        >
+                          <span className="flex items-center gap-3">
+                            <span className="w-9 h-9 rounded-lg bg-slate-900 border border-white/10 text-amber-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">
+                              D{dayNum}
+                            </span>
+                            <span className="block">
+                              <span className="block text-sm font-bold text-white">{dayItem.title}</span>
+                              <span className="flex flex-wrap items-center gap-3 text-[11px] font-normal text-slate-300 mt-0.5 tabular-nums">
+                                {dayItem.altitude && (
+                                  <span className="text-cyan-300 font-medium">
+                                    Altitude: {dayItem.altitude.toLocaleString()}m
+                                  </span>
+                                )}
+                                {dayItem.distanceKm && (
+                                  <span>Distance: {dayItem.distanceKm} km</span>
+                                )}
+                                {dayItem.walkingHours && (
+                                  <span>Walking: {dayItem.walkingHours}</span>
+                                )}
+                              </span>
+                            </span>
                           </span>
-                          <div>
-                            <h4 className="text-sm font-bold text-white">{dayItem.title}</h4>
-                            <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400 mt-0.5 tabular-nums">
-                              {dayItem.altitude && (
-                                <span className="text-cyan-400 font-medium">
-                                  Altitude: {dayItem.altitude.toLocaleString()}m
-                                </span>
-                              )}
-                              {dayItem.distanceKm && (
-                                <span>Distance: {dayItem.distanceKm} km</span>
-                              )}
-                              {dayItem.walkingHours && (
-                                <span>Walking: {dayItem.walkingHours}</span>
-                              )}
-                            </div>
-                          </div>
-                        </div>
 
-                        <div className="shrink-0 ml-2 text-slate-400">
-                          {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                        </div>
-                      </button>
+                          <span className="shrink-0 ml-2 text-slate-300">
+                            {isExpanded ? <ChevronUp className="w-4 h-4" aria-hidden="true" /> : <ChevronDown className="w-4 h-4" aria-hidden="true" />}
+                          </span>
+                        </button>
+                      </h3>
 
                       {isExpanded && (
-                        <div className="px-4 pb-4 pt-2 border-t border-white/10 space-y-3">
+                        <div id={`trek-day-panel-${dayNum}`} className="px-4 pb-4 pt-2 border-t border-white/10 space-y-3">
                           <p className="text-xs text-slate-300 leading-relaxed">
                             {dayItem.description}
                           </p>
 
-                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] text-slate-400 pt-2 border-t border-white/10">
+                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] text-slate-300 pt-2 border-t border-white/10">
                             {dayItem.accommodation && (
                               <div>
-                                <strong className="text-slate-200">Lodging:</strong>{' '}
+                                <strong className="text-white">Lodging:</strong>{' '}
                                 {dayItem.accommodation}
                               </div>
                             )}
                             {dayItem.meals && (
                               <div>
-                                <strong className="text-slate-200">Meals:</strong> {dayItem.meals}
+                                <strong className="text-white">Meals:</strong> {dayItem.meals}
                               </div>
                             )}
                           </div>
 
                           {dayItem.medicalNote && (
                             <div className="p-3 rounded-lg bg-emerald-950/50 border border-emerald-700/40 text-emerald-200 text-xs flex items-start gap-2">
-                              <Stethoscope className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                              <Stethoscope className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                               <span>
                                 <strong>Physician Note:</strong> {dayItem.medicalNote}
                               </span>
@@ -185,10 +237,10 @@ export const TrekModal: React.FC<TrekModalProps> = ({
           {activeTab === 'altitude' && (
             <div className="space-y-6">
               <div className="p-5 rounded-xl bg-[#0C1322] border border-white/10">
-                <h4 className="text-sm font-bold text-white mb-1">
+                <h3 className="text-sm font-bold text-white mb-1">
                   Elevation Curve Across Expedition Days
-                </h4>
-                <p className="text-xs text-slate-400 mb-6">
+                </h3>
+                <p className="text-xs text-slate-300 mb-6">
                   Visualizes gradual ascent pacing. Bars above 4,000m trigger twice-daily SpO2 vitals logging.
                 </p>
 
@@ -246,31 +298,31 @@ export const TrekModal: React.FC<TrekModalProps> = ({
 
           {activeTab === 'medical' && (
             <div className="p-6 rounded-xl bg-[#0C1322] border border-white/10 space-y-5">
-              <div className="flex items-center gap-2 text-emerald-400 text-sm font-bold">
-                <ShieldCheck className="w-5 h-5" />
+              <h3 className="flex items-center gap-2 text-emerald-400 text-sm font-bold">
+                <ShieldCheck className="w-5 h-5" aria-hidden="true" />
                 <span>Clinical Governance for {trek.title}</span>
-              </div>
+              </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
                 Every trekking party operates under wilderness medicine protocols designed with Nepalese travel medicine specialists.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl bg-slate-950 border border-white/10 space-y-2">
-                  <h5 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                    <Stethoscope className="w-4 h-4 text-emerald-400" />
+                  <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                    <Stethoscope className="w-4 h-4 text-emerald-400" aria-hidden="true" />
                     <span>Pre-Trek Clinical Screen</span>
-                  </h5>
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                  </h4>
+                  <p className="text-xs text-slate-300 leading-relaxed">
                     1-on-1 telemedicine health profile check covering cardiopulmonary fitness and prophylactic pacing guidance.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-xl bg-slate-950 border border-white/10 space-y-2">
-                  <h5 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                    <HeartPulse className="w-4 h-4 text-rose-400" />
+                  <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                    <HeartPulse className="w-4 h-4 text-rose-400" aria-hidden="true" />
                     <span>On-Trail Vitals Protocol</span>
-                  </h5>
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                  </h4>
+                  <p className="text-xs text-slate-300 leading-relaxed">
                     Twice-daily blood oxygen (SpO2) and pulse measurement paired with Lake Louise AMS symptom checks.
                   </p>
                 </div>
@@ -281,10 +333,10 @@ export const TrekModal: React.FC<TrekModalProps> = ({
           {activeTab === 'inclusions' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="p-5 rounded-xl bg-[#0C1322] border border-white/10 space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-                  <Check className="w-4 h-4" />
+                <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                  <Check className="w-4 h-4" aria-hidden="true" />
                   <span>Included in Expedition</span>
-                </h4>
+                </h3>
                 <div className="space-y-2.5 text-xs text-slate-300">
                   {[
                     'Certified government-licensed English-speaking Sherpa Mountain Guide',
@@ -297,7 +349,7 @@ export const TrekModal: React.FC<TrekModalProps> = ({
                     'Post-trek Ayurvedic recovery & sound bath session',
                   ].map((item) => (
                     <div key={item} className="flex items-start gap-2">
-                      <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{item}</span>
                     </div>
                   ))}
@@ -305,11 +357,11 @@ export const TrekModal: React.FC<TrekModalProps> = ({
               </div>
 
               <div className="p-5 rounded-xl bg-[#0C1322] border border-white/10 space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
-                  <X className="w-4 h-4" />
+                <h3 className="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
+                  <X className="w-4 h-4" aria-hidden="true" />
                   <span>Excluded</span>
-                </h4>
-                <div className="space-y-2.5 text-xs text-slate-400">
+                </h3>
+                <div className="space-y-2.5 text-xs text-slate-300">
                   {[
                     'International flights to and from Kathmandu',
                     'Nepal entry tourist visa ($30 to $50 payable on arrival for non-SAARC)',
@@ -318,7 +370,7 @@ export const TrekModal: React.FC<TrekModalProps> = ({
                     'Hot showers, battery charging, and Wi-Fi on high mountain trails',
                   ].map((item) => (
                     <div key={item} className="flex items-start gap-2">
-                      <X className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                      <X className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{item}</span>
                     </div>
                   ))}
@@ -331,7 +383,7 @@ export const TrekModal: React.FC<TrekModalProps> = ({
         {/* Sticky Bottom Bar */}
         <div className="px-4 sm:px-8 py-4 bg-[#0C1322] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
           <div>
-            <span className="text-xs text-slate-400 block">Package Tariff</span>
+            <span className="text-xs text-slate-300 block">Package Tariff</span>
             <div className="flex items-baseline gap-2 tabular-nums">
               <span className="text-2xl font-bold text-white font-display">
                 ${trek.priceUSD.toLocaleString()} USD
@@ -351,13 +403,13 @@ export const TrekModal: React.FC<TrekModalProps> = ({
               onClick={() => onBookInquiry(trek)}
               className="flex-1 sm:flex-initial py-3 px-6 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
-              <Calendar className="w-4 h-4" />
+              <Calendar className="w-4 h-4" aria-hidden="true" />
               <span>Book Expedition</span>
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="py-3 px-5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold cursor-pointer"
+              className="py-3 px-5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold cursor-pointer"
             >
               Close
             </button>

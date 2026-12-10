@@ -1,7 +1,7 @@
 import { KailashPackage } from "../types.ts";
-import kailashDawnImg from "../assets/images/kailash_mansarovar_dawn_1795333824140.jpg";
-import langtangLakeImg from "../assets/images/langtang_glacial_lake_1795333823500.jpg";
-import kathmanduStupaImg from "../assets/images/kathmandu_heritage_stupa_1795333823857.jpg";
+import kailashDawnImg from "../assets/images/kailash_mansarovar_dawn_1795333824140.webp";
+import langtangLakeImg from "../assets/images/langtang_glacial_lake_1795333823500.webp";
+import kathmanduStupaImg from "../assets/images/kathmandu_heritage_stupa_1795333823857.webp";
 
 export const kailashPackages: KailashPackage[] = [
   {
@@ -179,7 +179,7 @@ export const kailashPackages: KailashPackage[] = [
     "duration": "8 Days / 7 Nights",
     "priceUSD": 1850,
     "featured": false,
-    "image": "/images/thorong-la-pass.jpg",
+    "image": "/images/thorong-la-pass.webp",
     "summary": "Get unobstructed direct holy Darshan of Mount Kailash and Lake Mansarovar from the Lapcha Syar Pass (5,133m) in remote Humla, Nepal. Zero Chinese visa, zero Tibet travel permit hassles, and 100% guaranteed departure.",
     "highlights": [
       "Unobstructed crystal-clear Darshan of sacred Mount Kailash & Lake Mansarovar from Nepal territory",

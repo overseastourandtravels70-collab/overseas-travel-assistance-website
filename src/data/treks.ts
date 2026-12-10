@@ -1,9 +1,9 @@
 import { Trek } from "../types.ts";
-import heroEverestImg from "../assets/images/hero_everest_ridge_1795333824806.jpg";
-import kailashDawnImg from "../assets/images/kailash_mansarovar_dawn_1795333824140.jpg";
-import langtangLakeImg from "../assets/images/langtang_glacial_lake_1795333823500.jpg";
-import kathmanduStupaImg from "../assets/images/kathmandu_heritage_stupa_1795333823857.jpg";
-import wellnessRetreatImg from "../assets/images/himalayan_wellness_retreat_1795333824313.jpg";
+import heroEverestImg from "../assets/images/hero_everest_ridge_1795333824806.webp";
+import kailashDawnImg from "../assets/images/kailash_mansarovar_dawn_1795333824140.webp";
+import langtangLakeImg from "../assets/images/langtang_glacial_lake_1795333823500.webp";
+import kathmanduStupaImg from "../assets/images/kathmandu_heritage_stupa_1795333823857.webp";
+import wellnessRetreatImg from "../assets/images/himalayan_wellness_retreat_1795333824313.webp";
 
 export const treks: Trek[] = [
   {
@@ -20,8 +20,8 @@ export const treks: Trek[] = [
     "image": heroEverestImg,
     "gallery": [
       heroEverestImg,
-      "/images/pashupatinath-everest.jpg",
-      "/images/thorong-la-pass.jpg"
+      "/images/pashupatinath-everest.webp",
+      "/images/thorong-la-pass.webp"
     ],
     "overview": "Stand at the foot of Mount Everest with the utmost clinical confidence. Designed by travel medicine physicians, this package features paced ascent profiles, daily dual-time pulse oximetry tracking, and direct satellite tele-doctor support from Kathmandu.",
     "highlights": [
@@ -210,9 +210,9 @@ export const treks: Trek[] = [
     "priceUSD": 1005,
     "isFeatured": true,
     "badge": "Classic Himalayan Crossing",
-    "image": "/images/thorong-la-pass.jpg",
+    "image": "/images/thorong-la-pass.webp",
     "gallery": [
-      "/images/thorong-la-pass.jpg",
+      "/images/thorong-la-pass.webp",
       langtangLakeImg,
       heroEverestImg
     ],
@@ -408,9 +408,9 @@ export const treks: Trek[] = [
     "priceUSD": 550,
     "isFeatured": true,
     "badge": "Ideal First Himalayan Trek",
-    "image": "/images/machhapuchhre.jpg",
+    "image": "/images/machhapuchhre.webp",
     "gallery": [
-      "/images/machhapuchhre.jpg",
+      "/images/machhapuchhre.webp",
       heroEverestImg,
       wellnessRetreatImg
     ],
@@ -522,7 +522,7 @@ export const treks: Trek[] = [
     "image": kailashDawnImg,
     "gallery": [
       kailashDawnImg,
-      "/images/thorong-la-pass.jpg"
+      "/images/thorong-la-pass.webp"
     ],
     "overview": "An authentic expedition journey around Mount Manaslu (8,163m), the world’s eighth-highest mountain. Untouched Tibetan border culture, pristine Buddhist monasteries, dramatic gorges, and the crossing of Larkya La Pass (5,160m).",
     "highlights": [
@@ -833,10 +833,10 @@ export const treks: Trek[] = [
     "priceUSD": 790,
     "isFeatured": true,
     "badge": "Popular All-Rounder",
-    "image": "/images/thorong-la-pass.jpg",
+    "image": "/images/thorong-la-pass.webp",
     "gallery": [
-      "/images/thorong-la-pass.jpg",
-      "/images/machhapuchhre.jpg"
+      "/images/thorong-la-pass.webp",
+      "/images/machhapuchhre.webp"
     ],
     "overview": "Hike into the heart of the Annapurna Sanctuary—a colossal amphitheater of towering 7,000m and 8,000m peaks including Annapurna I (8,091m) and Machhapuchhre. Conclude with rejuvenating natural riverside thermal hot springs at Jhinu Danda.",
     "highlights": [
@@ -1302,9 +1302,9 @@ export const treks: Trek[] = [
     "priceUSD": 1950,
     "isFeatured": true,
     "badge": "Nepal Trekking Planner Official Rate",
-    "image": "/images/pashupatinath-everest.jpg",
+    "image": "/images/pashupatinath-everest.webp",
     "gallery": [
-      "/images/pashupatinath-everest.jpg",
+      "/images/pashupatinath-everest.webp",
       heroEverestImg
     ],
     "overview": "The ultimate Everest adventure with maximum efficiency. Trek up through the historic Khumbu Valley to Everest Base Camp and summit Kala Patthar, then bypass the 4-day knee-straining return trek by boarding a chartered helicopter right from Gorak Shep.",
@@ -1439,9 +1439,9 @@ export const treks: Trek[] = [
     "priceUSD": 390,
     "isFeatured": true,
     "badge": "Nepal Trekking Planner Official Rate",
-    "image": "/images/machhapuchhre.jpg",
+    "image": "/images/machhapuchhre.webp",
     "gallery": [
-      "/images/machhapuchhre.jpg",
+      "/images/machhapuchhre.webp",
       kailashDawnImg
     ],
     "overview": "The most famous short trek in Nepal. Ascend through blooming rhododendron forests to Ghorepani and greet dawn at Poon Hill (3,210m) as the sunrise illuminates Dhaulagiri (8,167m) and Annapurna I (8,091m).",

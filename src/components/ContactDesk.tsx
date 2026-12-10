@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Reveal } from './Reveal.tsx';
+import { getAttribution } from '../utils/attribution.ts';
 import {
   Check,
   Mail,
@@ -19,13 +20,14 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
     email: '',
     phone: '',
     serviceInterest: 'Special Indian Tourist Package',
-    travelMonth: 'Autumn 2026 (Oct–Nov)',
+    travelMonth: 'Spring 2027 (Mar–May)',
     travelers: '2',
     medicalNotes: '',
     message: initialSubject ? `Inquiring about: ${initialSubject}` : '',
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (initialSubject) {
@@ -36,28 +38,49 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
     }
   }, [initialSubject]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    const attribution = getAttribution();
+    try {
+      await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          service: formData.serviceInterest,
+          notes: `Travel Window: ${formData.travelMonth} | Travelers: ${formData.travelers} | ${formData.message || formData.medicalNotes || ''}`.trim(),
+          attribution,
+        }),
+      });
+    } catch {
+      // Fall back smoothly to local confirmation + WhatsApp dispatch
+    } finally {
+      setSubmitting(false);
+      setSubmitted(true);
+    }
   };
 
   const handleWhatsAppSend = (number?: '9157655752' | '9779812117278' | React.MouseEvent) => {
     const target = typeof number === 'string' ? number : '9157655752';
-    const text = `Hello Overseas Travel Assistance!\nName: ${formData.name || 'Guest'}\nEmail: ${formData.email || 'N/A'}\nPhone/WhatsApp: ${formData.phone || 'N/A'}\nInterest: ${formData.serviceInterest}\nTravel Month: ${formData.travelMonth}\nTravelers: ${formData.travelers}\nSpecial Requests: ${formData.medicalNotes || 'None'}\nMessage: ${formData.message || 'I would like to inquire about your trekking & wellness packages.'}`;
+    const attr = getAttribution();
+    const text = `Hello Overseas Travel Assistance!\nName: ${formData.name || 'Guest'}\nEmail: ${formData.email || 'N/A'}\nPhone/WhatsApp: ${formData.phone || 'N/A'}\nInterest: ${formData.serviceInterest}\nTravel Month: ${formData.travelMonth}\nTravelers: ${formData.travelers}\nSpecial Requests: ${formData.medicalNotes || 'None'}\nMessage: ${formData.message || 'I would like to inquire about your trekking & wellness packages.'}\n[Source: ${attr.source} (${attr.device})]`;
     const url = `https://wa.me/${target}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank');
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-24 bg-[#F8FAFC] border-t border-slate-200">
+    <section id="contact" aria-labelledby="contact-heading" className="py-20 sm:py-24 bg-[#F8FAFC] border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-7">
-              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-rose-600 mb-2">
-                14 / Direct Operations Desk
+              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-rose-700 mb-2">
+                15. Direct Operations Desk
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
+              <h2 id="contact-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
                 Connect With Sitamarhi &amp; Kathmandu
               </h2>
             </div>
@@ -76,7 +99,7 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                   Official Communication
                 </span>
                 <h3 className="text-2xl font-bold font-display">Direct Operations Lines</h3>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-slate-300 mt-1">
                   Rapid WhatsApp and email response across both regional hubs.
                 </p>
               </div>
@@ -88,9 +111,9 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                   rel="noopener noreferrer"
                   className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <span className="text-slate-400 text-[11px] block">
+                    <span className="text-slate-300 text-[11px] block">
                       India Operations Desk (Sitamarhi)
                     </span>
                     <span className="font-bold text-emerald-400 text-sm tabular-nums">
@@ -105,9 +128,9 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                   rel="noopener noreferrer"
                   className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <span className="text-slate-400 text-[11px] block">
+                    <span className="text-slate-300 text-[11px] block">
                       Nepal Operations Hub (Kathmandu)
                     </span>
                     <span className="font-bold text-emerald-400 text-sm tabular-nums">
@@ -120,9 +143,9 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                   href="mailto:overseastourandtravels70@gmail.com"
                   className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                  <Mail className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <span className="text-slate-400 text-[11px] block">Official Email</span>
+                    <span className="text-slate-300 text-[11px] block">Official Email</span>
                     <span className="font-bold text-white break-all">
                       overseastourandtravels70@gmail.com
                     </span>
@@ -130,9 +153,9 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                 </a>
 
                 <div className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900 border border-white/10">
-                  <MapPin className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <span className="text-slate-400 text-[11px] block">
+                    <span className="text-slate-300 text-[11px] block">
                       Registered Head Office
                     </span>
                     <span className="text-slate-200 text-xs leading-relaxed">
@@ -144,7 +167,7 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
 
               <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-200 space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-amber-400" />
+                  <ShieldCheck className="w-4 h-4 text-amber-400" aria-hidden="true" />
                   <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
                     Government of India Registration
                   </span>
@@ -152,7 +175,7 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                 <div className="font-mono text-xs text-white font-bold tracking-wider">
                   Registration Number : 10ICYPM6628G1Z4
                 </div>
-                <p className="text-[11px] text-amber-200/80 leading-relaxed">
+                <p className="text-[11px] text-amber-200 leading-relaxed">
                   Legally registered cross-border expedition, pilgrimage, and wellness enterprise.
                 </p>
               </div>
@@ -164,7 +187,7 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
             {submitted ? (
               <div className="text-center py-10 space-y-4">
                 <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
-                  <Check className="w-6 h-6" />
+                  <Check className="w-6 h-6" aria-hidden="true" />
                 </div>
                 <h3 className="text-2xl font-bold text-slate-950 font-display">
                   Inquiry Logged
@@ -176,9 +199,9 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                   <button
                     type="button"
                     onClick={handleWhatsAppSend}
-                    className="py-3 px-6 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+                    className="py-3 px-6 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
                     <span>Send via WhatsApp Now</span>
                   </button>
                   <button
@@ -278,11 +301,12 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                       onChange={(e) => setFormData({ ...formData, travelMonth: e.target.value })}
                       className="w-full px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-slate-950 cursor-pointer"
                     >
-                      <option value="Autumn 2026 (Oct–Nov)">Autumn 2026 (Oct–Nov)</option>
-                      <option value="Winter 2026 (Dec–Jan)">Winter 2026 (Dec–Jan)</option>
+                      <option value="Winter 2026–27 (Dec–Feb)">Winter 2026–27 (Dec–Feb)</option>
                       <option value="Spring 2027 (Mar–May)">Spring 2027 (Mar–May)</option>
-                      <option value="Summer / Monsoon 2027 (Jun–Aug)">Summer / Monsoon 2027 (Jun–Aug)</option>
+                      <option value="Summer / Kailash 2027 (Jun–Aug)">Summer / Kailash 2027 (Jun–Aug)</option>
                       <option value="Autumn 2027 (Oct–Nov)">Autumn 2027 (Oct–Nov)</option>
+                      <option value="Spring / Kailash 2028 (May–Jun)">Spring / Kailash 2028 (May–Jun)</option>
+                      <option value="Autumn 2028 (Sep–Nov)">Autumn 2028 (Sep–Nov)</option>
                     </select>
                   </div>
                 </div>
@@ -319,19 +343,20 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                 <div className="pt-2 flex flex-col sm:flex-row gap-3">
                   <button
                     type="submit"
-                    className="flex-1 py-3 px-5 rounded-lg bg-slate-950 hover:bg-rose-600 text-white font-bold text-xs uppercase tracking-[0.12em] flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    disabled={submitting}
+                    className="flex-1 py-3 px-5 rounded-lg bg-slate-950 hover:bg-rose-700 disabled:opacity-60 text-white font-bold text-xs uppercase tracking-[0.12em] flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
-                    <Send className="w-3.5 h-3.5" />
-                    <span>Submit Online</span>
+                    <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{submitting ? 'Sending...' : 'Submit Online'}</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleWhatsAppSend('9157655752')}
-                    className="py-3 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    className="py-3 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                     title="Send via India Desk"
                   >
-                    <MessageCircle className="w-3.5 h-3.5" />
+                    <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>WhatsApp (IN)</span>
                   </button>
 
@@ -341,7 +366,7 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                     className="py-3 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                     title="Send via Nepal Desk"
                   >
-                    <MessageCircle className="w-3.5 h-3.5" />
+                    <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>WhatsApp (NP)</span>
                   </button>
                 </div>

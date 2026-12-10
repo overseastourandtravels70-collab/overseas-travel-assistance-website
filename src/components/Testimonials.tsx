@@ -12,15 +12,22 @@ function getInitials(name: string): string {
 
 export const Testimonials: React.FC = () => {
   return (
-    <section className="py-20 sm:py-24 bg-white border-t border-slate-200">
+    <section
+      id="testimonials"
+      aria-labelledby="testimonials-heading"
+      className="py-20 sm:py-24 bg-white border-t border-slate-200"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-7">
-              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-rose-600 mb-2">
+              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-rose-700 mb-2">
                 12 / Traveler Voices
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
+              <h2
+                id="testimonials-heading"
+                className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight"
+              >
                 Trusted by Physicians &amp; Explorers
               </h2>
             </div>
@@ -36,12 +43,16 @@ export const Testimonials: React.FC = () => {
               <article className="h-full p-7 rounded-2xl bg-[#F8FAFC] border border-slate-200 hover:border-slate-400 transition-colors duration-200 flex flex-col justify-between gap-6">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-1 text-amber-500" aria-label={`${review.rating} out of 5 stars`}>
+                    <div
+                      className="flex items-center gap-1 text-amber-600"
+                      role="img"
+                      aria-label={`${review.rating} out of 5 stars`}
+                    >
                       {[...Array(review.rating)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                        <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-600" aria-hidden="true" />
                       ))}
                     </div>
-                    <span className="text-[11px] font-mono text-slate-400">0{idx + 1}</span>
+                    <span className="text-[11px] font-mono text-slate-600">0{idx + 1}</span>
                   </div>
 
                   <blockquote className="text-sm text-slate-800 leading-relaxed">
@@ -58,8 +69,8 @@ export const Testimonials: React.FC = () => {
                   </div>
                   <div className="min-w-0">
                     <h3 className="text-sm font-bold text-slate-950 truncate">{review.name}</h3>
-                    <p className="text-[11px] text-slate-500 truncate">{review.role}</p>
-                    <p className="text-[11px] text-rose-600 font-semibold mt-0.5 truncate">
+                    <p className="text-[11px] text-slate-600 truncate">{review.role}</p>
+                    <p className="text-[11px] text-rose-700 font-semibold mt-0.5 truncate">
                       {review.trip}
                     </p>
                   </div>

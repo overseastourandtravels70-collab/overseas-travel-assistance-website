@@ -1,0 +1,1 @@
+var e=`/assets/himalayan_wellness_retreat_1795333824313-CW9NznDW.webp`;export{e as t};

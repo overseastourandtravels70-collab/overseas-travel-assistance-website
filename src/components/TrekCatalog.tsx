@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
 import { Currency, Trek } from '../types.ts';
 import { treks } from '../data/treks.ts';
 import { MediaFrame } from './MediaFrame.tsx';
@@ -71,7 +70,7 @@ export const TrekCatalog: React.FC<TrekCatalogProps> = ({
   });
 
   return (
-    <section id="treks" className="py-20 sm:py-24 bg-[#F8FAFC] border-t border-slate-200">
+    <section id="treks" aria-labelledby="treks-heading" className="py-20 sm:py-24 bg-[#F8FAFC] border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -79,7 +78,7 @@ export const TrekCatalog: React.FC<TrekCatalogProps> = ({
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-rose-600 mb-2">
                 07 / Expedition Portfolio
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
+              <h2 id="treks-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
                 Featured Himalayan Treks
               </h2>
               <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
@@ -106,37 +105,31 @@ export const TrekCatalog: React.FC<TrekCatalogProps> = ({
           </div>
         </Reveal>
 
-        {/* Animated Filters Bar */}
+        {/* Filters Bar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 pb-5 border-b border-slate-200">
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter expeditions by region">
             {regionTabs.map((tab) => {
               const active = regionFilter === tab.id;
               return (
                 <button
                   key={tab.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setRegionFilter(tab.id)}
                   className={`relative px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                     active
-                      ? 'text-white'
-                      : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200'
+                      ? 'bg-slate-950 text-white'
+                      : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="trekRegionActiveBg"
-                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute inset-0 bg-slate-950 rounded-lg"
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
+                  {tab.label}
                 </button>
               );
             })}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Filter className="w-3.5 h-3.5 text-slate-400" />
+            <Filter className="w-3.5 h-3.5 text-slate-600" aria-hidden="true" />
             <select
               aria-label="Filter by difficulty"
               value={difficultyFilter}
@@ -200,11 +193,11 @@ export const TrekCatalog: React.FC<TrekCatalogProps> = ({
 
                         <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-xs text-white tabular-nums">
                           <span className="flex items-center gap-1.5 font-semibold">
-                            <Clock className="w-3.5 h-3.5 text-amber-300" />
+                            <Clock className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
                             {trek.durationDays} Days
                           </span>
                           <span className="flex items-center gap-1.5 font-semibold">
-                            <Mountain className="w-3.5 h-3.5 text-cyan-300" />
+                            <Mountain className="w-3.5 h-3.5 text-cyan-300" aria-hidden="true" />
                             {trek.maxAltitudeMeters.toLocaleString()}m
                           </span>
                         </div>
@@ -245,7 +238,7 @@ export const TrekCatalog: React.FC<TrekCatalogProps> = ({
                         <div className="space-y-1.5">
                           {trek.highlights.slice(0, 3).map((item, i) => (
                             <div key={i} className="flex items-start gap-2 text-xs text-slate-700">
-                              <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                              <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
                               <span className="line-clamp-1">{item}</span>
                             </div>
                           ))}
@@ -256,21 +249,21 @@ export const TrekCatalog: React.FC<TrekCatalogProps> = ({
                     <div className="p-6 pt-0">
                       <div className="pt-4 border-t border-slate-100 flex items-baseline justify-between mb-4 tabular-nums">
                         <div>
-                          <span className="text-[10px] text-slate-400 uppercase tracking-[0.14em] block">
+                          <span className="text-[10px] text-slate-600 uppercase tracking-[0.14em] block font-semibold">
                             From Tariff
                           </span>
                           <div className="flex items-baseline gap-1">
                             <span className="text-2xl font-extrabold text-slate-950 font-display">
                               ${trek.priceUSD.toLocaleString()}
                             </span>
-                            <span className="text-xs text-slate-500">USD</span>
+                            <span className="text-xs text-slate-600">USD</span>
                           </div>
                         </div>
 
                         {currentCurrency.code !== 'USD' && (
                           <div className="text-right">
-                            <span className="text-[10px] text-slate-400 block">Approx. Local</span>
-                            <span className="text-sm font-bold text-rose-600 font-display">
+                            <span className="text-[10px] text-slate-600 block">Approx. Local</span>
+                            <span className="text-sm font-bold text-rose-700 font-display">
                               {currentCurrency.symbol}
                               {convertedPrice.toLocaleString()} {currentCurrency.code}
                             </span>
@@ -284,7 +277,7 @@ export const TrekCatalog: React.FC<TrekCatalogProps> = ({
                           onClick={() => onSelectTrek(trek)}
                           className="flex-1 py-2.5 px-3 rounded-lg bg-slate-950 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-[0.1em] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                         >
-                          <Calendar className="w-3.5 h-3.5" />
+                          <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>View Itinerary</span>
                         </button>
                         <button

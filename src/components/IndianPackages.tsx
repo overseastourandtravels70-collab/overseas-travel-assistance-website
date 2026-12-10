@@ -34,6 +34,7 @@ export const IndianPackages: React.FC<IndianPackagesProps> = ({ onOpenInquiry })
   return (
     <section
       id="indian-tourists"
+      aria-labelledby="indian-tourists-heading"
       className="py-20 sm:py-24 bg-[#F8FAFC] border-y border-slate-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -43,7 +44,10 @@ export const IndianPackages: React.FC<IndianPackagesProps> = ({ onOpenInquiry })
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-rose-600 mb-2">
                 03 / India–Nepal Cross-Border Circuits
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
+              <h2
+                id="indian-tourists-heading"
+                className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight"
+              >
                 Special Packages for Indian Tourists
               </h2>
             </div>
@@ -59,10 +63,10 @@ export const IndianPackages: React.FC<IndianPackagesProps> = ({ onOpenInquiry })
             const Icon = d.icon;
             return (
               <div key={d.title} className="p-4 sm:p-5 flex items-start gap-3">
-                <Icon className={`w-4 h-4 shrink-0 mt-0.5 ${d.color}`} />
+                <Icon className={`w-4 h-4 shrink-0 mt-0.5 ${d.color}`} aria-hidden="true" />
                 <div>
                   <div className="text-xs font-bold text-slate-900">{d.title}</div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">{d.sub}</div>
+                  <div className="text-[11px] text-slate-600 mt-0.5">{d.sub}</div>
                 </div>
               </div>
             );
@@ -84,7 +88,7 @@ export const IndianPackages: React.FC<IndianPackagesProps> = ({ onOpenInquiry })
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3 right-3 text-white flex items-center justify-between text-xs">
                     <span className="flex items-center gap-1.5 font-semibold tabular-nums">
-                      <Clock className="w-3.5 h-3.5 text-amber-300" />
+                      <Clock className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
                       {tour.duration}
                     </span>
                   </div>
@@ -98,12 +102,12 @@ export const IndianPackages: React.FC<IndianPackagesProps> = ({ onOpenInquiry })
                     <h3 className="text-lg sm:text-xl font-bold text-slate-950 font-display group-hover:text-rose-600 transition-colors leading-snug">
                       {tour.title}
                     </h3>
-                    <p className="text-xs text-slate-500 mt-1 line-clamp-2">{tour.subtitle}</p>
+                    <p className="text-xs text-slate-600 mt-1 line-clamp-2">{tour.subtitle}</p>
 
                     <div className="space-y-1.5 mt-4">
                       {tour.highlights.slice(0, 3).map((item, i) => (
                         <div key={i} className="flex items-start gap-2 text-xs text-slate-700">
-                          <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                          <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
                           <span className="line-clamp-2">{item}</span>
                         </div>
                       ))}
@@ -113,14 +117,14 @@ export const IndianPackages: React.FC<IndianPackagesProps> = ({ onOpenInquiry })
                   <div className="pt-4 border-t border-slate-100 space-y-3">
                     <div className="flex items-baseline justify-between">
                       <div>
-                        <span className="text-[10px] text-slate-400 uppercase tracking-[0.14em] block">
+                        <span className="text-[10px] text-slate-600 uppercase tracking-[0.14em] block font-semibold">
                           Special Tariff
                         </span>
                         <div className="flex items-baseline gap-2 tabular-nums">
                           <span className="text-2xl font-extrabold text-slate-950 font-display">
                             {tour.priceUSD} USD
                           </span>
-                          <span className="text-xs text-slate-400 line-through">
+                          <span className="text-xs text-slate-600 line-through">
                             {tour.originalPriceUSD}
                           </span>
                         </div>
@@ -134,9 +138,9 @@ export const IndianPackages: React.FC<IndianPackagesProps> = ({ onOpenInquiry })
                       <button
                         type="button"
                         onClick={() => handleWhatsAppBooking(tour)}
-                        className="flex-1 py-2.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                        className="flex-1 py-2.5 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       >
-                        <MessageCircle className="w-3.5 h-3.5" />
+                        <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>WhatsApp</span>
                       </button>
                       <button

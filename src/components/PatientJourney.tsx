@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { journeySteps } from '../data/journey.ts';
 import { Reveal } from './Reveal.tsx';
 import {
@@ -45,7 +44,11 @@ export const PatientJourney: React.FC<PatientJourneyProps> = ({ onOpenInquiry })
   const current = journeySteps[activeStep];
 
   return (
-    <section id="journey" className="py-20 sm:py-24 bg-[#F8FAFC] border-y border-slate-200">
+    <section
+      id="journey"
+      aria-labelledby="journey-heading"
+      className="py-20 sm:py-24 bg-[#F8FAFC] border-y border-slate-200"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
@@ -53,7 +56,10 @@ export const PatientJourney: React.FC<PatientJourneyProps> = ({ onOpenInquiry })
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-rose-600 mb-2">
                 05 / End-to-End Methodology
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
+              <h2
+                id="journey-heading"
+                className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight"
+              >
                 The 6-Step Traveler &amp; Patient Arc
               </h2>
             </div>
@@ -75,45 +81,41 @@ export const PatientJourney: React.FC<PatientJourneyProps> = ({ onOpenInquiry })
             return (
               <button
                 key={item.step}
+                id={`journey-tab-${item.step}`}
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
+                aria-controls="journey-tabpanel"
                 onClick={() => setActiveStep(idx)}
                 className={`relative text-left p-4 transition-colors duration-150 cursor-pointer flex flex-col justify-between gap-2 ${
                   isSelected
                     ? 'bg-slate-950 text-white'
-                    : 'bg-white hover:bg-slate-50 text-slate-700'
+                    : 'bg-white hover:bg-slate-50 text-slate-800'
                 }`}
               >
                 {isSelected && (
-                  <motion.div
-                    layoutId="journeyActiveStep"
-                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-x-0 top-0 h-[2px] bg-rose-500"
-                  />
+                  <span aria-hidden="true" className="block absolute inset-x-0 top-0 h-[2px] bg-rose-500" />
                 )}
-                <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.14em]">
-                  <span className={isSelected ? 'text-rose-400 font-bold' : 'text-slate-400'}>
+                <span className="flex items-center justify-between w-full text-[10px] font-mono uppercase tracking-[0.14em]">
+                  <span className={isSelected ? 'text-rose-400 font-bold' : 'text-slate-600 font-bold'}>
                     0{item.step}
                   </span>
-                  <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-rose-400' : 'text-slate-400'}`} />
-                </div>
-                <span className="text-xs font-bold leading-snug line-clamp-2">{item.title}</span>
+                  <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-rose-400' : 'text-slate-600'}`} aria-hidden="true" />
+                </span>
+                <span className="block text-xs font-bold leading-snug line-clamp-2">{item.title}</span>
               </button>
             );
           })}
         </div>
 
         {/* Selected Step Detail Panel */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={current.step}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="p-6 sm:p-10 rounded-2xl bg-white border border-slate-200"
-          >
+        <div
+          key={current.step}
+          id="journey-tabpanel"
+          role="tabpanel"
+          aria-labelledby={`journey-tab-${current.step}`}
+          className="p-6 sm:p-10 rounded-2xl bg-white border border-slate-200 animate-fadeIn"
+        >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-7 space-y-5">
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] uppercase tracking-[0.14em] text-slate-500 font-semibold">
@@ -122,12 +124,12 @@ export const PatientJourney: React.FC<PatientJourneyProps> = ({ onOpenInquiry })
                   </span>
                   <span aria-hidden="true">·</span>
                   <span className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-slate-400" />
+                    <Clock className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
                     {current.duration}
                   </span>
                   <span aria-hidden="true">·</span>
                   <span className="flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-rose-500" />
+                    <MapPin className="w-3.5 h-3.5 text-rose-500" aria-hidden="true" />
                     {current.location}
                   </span>
                 </div>
@@ -148,7 +150,7 @@ export const PatientJourney: React.FC<PatientJourneyProps> = ({ onOpenInquiry })
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {current.deliverables.map((deliv, idx) => (
                       <div key={idx} className="flex items-start gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{deliv}</span>
                       </div>
                     ))}
@@ -158,7 +160,7 @@ export const PatientJourney: React.FC<PatientJourneyProps> = ({ onOpenInquiry })
 
               <div className="lg:col-span-5 flex flex-col justify-between gap-5">
                 <div className="p-6 rounded-xl bg-[#F8FAFC] border border-slate-200 relative">
-                  <Quote className="w-6 h-6 text-rose-300 mb-3" />
+                  <Quote className="w-6 h-6 text-rose-300 mb-3" aria-hidden="true" />
                   <p className="text-sm italic text-slate-700 leading-relaxed mb-4">
                     {current.quote}
                   </p>
@@ -193,13 +195,12 @@ export const PatientJourney: React.FC<PatientJourneyProps> = ({ onOpenInquiry })
                     className="w-full py-2.5 px-4 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <span>Consult on Stage 0{current.step}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 </div>
               </div>
             </div>
-          </motion.div>
-        </AnimatePresence>
+        </div>
       </div>
     </section>
   );

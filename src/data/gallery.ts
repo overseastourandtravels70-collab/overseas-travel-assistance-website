@@ -1,8 +1,8 @@
 import { GalleryItem } from "../types.ts";
-import heroEverestImg from "../assets/images/hero_everest_ridge_1795333824806.jpg";
-import kathmanduStupaImg from "../assets/images/kathmandu_heritage_stupa_1795333823857.jpg";
-import wellnessRetreatImg from "../assets/images/himalayan_wellness_retreat_1795333824313.jpg";
-import langtangLakeImg from "../assets/images/langtang_glacial_lake_1795333823500.jpg";
+import heroEverestImg from "../assets/images/hero_everest_ridge_1795333824806.webp";
+import kathmanduStupaImg from "../assets/images/kathmandu_heritage_stupa_1795333823857.webp";
+import wellnessRetreatImg from "../assets/images/himalayan_wellness_retreat_1795333824313.webp";
+import langtangLakeImg from "../assets/images/langtang_glacial_lake_1795333823500.webp";
 
 export const galleryItems: GalleryItem[] = [
   {
@@ -14,7 +14,7 @@ export const galleryItems: GalleryItem[] = [
   {
     "title": "Machhapuchhre (Fishtail)",
     "location": "Mardi Himal High Ridge (3,580m)",
-    "image": "/images/machhapuchhre.jpg",
+    "image": "/images/machhapuchhre.webp",
     "span": "md:col-span-1 md:row-span-1"
   },
   {

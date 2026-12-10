@@ -1,0 +1,1 @@
+var e=`/assets/kailash_mansarovar_dawn_1795333824140-Bcl0Qt-5.webp`;export{e as t};

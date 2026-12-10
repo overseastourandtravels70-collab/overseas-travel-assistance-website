@@ -1,0 +1,1 @@
+var e=`/assets/langtang_glacial_lake_1795333823500-Be5otGjt.webp`;export{e as t};

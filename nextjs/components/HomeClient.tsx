@@ -243,7 +243,7 @@ export default function HomeClient({
                   onClick={() => scrollTo('kailash-mansarovar')}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold uppercase tracking-[0.12em] cursor-pointer"
                 >
-                  <span>Kailash Yatra 2026</span>
+                  <span>Kailash Yatra 2027-28</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
                 <button

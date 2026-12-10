@@ -1,36 +1,111 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Currency, Trek } from './types.ts';
 import { currencies } from './data/currencies.ts';
 import { Header } from './components/Header.tsx';
 import { Hero } from './components/Hero.tsx';
 import { Accreditations } from './components/Accreditations.tsx';
-import { KailashYatra } from './components/KailashYatra.tsx';
-import { IndianPackages } from './components/IndianPackages.tsx';
-import { FourPillars } from './components/FourPillars.tsx';
-import { PatientJourney } from './components/PatientJourney.tsx';
-import { PriceCatalog } from './components/PriceCatalog.tsx';
-import { TrekCatalog } from './components/TrekCatalog.tsx';
-import { SafetyStandards } from './components/SafetyStandards.tsx';
-import { WellnessRetreats } from './components/WellnessRetreats.tsx';
-import { MedicalFacilitation } from './components/MedicalFacilitation.tsx';
-import { Roadmap } from './components/Roadmap.tsx';
-import { Testimonials } from './components/Testimonials.tsx';
-import { VisualGallery } from './components/VisualGallery.tsx';
-import { ContactDesk } from './components/ContactDesk.tsx';
-import { Footer } from './components/Footer.tsx';
-import { TrekModal } from './components/TrekModal.tsx';
-import { InquiryModal } from './components/InquiryModal.tsx';
-import { WhatsAppWidget } from './components/WhatsAppWidget.tsx';
 import { ScrollProgressBar } from './components/Reveal.tsx';
+import {
+  captureAttribution,
+  loadUserPreferences,
+  saveUserPreferences,
+} from './utils/attribution.ts';
+
+const KailashYatra = lazy(() =>
+  import('./components/KailashYatra.tsx').then((m) => ({ default: m.KailashYatra }))
+);
+const IndianPackages = lazy(() =>
+  import('./components/IndianPackages.tsx').then((m) => ({ default: m.IndianPackages }))
+);
+const FourPillars = lazy(() =>
+  import('./components/FourPillars.tsx').then((m) => ({ default: m.FourPillars }))
+);
+const PatientJourney = lazy(() =>
+  import('./components/PatientJourney.tsx').then((m) => ({ default: m.PatientJourney }))
+);
+const PriceCatalog = lazy(() =>
+  import('./components/PriceCatalog.tsx').then((m) => ({ default: m.PriceCatalog }))
+);
+const TrekCatalog = lazy(() =>
+  import('./components/TrekCatalog.tsx').then((m) => ({ default: m.TrekCatalog }))
+);
+const SafetyStandards = lazy(() =>
+  import('./components/SafetyStandards.tsx').then((m) => ({ default: m.SafetyStandards }))
+);
+const WellnessRetreats = lazy(() =>
+  import('./components/WellnessRetreats.tsx').then((m) => ({ default: m.WellnessRetreats }))
+);
+const MedicalFacilitation = lazy(() =>
+  import('./components/MedicalFacilitation.tsx').then((m) => ({ default: m.MedicalFacilitation }))
+);
+const Roadmap = lazy(() =>
+  import('./components/Roadmap.tsx').then((m) => ({ default: m.Roadmap }))
+);
+const Testimonials = lazy(() =>
+  import('./components/Testimonials.tsx').then((m) => ({ default: m.Testimonials }))
+);
+const VisualGallery = lazy(() =>
+  import('./components/VisualGallery.tsx').then((m) => ({ default: m.VisualGallery }))
+);
+const BlogSection = lazy(() =>
+  import('./components/BlogSection.tsx').then((m) => ({ default: m.BlogSection }))
+);
+const ContactDesk = lazy(() =>
+  import('./components/ContactDesk.tsx').then((m) => ({ default: m.ContactDesk }))
+);
+const Footer = lazy(() =>
+  import('./components/Footer.tsx').then((m) => ({ default: m.Footer }))
+);
+const WhatsAppWidget = lazy(() =>
+  import('./components/WhatsAppWidget.tsx').then((m) => ({ default: m.WhatsAppWidget }))
+);
+const TrekModal = lazy(() =>
+  import('./components/TrekModal.tsx').then((m) => ({ default: m.TrekModal }))
+);
+const InquiryModal = lazy(() =>
+  import('./components/InquiryModal.tsx').then((m) => ({ default: m.InquiryModal }))
+);
+const AdminModal = lazy(() =>
+  import('./components/AdminModal.tsx').then((m) => ({ default: m.AdminModal }))
+);
 
 export default function App() {
-  const [currentCurrency, setCurrentCurrency] = useState<Currency>(currencies[0]);
+  const savedPrefs = loadUserPreferences();
+  const initialCurrency =
+    currencies.find((c) => c.code === savedPrefs.currencyCode) || currencies[0];
+
+  const [currentCurrency, setCurrentCurrency] = useState<Currency>(initialCurrency);
   const [selectedTrek, setSelectedTrek] = useState<Trek | null>(null);
   const [isInquiryOpen, setIsInquiryOpen] = useState<boolean>(false);
+  const [isAdminOpen, setIsAdminOpen] = useState<boolean>(false);
   const [inquirySubject, setInquirySubject] = useState<string>('');
-  const [selectedRegionFilter, setSelectedRegionFilter] = useState<string>('all');
-  const [selectedDifficultyFilter, setSelectedDifficultyFilter] = useState<string>('all');
-  const [selectedDurationFilter, setSelectedDurationFilter] = useState<string>('all');
+  const [selectedRegionFilter, setSelectedRegionFilter] = useState<string>(
+    savedPrefs.region || 'all'
+  );
+  const [selectedDifficultyFilter, setSelectedDifficultyFilter] = useState<string>(
+    savedPrefs.difficulty || 'all'
+  );
+  const [selectedDurationFilter, setSelectedDurationFilter] = useState<string>(
+    savedPrefs.duration || 'all'
+  );
+
+  useEffect(() => {
+    captureAttribution();
+    const checkAdminHash = () => {
+      const hash = window.location.hash.toLowerCase();
+      if (hash === '#admin' || hash === '#admin-login') {
+        setIsAdminOpen(true);
+      }
+    };
+    checkAdminHash();
+    window.addEventListener('hashchange', checkAdminHash);
+    return () => window.removeEventListener('hashchange', checkAdminHash);
+  }, []);
+
+  const handleCurrencyChange = (currency: Currency) => {
+    setCurrentCurrency(currency);
+    saveUserPreferences({ currencyCode: currency.code });
+  };
 
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -43,6 +118,7 @@ export default function App() {
     setSelectedRegionFilter(region);
     setSelectedDifficultyFilter(difficulty);
     setSelectedDurationFilter(duration);
+    saveUserPreferences({ region, difficulty, duration });
   };
 
   const openInquiry = (subject: string = 'General Expedition Inquiry') => {
@@ -57,86 +133,108 @@ export default function App() {
       <Header
         onOpenInquiry={openInquiry}
         onNavigateSection={scrollToSection}
+        onOpenAdmin={() => setIsAdminOpen(true)}
       />
 
-      <main id="main-content" className="flex-1 bg-white">
+      <main id="main-content" tabIndex={-1} className="flex-1 bg-white outline-none">
         <Hero
           currentCurrency={currentCurrency}
-          onCurrencyChange={setCurrentCurrency}
+          onCurrencyChange={handleCurrencyChange}
           onSearch={handleSearch}
           onOpenInquiry={openInquiry}
           onNavigateSection={scrollToSection}
         />
 
-        <div id="why-choose-us">
-          <Accreditations />
-        </div>
+        <Accreditations />
 
-        <KailashYatra currentCurrency={currentCurrency} onOpenInquiry={openInquiry} />
+        <Suspense fallback={<div className="min-h-screen bg-[#070B14]" aria-hidden="true" />}>
+          <KailashYatra currentCurrency={currentCurrency} onOpenInquiry={openInquiry} />
 
-        <IndianPackages onOpenInquiry={openInquiry} />
+          <IndianPackages onOpenInquiry={openInquiry} />
 
-        <FourPillars
-          onSelectPillar={(pillar) => {
-            if (pillar === 'trekking') scrollToSection('treks');
-            else if (pillar === 'medical') scrollToSection('medical');
-            else if (pillar === 'wellness') scrollToSection('wellness');
-            else if (pillar === 'tourism') scrollToSection('medical-tourism');
-          }}
-          onOpenInquiry={openInquiry}
-        />
+          <FourPillars
+            onSelectPillar={(pillar) => {
+              if (pillar === 'trekking') scrollToSection('treks');
+              else if (pillar === 'medical') scrollToSection('medical');
+              else if (pillar === 'wellness') scrollToSection('wellness');
+              else if (pillar === 'tourism') scrollToSection('medical-tourism');
+            }}
+            onOpenInquiry={openInquiry}
+          />
 
-        <PatientJourney onOpenInquiry={openInquiry} />
+          <PatientJourney onOpenInquiry={openInquiry} />
 
-        <PriceCatalog
-          currentCurrency={currentCurrency}
-          onCurrencyChange={setCurrentCurrency}
-          onOpenInquiry={openInquiry}
-        />
+          <PriceCatalog
+            currentCurrency={currentCurrency}
+            onCurrencyChange={handleCurrencyChange}
+            onOpenInquiry={openInquiry}
+          />
 
-        <TrekCatalog
-          currentCurrency={currentCurrency}
-          selectedRegionFilter={selectedRegionFilter}
-          selectedDifficultyFilter={selectedDifficultyFilter}
-          selectedDurationFilter={selectedDurationFilter}
-          onSelectTrek={(trek) => setSelectedTrek(trek)}
-          onOpenInquiry={openInquiry}
-        />
+          <TrekCatalog
+            currentCurrency={currentCurrency}
+            selectedRegionFilter={selectedRegionFilter}
+            selectedDifficultyFilter={selectedDifficultyFilter}
+            selectedDurationFilter={selectedDurationFilter}
+            onSelectTrek={(trek) => setSelectedTrek(trek)}
+            onOpenInquiry={openInquiry}
+          />
 
-        <SafetyStandards onOpenInquiry={openInquiry} />
+          <SafetyStandards onOpenInquiry={openInquiry} />
 
-        <WellnessRetreats currentCurrency={currentCurrency} onOpenInquiry={openInquiry} />
+          <WellnessRetreats currentCurrency={currentCurrency} onOpenInquiry={openInquiry} />
 
-        <MedicalFacilitation onOpenInquiry={openInquiry} />
+          <MedicalFacilitation onOpenInquiry={openInquiry} />
 
-        <Roadmap />
+          <Roadmap />
 
-        <Testimonials />
+          <Testimonials />
 
-        <VisualGallery />
+          <VisualGallery />
 
-        <ContactDesk initialSubject={inquirySubject} />
+          <BlogSection onOpenInquiry={openInquiry} />
+
+          <ContactDesk initialSubject={inquirySubject} />
+        </Suspense>
       </main>
 
-      <Footer onNavigateSection={scrollToSection} onOpenInquiry={openInquiry} />
+      <Suspense fallback={null}>
+        <Footer
+          onNavigateSection={scrollToSection}
+          onOpenInquiry={openInquiry}
+          onOpenAdmin={() => setIsAdminOpen(true)}
+        />
+      </Suspense>
 
-      <TrekModal
-        trek={selectedTrek}
-        currency={currentCurrency}
-        onClose={() => setSelectedTrek(null)}
-        onBookInquiry={(trek) => {
-          setSelectedTrek(null);
-          openInquiry(`Booking Request for: ${trek.title}`);
-        }}
-      />
+      <Suspense fallback={null}>
+        {selectedTrek && (
+          <TrekModal
+            trek={selectedTrek}
+            currency={currentCurrency}
+            onClose={() => setSelectedTrek(null)}
+            onBookInquiry={(trek) => {
+              setSelectedTrek(null);
+              openInquiry(`Booking Request for: ${trek.title}`);
+            }}
+          />
+        )}
 
-      <InquiryModal
-        isOpen={isInquiryOpen}
-        initialSubject={inquirySubject}
-        onClose={() => setIsInquiryOpen(false)}
-      />
+        {isInquiryOpen && (
+          <InquiryModal
+            isOpen={isInquiryOpen}
+            initialSubject={inquirySubject}
+            onClose={() => setIsInquiryOpen(false)}
+          />
+        )}
 
-      <WhatsAppWidget />
+        {isAdminOpen && (
+          <AdminModal
+            isOpen={isAdminOpen}
+            onClose={() => setIsAdminOpen(false)}
+          />
+        )}
+
+        <WhatsAppWidget />
+      </Suspense>
     </div>
   );
 }

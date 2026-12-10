@@ -27,7 +27,7 @@ export const WellnessRetreats: React.FC<WellnessRetreatsProps> = ({
   };
 
   return (
-    <section id="wellness" className="py-20 sm:py-24 bg-[#F8FAFC] border-t border-slate-200">
+    <section id="wellness" aria-labelledby="wellness-heading" className="py-20 sm:py-24 bg-[#F8FAFC] border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
@@ -35,7 +35,7 @@ export const WellnessRetreats: React.FC<WellnessRetreatsProps> = ({
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-700 mb-2">
                 09 / Himalayan Restorative Sanctuaries
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
+              <h2 id="wellness-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
                 Yoga, Sound Healing &amp; Ayurveda Retreats
               </h2>
             </div>
@@ -63,11 +63,11 @@ export const WellnessRetreats: React.FC<WellnessRetreatsProps> = ({
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                       <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2 text-white text-xs">
                         <span className="flex items-center gap-1.5 font-semibold tabular-nums">
-                          <Clock className="w-3.5 h-3.5 text-amber-300" />
+                          <Clock className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
                           {pkg.duration}
                         </span>
                         <span className="flex items-center gap-1.5 font-semibold">
-                          <MapPin className="w-3.5 h-3.5 text-amber-300" />
+                          <MapPin className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
                           {pkg.location}
                         </span>
                       </div>
@@ -84,7 +84,7 @@ export const WellnessRetreats: React.FC<WellnessRetreatsProps> = ({
                       <div className="space-y-2">
                         {items.map((feature, i) => (
                           <div key={i} className="flex items-start gap-2 text-xs text-slate-700">
-                            <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                            <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
                             <span>{feature}</span>
                           </div>
                         ))}
@@ -95,7 +95,7 @@ export const WellnessRetreats: React.FC<WellnessRetreatsProps> = ({
                   <div className="p-6 sm:p-8 pt-0">
                     <div className="pt-4 border-t border-slate-100 flex items-baseline justify-between mb-5 tabular-nums">
                       <div>
-                        <span className="text-[10px] uppercase tracking-[0.14em] text-slate-400 block">
+                        <span className="text-[10px] uppercase tracking-[0.14em] text-slate-600 block font-semibold">
                           Package Rate
                         </span>
                         <span className="text-3xl font-extrabold text-slate-950 font-display">
@@ -104,7 +104,7 @@ export const WellnessRetreats: React.FC<WellnessRetreatsProps> = ({
                       </div>
                       {currentCurrency.code !== 'USD' && (
                         <div className="text-right">
-                          <span className="text-[10px] text-slate-400 block">Converted</span>
+                          <span className="text-[10px] text-slate-600 block">Converted</span>
                           <span className="text-lg font-bold text-amber-700 font-display">
                             {currentCurrency.symbol}
                             {convertedPrice.toLocaleString()} {currentCurrency.code}
@@ -117,9 +117,9 @@ export const WellnessRetreats: React.FC<WellnessRetreatsProps> = ({
                       <button
                         type="button"
                         onClick={() => handleWhatsAppBooking(pkg.title, pkg.duration, pkg.priceUSD)}
-                        className="flex-1 py-3 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-[0.1em] flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                        className="flex-1 py-3 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs uppercase tracking-[0.1em] flex items-center justify-center gap-2 transition-colors cursor-pointer"
                       >
-                        <MessageCircle className="w-4 h-4" />
+                        <MessageCircle className="w-4 h-4" aria-hidden="true" />
                         <span>WhatsApp Inquiry</span>
                       </button>
                       <button

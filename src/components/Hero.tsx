@@ -1,13 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Currency } from '../types.ts';
 import { currencies } from '../data/currencies.ts';
-import heroEverestImg from '../assets/images/hero_everest_ridge_1795333824806.jpg';
 import {
   ArrowRight,
   ArrowUpRight,
   Compass,
   HeartPulse,
   MessageCircle,
+  Pause,
+  Play,
   Search,
   Sparkles,
   Stethoscope,
@@ -31,6 +32,41 @@ export const Hero: React.FC<HeroProps> = ({
   const [selectedRegion, setSelectedRegion] = useState('all');
   const [selectedDifficulty, setSelectedDifficulty] = useState('all');
   const [selectedDuration, setSelectedDuration] = useState('all');
+  const [videoReady, setVideoReady] = useState(false);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      video.pause();
+      setIsVideoPlaying(false);
+      return;
+    }
+
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        setIsVideoPlaying(false);
+      });
+    }
+  }, []);
+
+  const toggleVideoPlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().then(() => setIsVideoPlaying(true)).catch(() => {});
+    } else {
+      video.pause();
+      setIsVideoPlaying(false);
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,17 +112,40 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section
       id="hero"
+      aria-labelledby="hero-heading"
       className="relative min-h-[88vh] flex flex-col justify-between overflow-hidden bg-[#070B14] text-white"
     >
       {/* Full-bleed Atmospheric Himalayan Layer */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img
-          src={heroEverestImg}
+          src="/images/hero-everest-960.webp"
+          srcSet="/images/hero-everest-480.webp 480w, /images/hero-everest-768.webp 768w, /images/hero-everest-960.webp 960w, /images/hero-everest-1376.webp 1376w"
+          sizes="100vw"
+          width={1376}
+          height={768}
           alt="Golden hour alpine ridge over Mount Everest Himalayas"
           loading="eager"
           decoding="sync"
           fetchPriority="high"
-          className="w-full h-full object-cover opacity-55 animate-ken-burns"
+          className="w-full h-full object-cover opacity-55"
+        />
+        <video
+          ref={videoRef}
+          src="/assets/aistudio/WhatsApp_Video_2026-12-09_at_4.59.53_PM_d99d1be3.mp4"
+          poster="/images/hero-everest-960.webp"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          tabIndex={-1}
+          onCanPlay={() => setVideoReady(true)}
+          onPlay={() => setIsVideoPlaying(true)}
+          onPause={() => setIsVideoPlaying(false)}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+            videoReady ? 'opacity-65' : 'opacity-0'
+          }`}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/65 to-[#070B14]/45" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/85 via-[#070B14]/40 to-transparent" />
@@ -104,19 +163,38 @@ export const Hero: React.FC<HeroProps> = ({
             <span className="font-mono text-slate-200">Govt. Regd 10ICYPM6628G1Z4</span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <button
+              type="button"
+              onClick={toggleVideoPlayback}
+              aria-label={isVideoPlaying ? 'Pause background mountain video' : 'Play background mountain video'}
+              className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white normal-case tracking-normal font-semibold text-xs py-1.5 px-2.5 rounded-md border border-white/15 bg-slate-900/75 hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              {isVideoPlaying ? (
+                <>
+                  <Pause className="w-3 h-3 text-amber-300" aria-hidden="true" />
+                  <span>Pause Video</span>
+                </>
+              ) : (
+                <>
+                  <Play className="w-3 h-3 text-amber-300" aria-hidden="true" />
+                  <span>Play Video</span>
+                </>
+              )}
+            </button>
+
             <a
               href="https://wa.me/9157655752?text=Hello%20Overseas%20Travel%20Assistance,%20I%20would%20like%20to%20plan%20a%20journey."
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 transition-colors normal-case tracking-normal font-semibold text-xs"
             >
-              <MessageCircle className="w-3.5 h-3.5" />
+              <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
               <span className="tabular-nums">+91 9157655752</span>
             </a>
 
             <div className="flex items-center gap-2">
-              <label htmlFor="hero-currency-select" className="text-slate-400">
+              <label htmlFor="hero-currency-select" className="text-slate-300">
                 Tariff
               </label>
               <select
@@ -126,10 +204,10 @@ export const Hero: React.FC<HeroProps> = ({
                   const found = currencies.find((c) => c.code === e.target.value);
                   if (found) onCurrencyChange(found);
                 }}
-                className="bg-slate-900/90 border border-white/15 rounded-md px-2.5 py-1 text-xs font-semibold text-white tracking-normal focus:outline-none focus:border-amber-400 cursor-pointer"
+                className="bg-slate-900 border border-white/20 rounded-md px-2.5 py-1.5 text-xs font-semibold text-white tracking-normal focus:outline-none focus:border-amber-400 cursor-pointer"
               >
                 {currencies.map((curr) => (
-                  <option key={curr.code} value={curr.code}>
+                  <option key={curr.code} value={curr.code} className="bg-slate-900 text-white">
                     {curr.code} ({curr.symbol})
                   </option>
                 ))}
@@ -141,10 +219,7 @@ export const Hero: React.FC<HeroProps> = ({
         {/* Display Typography & Primary Actions */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end my-auto">
           <div className="lg:col-span-8 space-y-5">
-            <h1
-              className="font-display font-extrabold tracking-tight text-white leading-[1.03]"
-              style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.75rem)' }}
-            >
+            <h1 id="hero-heading" className="font-display font-extrabold tracking-tight text-white leading-[1.03] text-[clamp(2.5rem,5.2vw,4.75rem)]">
               Explore the Himalayas.{' '}
               <span className="text-amber-200 block sm:inline">
                 Travel with clinical confidence.
@@ -161,17 +236,17 @@ export const Hero: React.FC<HeroProps> = ({
                 onClick={() => onNavigateSection('kailash-mansarovar')}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold uppercase tracking-[0.12em] transition-colors duration-150 cursor-pointer"
               >
-                <span>Kailash Yatra 2026</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>Kailash Yatra 2027-28</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
 
               <button
                 type="button"
                 onClick={() => onNavigateSection('indian-tourists')}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-bold uppercase tracking-[0.12em] backdrop-blur-sm transition-colors duration-150 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-bold uppercase tracking-[0.12em] transition-colors duration-150 cursor-pointer"
               >
                 <span>Indian Tourist Packages</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
 
               <button
@@ -214,7 +289,7 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="space-y-4">
           <form
             onSubmit={handleSubmit}
-            className="bg-[#0C1322]/90 border border-white/15 rounded-xl p-3.5 sm:p-4 backdrop-blur-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end"
+            className="bg-[#0C1322]/95 border border-white/15 rounded-xl p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end"
           >
             <div>
               <label htmlFor="hero-region" className="block text-[10px] font-bold text-slate-400 uppercase tracking-[0.14em] mb-1">
@@ -274,13 +349,13 @@ export const Hero: React.FC<HeroProps> = ({
               type="submit"
               className="w-full bg-white hover:bg-amber-200 text-slate-950 font-bold py-2.5 px-4 rounded-lg text-xs uppercase tracking-[0.12em] flex items-center justify-center gap-2 transition-colors duration-150 cursor-pointer"
             >
-              <Search className="w-3.5 h-3.5" />
+              <Search className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Filter Expeditions</span>
             </button>
           </form>
 
           {/* Architectural Hairline Anchor Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 border border-white/10 rounded-xl overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-white/10 bg-[#0A101D]/80 backdrop-blur-sm">
+          <div className="grid grid-cols-2 lg:grid-cols-4 border border-white/10 rounded-xl overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-white/10 bg-[#0A101D]/95">
             {anchorCards.map((card) => {
               const Icon = card.icon;
               return (
@@ -290,17 +365,17 @@ export const Hero: React.FC<HeroProps> = ({
                   onClick={() => onNavigateSection(card.id)}
                   className="text-left p-3.5 sm:p-4 hover:bg-white/[0.05] transition-colors duration-150 group cursor-pointer flex items-start justify-between gap-2"
                 >
-                  <div>
-                    <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-slate-400 mb-1">
-                      <span className="font-mono text-slate-500">{card.num}</span>
-                      <Icon className={`w-3.5 h-3.5 ${card.accent}`} />
-                    </div>
-                    <div className="text-xs sm:text-sm font-bold text-white group-hover:text-amber-200 transition-colors">
+                  <span className="block">
+                    <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-slate-300 mb-1">
+                      <span className="font-mono text-slate-300">{card.num}</span>
+                      <Icon className={`w-3.5 h-3.5 ${card.accent}`} aria-hidden="true" />
+                    </span>
+                    <span className="block text-xs sm:text-sm font-bold text-white group-hover:text-amber-200 transition-colors">
                       {card.label}
-                    </div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">{card.meta}</div>
-                  </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-600 group-hover:text-white transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+                    </span>
+                    <span className="block text-[11px] text-slate-300 mt-0.5">{card.meta}</span>
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-white transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" aria-hidden="true" />
                 </button>
               );
             })}

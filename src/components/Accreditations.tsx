@@ -36,7 +36,11 @@ export const Accreditations: React.FC = () => {
   ];
 
   return (
-    <section className="py-16 sm:py-20 bg-white border-b border-slate-200">
+    <section
+      id="why-choose-us"
+      aria-labelledby="why-choose-us-heading"
+      className="py-16 sm:py-20 bg-white border-b border-slate-200"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
@@ -44,7 +48,10 @@ export const Accreditations: React.FC = () => {
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-rose-600 mb-2">
                 01 / Proven Himalayan Track Record
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
+              <h2
+                id="why-choose-us-heading"
+                className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight"
+              >
                 Why Choose Overseas Travel Assistance?
               </h2>
             </div>
@@ -61,9 +68,9 @@ export const Accreditations: React.FC = () => {
               delay={idx * 0.05}
               className="p-6 sm:p-7 hover:bg-white transition-colors duration-150 flex flex-col justify-between gap-5 group"
             >
-              <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <div className="flex items-center justify-between text-[11px] font-mono text-slate-600">
                 <span>{item.index}</span>
-                <span className="h-px w-6 bg-slate-200 group-hover:bg-rose-500 transition-colors" />
+                <span aria-hidden="true" className="h-px w-6 bg-slate-200 group-hover:bg-rose-500 transition-colors" />
               </div>
 
               <div>

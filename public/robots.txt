@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /infinityfree/
+Disallow: /code.html
+Disallow: /standalone.html
 
-# Sitemaps
+# XML Sitemap
 Sitemap: https://ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775.asia-northeast1.run.app/sitemap.xml
-Sitemap: https://ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775.asia-northeast1.run.app/standalone.html

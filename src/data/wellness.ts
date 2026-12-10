@@ -1,6 +1,6 @@
 import { WellnessPackage } from "../types.ts";
-import wellnessRetreatImg from "../assets/images/himalayan_wellness_retreat_1795333824313.jpg";
-import langtangLakeImg from "../assets/images/langtang_glacial_lake_1795333823500.jpg";
+import wellnessRetreatImg from "../assets/images/himalayan_wellness_retreat_1795333824313.webp";
+import langtangLakeImg from "../assets/images/langtang_glacial_lake_1795333823500.webp";
 
 export const wellnessPackages: WellnessPackage[] = [
   {

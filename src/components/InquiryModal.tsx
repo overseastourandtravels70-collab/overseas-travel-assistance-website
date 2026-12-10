@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Check, MessageCircle, Send, X } from 'lucide-react';
+import { getAttribution } from '../utils/attribution.ts';
 
 interface InquiryModalProps {
   isOpen: boolean;
@@ -17,6 +18,9 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
   const [phone, setPhone] = useState('');
   const [details, setDetails] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (initialSubject) {
@@ -25,38 +29,94 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
     }
   }, [initialSubject]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    lastTriggerRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const focusTimer = window.setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 20);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      lastTriggerRef.current?.focus();
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    const attribution = getAttribution();
+    try {
+      await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          phone,
+          email,
+          service: initialSubject || 'Quick Modal Inquiry',
+          notes: details,
+          attribution,
+        }),
+      });
+    } catch {
+      // Fall back smoothly to local confirmation + WhatsApp dispatch
+    } finally {
+      setSubmitting(false);
+      setSubmitted(true);
+    }
   };
 
   const handleWhatsAppSend = (number?: '9157655752' | '9779812117278' | React.MouseEvent) => {
     const target = typeof number === 'string' ? number : '9157655752';
-    const text = `Hello Overseas Travel Assistance!\nI am inquiring from your website:\nName: ${name || 'Guest'}\nEmail: ${email || 'N/A'}\nPhone: ${phone || 'N/A'}\nDetails: ${details || initialSubject || 'I would like to discuss a customized Himalayan trekking & wellness trip.'}`;
+    const attr = getAttribution();
+    const text = `Hello Overseas Travel Assistance!\nI am inquiring from your website:\nName: ${name || 'Guest'}\nEmail: ${email || 'N/A'}\nPhone: ${phone || 'N/A'}\nDetails: ${details || initialSubject || 'I would like to discuss a customized Himalayan trekking & wellness trip.'}\n[Source: ${attr.source} (${attr.device})]`;
     const url = `https://wa.me/${target}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank');
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-fadeIn">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="inquiry-modal-title"
+      className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-fadeIn"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div className="relative w-full max-w-lg bg-[#070B14] border border-white/15 rounded-2xl shadow-2xl p-6 sm:p-8 my-8 text-white">
         <button
+          ref={closeButtonRef}
           type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-lg bg-slate-900 text-slate-400 hover:text-white transition-colors cursor-pointer"
+          className="absolute top-4 right-4 min-w-[44px] min-h-[44px] rounded-lg bg-slate-900 text-slate-200 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
           aria-label="Close inquiry modal"
         >
-          <X className="w-5 h-5" />
+          <X className="w-5 h-5" aria-hidden="true" />
         </button>
 
-        <div className="mb-6">
+        <div className="mb-6 pr-12">
           <span className="text-[11px] font-bold text-rose-400 uppercase tracking-[0.16em] block mb-1">
             Quick Consultation &amp; Booking
           </span>
-          <h3 className="text-2xl font-bold font-display">Inquire With Our Team</h3>
-          <p className="text-xs text-slate-400 mt-1 tabular-nums">
+          <h2 id="inquiry-modal-title" className="text-2xl font-bold font-display">
+            Inquire With Our Team
+          </h2>
+          <p className="text-xs text-slate-300 mt-1 tabular-nums">
             WhatsApp: +91 9157655752 (India) · +977 9812117278 (Nepal)
           </p>
         </div>
@@ -64,9 +124,9 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
         {submitted ? (
           <div className="py-6 text-center space-y-4">
             <div className="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
-              <Check className="w-6 h-6" />
+              <Check className="w-6 h-6" aria-hidden="true" />
             </div>
-            <h4 className="text-lg font-bold">Inquiry Logged Successfully</h4>
+            <h3 className="text-lg font-bold">Inquiry Logged Successfully</h3>
             <p className="text-xs text-slate-300">
               Our travel specialists will connect with you on WhatsApp or email shortly.
             </p>
@@ -74,9 +134,9 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
               <button
                 type="button"
                 onClick={handleWhatsAppSend}
-                className="w-full py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>Chat on WhatsApp Directly</span>
               </button>
               <button
@@ -91,7 +151,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="modal-name" className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+              <label htmlFor="modal-name" className="block text-[11px] font-semibold uppercase tracking-wider text-slate-300 mb-1">
                 Your Name
               </label>
               <input
@@ -107,7 +167,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="modal-email" className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                <label htmlFor="modal-email" className="block text-[11px] font-semibold uppercase tracking-wider text-slate-300 mb-1">
                   Email
                 </label>
                 <input
@@ -122,7 +182,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
               </div>
 
               <div>
-                <label htmlFor="modal-phone" className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                <label htmlFor="modal-phone" className="block text-[11px] font-semibold uppercase tracking-wider text-slate-300 mb-1">
                   WhatsApp / Phone
                 </label>
                 <input
@@ -138,7 +198,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
             </div>
 
             <div>
-              <label htmlFor="modal-details" className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+              <label htmlFor="modal-details" className="block text-[11px] font-semibold uppercase tracking-wider text-slate-300 mb-1">
                 Trip Details or Questions
               </label>
               <textarea
@@ -154,20 +214,21 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
             <div className="pt-2 flex flex-col gap-2">
               <button
                 type="submit"
-                className="w-full py-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                disabled={submitting}
+                className="w-full py-3 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:opacity-60 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
-                <Send className="w-4 h-4" />
-                <span>Submit Inquiry</span>
+                <Send className="w-4 h-4" aria-hidden="true" />
+                <span>{submitting ? 'Sending...' : 'Submit Inquiry'}</span>
               </button>
 
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => handleWhatsAppSend('9157655752')}
-                  className="py-2.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  className="py-2.5 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                   title="Send to India Desk"
                 >
-                  <MessageCircle className="w-3.5 h-3.5" />
+                  <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>WhatsApp (IN)</span>
                 </button>
 
@@ -177,7 +238,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                   className="py-2.5 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                   title="Send to Nepal Desk"
                 >
-                  <MessageCircle className="w-3.5 h-3.5" />
+                  <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>WhatsApp (NP)</span>
                 </button>
               </div>

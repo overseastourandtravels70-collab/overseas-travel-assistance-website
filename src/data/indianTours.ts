@@ -1,7 +1,7 @@
 import { IndianTour } from "../types.ts";
-import kailashDawnImg from "../assets/images/kailash_mansarovar_dawn_1795333824140.jpg";
-import langtangLakeImg from "../assets/images/langtang_glacial_lake_1795333823500.jpg";
-import kathmanduStupaImg from "../assets/images/kathmandu_heritage_stupa_1795333823857.jpg";
+import kailashDawnImg from "../assets/images/kailash_mansarovar_dawn_1795333824140.webp";
+import langtangLakeImg from "../assets/images/langtang_glacial_lake_1795333823500.webp";
+import kathmanduStupaImg from "../assets/images/kathmandu_heritage_stupa_1795333823857.webp";
 
 export const indianTours: IndianTour[] = [
   {
@@ -29,7 +29,7 @@ export const indianTours: IndianTour[] = [
     "originalPriceUSD": "$590",
     "priceUSD": "$560",
     "badge": "Everest View Without Harsh Trekking",
-    "image": "/images/pashupatinath-everest.jpg",
+    "image": "/images/pashupatinath-everest.webp",
     "highlights": [
       "Special evening Maha Aarti at holy Pashupatinath temple",
       "Scenic mountain flight view of Mt. Everest, Lhotse & Ama Dablam",

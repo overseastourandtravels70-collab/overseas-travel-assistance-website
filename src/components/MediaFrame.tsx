@@ -7,6 +7,8 @@ interface MediaFrameProps {
   className?: string;
   imgClassName?: string;
   priority?: boolean;
+  width?: number;
+  height?: number;
 }
 
 export const MediaFrame: React.FC<MediaFrameProps> = ({
@@ -15,6 +17,8 @@ export const MediaFrame: React.FC<MediaFrameProps> = ({
   className = '',
   imgClassName = '',
   priority = false,
+  width = 800,
+  height = 600,
 }) => {
   const [hasError, setHasError] = useState(false);
 
@@ -26,14 +30,15 @@ export const MediaFrame: React.FC<MediaFrameProps> = ({
         aria-label={alt}
       >
         <div
+          aria-hidden="true"
           className="absolute inset-0 opacity-20"
           style={{
             backgroundImage:
               'radial-gradient(circle at 20% 20%, rgba(225,29,72,0.25), transparent 55%), radial-gradient(circle at 80% 80%, rgba(245,158,11,0.2), transparent 55%)',
           }}
         />
-        <Mountain className="w-8 h-8 text-slate-500 mb-2 relative z-10" />
-        <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-slate-400 relative z-10 px-4 text-center">
+        <Mountain className="w-8 h-8 text-slate-500 mb-2 relative z-10" aria-hidden="true" />
+        <span aria-hidden="true" className="text-[11px] uppercase tracking-[0.2em] font-semibold text-slate-400 relative z-10 px-4 text-center">
           {alt}
         </span>
       </div>
@@ -45,9 +50,11 @@ export const MediaFrame: React.FC<MediaFrameProps> = ({
       <img
         src={src}
         alt={alt}
+        width={width}
+        height={height}
         referrerPolicy="no-referrer"
         loading={priority ? 'eager' : 'lazy'}
-        decoding={priority ? 'sync' : 'async'}
+        decoding="async"
         fetchPriority={priority ? 'high' : 'auto'}
         onError={() => setHasError(true)}
         className={`w-full h-full object-cover ${imgClassName}`}

@@ -1,0 +1,1 @@
+var e=`/assets/kathmandu_heritage_stupa_1795333823857-BaS9b4a2.webp`;export{e as t};

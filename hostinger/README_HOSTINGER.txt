@@ -36,19 +36,23 @@ All production website files are ready inside hostinger/public_html/:
   - index.html      -> Compiled React SPA entry point
   - assets/         -> Compiled CSS & JS bundles
   - images/         -> High-resolution destination & brand images
+  - favicon.ico     -> Website tab icon
   - .htaccess       -> Hostinger LiteSpeed/Apache HTTPS, caching & SPA routing
   - contact.php     -> Native PHP contact form processor (email + WhatsApp)
   - robots.txt      -> Search engine crawler directives
   - sitemap.xml     -> Search engine XML sitemap
+  - sitemap.html    -> User-friendly HTML sitemap page
   - standalone.html -> Optional single-file self-contained HTML backup
 
 --------------------------------------------------------------------------------
-PART 3: HOW TO UPLOAD TO HOSTINGER
+PART 3: HOW TO UPLOAD TO HOSTINGER (SHARED / CLOUD WEB HOSTING)
 --------------------------------------------------------------------------------
-METHOD A: Hostinger Browser File Manager (No FTP software needed)
+METHOD A: Hostinger Browser File Manager (Fastest — No FTP software needed)
 1. In Hostinger hPanel -> Files -> File Manager -> Open "public_html".
 2. Delete the default "default.php" placeholder file if present.
-3. Upload everything INSIDE hostinger/public_html/ directly into /public_html.
+3. Upload everything INSIDE hostinger/public_html/ directly into /public_html
+   (make sure .htaccess and hidden files are enabled/uploaded too).
+4. In hPanel -> Security -> SSL, verify SSL is active for your domain.
 
 METHOD B: FileZilla FTP Client
 1. Open FileZilla and enter your Hostinger FTP Host, FTP Username, FTP Password, Port 21.
@@ -61,4 +65,13 @@ METHOD C: Automated Script (hostinger/ftp-deploy.sh)
   export FTP_USER="u123456789.yourname"
   export FTP_PASSWORD="your_ftp_password"
   bash hostinger/ftp-deploy.sh
+
+--------------------------------------------------------------------------------
+PART 4: OPTIONAL — HOSTINGER NODE.JS / NEXT.JS DEPLOYMENT (/nextjs)
+--------------------------------------------------------------------------------
+If you purchased a Hostinger Node.js Web App or VPS/Cloud plan and want to run
+the Next.js version instead of static public_html:
+1. Upload the contents of the "nextjs/" folder to your Hostinger Node.js app root.
+2. Set Node.js version to 20+ and build command to: npm install && npm run build
+3. Set start command to: npm start
 ================================================================================

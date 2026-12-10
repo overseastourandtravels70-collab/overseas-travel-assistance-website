@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     'Explore Nepal & Tibet with clinical confidence. Book Kailash Mansarovar Yatra, Everest Base Camp, Muktinath packages with 24/7 medical support & pure Jain food.',
   keywords: [
     'Nepal trekking',
-    'Kailash Mansarovar Yatra 2026',
+    'Kailash Mansarovar Yatra 2027-28',
     'Everest Base Camp trek',
     'Muktinath tour package',
     'Annapurna circuit',
@@ -65,6 +65,12 @@ export const metadata: Metadata = {
     description:
       'Explore Nepal & Tibet with clinical confidence. Book Kailash Mansarovar Yatra, Everest Base Camp, Muktinath packages with 24/7 medical support.',
     images: ['/images/hero-everest.jpg'],
+  },
+  verification: {
+    google: [
+      'GvpJhVKnArrWbDNoXMo2ut0PXdsgaOo6Mfg4pasuHUg',
+      'Pwnre1I6qypa952S5dVJ_paSfJRdzqCLtmkqzsaTSAI',
+    ],
   },
 };
 

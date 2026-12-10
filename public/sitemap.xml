@@ -3,43 +3,29 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775.asia-northeast1.run.app/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775.asia-northeast1.run.app/images/machhapuchhre.jpg</image:loc>
-      <image:title>Himalayan Expedition and Trekking in Nepal</image:title>
+      <image:title>Overseas Travel Assistance Nepal - Himalayan Expeditions &amp; Trekking</image:title>
     </image:image>
-  </url>
-  <url>
-    <loc>https://ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775.asia-northeast1.run.app/#indian-tourists</loc>
-    <lastmod>2026-10-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
     <image:image>
       <image:loc>https://ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775.asia-northeast1.run.app/images/pashupatinath-everest.jpg</image:loc>
-      <image:title>Special Packages for Indian Tourists - Muktinath and Pashupatinath</image:title>
+      <image:title>Special Indian Tourist Packages - Muktinath &amp; Pashupatinath Darshan</image:title>
     </image:image>
-  </url>
-  <url>
-    <loc>https://ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775.asia-northeast1.run.app/#kailash-mansarovar</loc>
-    <lastmod>2026-10-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775.asia-northeast1.run.app/#treks</loc>
-    <lastmod>2026-10-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
     <image:image>
       <image:loc>https://ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775.asia-northeast1.run.app/images/thorong-la-pass.jpg</image:loc>
-      <image:title>Annapurna Circuit and Thorong La Pass</image:title>
+      <image:title>Annapurna Circuit, Kailash Yatra &amp; Everest Base Camp Treks</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775.asia-northeast1.run.app/images/company-logo.jpg</image:loc>
+      <image:title>Overseas Travel Assistance Nepal Official Crest</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775.asia-northeast1.run.app/standalone.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <loc>https://ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775.asia-northeast1.run.app/sitemap.html</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

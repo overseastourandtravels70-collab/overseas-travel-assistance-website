@@ -148,3 +148,27 @@ export interface GalleryItem {
   image: string;
   span: string;
 }
+
+export interface BlogPostSection {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+export interface BlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: 'Altitude Medicine' | 'Kailash & Pilgrimage' | 'Trekking Guides' | 'Nepal Travel Tips';
+  publishedAt: string;
+  readTime: string;
+  author: string;
+  authorRole: string;
+  image: string;
+  featured?: boolean;
+  keyTakeaways: string[];
+  sections: BlogPostSection[];
+  relatedInquirySubject: string;
+}
+

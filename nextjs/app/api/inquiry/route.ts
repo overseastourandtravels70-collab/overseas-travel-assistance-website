@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { name, phone, email, service, travelMonth, travelers, message } = body;
+    const { name, phone, email, service, travelMonth, travelers, message, attribution } = body;
 
     if (!name || !phone) {
       return NextResponse.json(
@@ -12,6 +12,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const sourceLabel = attribution?.source ? String(attribution.source) : 'Direct';
     const summary = [
       'Namaste Overseas Travel Assistance Nepal!',
       `Name: ${String(name)}`,
@@ -21,6 +22,7 @@ export async function POST(request: NextRequest) {
       `Travel Window: ${String(travelMonth || 'Flexible')}`,
       `Travelers: ${String(travelers || '1')}`,
       `Message: ${String(message || 'Please share complete itinerary and tariff details.')}`,
+      `[Source: ${sourceLabel}]`,
     ].join('\n');
 
     const whatsappUrl = `https://wa.me/9157655752?text=${encodeURIComponent(summary)}`;
@@ -28,6 +30,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message: 'Inquiry received successfully. Our expedition desk will reply shortly.',
+      attribution: attribution || null,
       whatsappUrl,
       receivedAt: new Date().toISOString(),
     });

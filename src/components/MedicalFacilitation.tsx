@@ -9,7 +9,7 @@ interface MedicalFacilitationProps {
 
 export const MedicalFacilitation: React.FC<MedicalFacilitationProps> = ({ onOpenInquiry }) => {
   return (
-    <section id="medical-tourism" className="py-20 sm:py-24 bg-white border-t border-slate-200">
+    <section id="medical-tourism" aria-labelledby="medical-tourism-heading" className="py-20 sm:py-24 bg-white border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
@@ -17,7 +17,7 @@ export const MedicalFacilitation: React.FC<MedicalFacilitationProps> = ({ onOpen
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-700 mb-2">
                 10 / International Patient Facilitation
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
+              <h2 id="medical-tourism-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
                 Clinical Care in Kathmandu
               </h2>
             </div>
@@ -36,7 +36,7 @@ export const MedicalFacilitation: React.FC<MedicalFacilitationProps> = ({ onOpen
                     <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-cyan-700 font-bold">
                       {service.costSavings}
                     </span>
-                    <span className="text-[11px] font-mono text-slate-400">
+                    <span className="text-[11px] font-mono text-slate-600 font-semibold">
                       0{idx + 1}
                     </span>
                   </div>
@@ -55,7 +55,7 @@ export const MedicalFacilitation: React.FC<MedicalFacilitationProps> = ({ onOpen
                     </h4>
                     {service.features.map((item, i) => (
                       <div key={i} className="flex items-start gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-cyan-600 shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-cyan-600 shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{item}</span>
                       </div>
                     ))}
@@ -63,13 +63,13 @@ export const MedicalFacilitation: React.FC<MedicalFacilitationProps> = ({ onOpen
                 </div>
 
                 <div className="pt-4 border-t border-slate-200 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
                     <span className="flex items-center gap-1.5 font-medium tabular-nums">
-                      <Clock className="w-3.5 h-3.5 text-slate-400" />
+                      <Clock className="w-3.5 h-3.5 text-slate-600" aria-hidden="true" />
                       Turnaround: {service.turnaround}
                     </span>
                     <span className="flex items-center gap-1.5 font-medium text-slate-700">
-                      <Building className="w-3.5 h-3.5 text-cyan-600" />
+                      <Building className="w-3.5 h-3.5 text-cyan-700" aria-hidden="true" />
                       Partner Accredited Facilities
                     </span>
                   </div>
@@ -80,7 +80,7 @@ export const MedicalFacilitation: React.FC<MedicalFacilitationProps> = ({ onOpen
                     className="w-full py-2.5 px-4 rounded-lg bg-slate-950 hover:bg-cyan-700 text-white font-bold text-xs uppercase tracking-[0.1em] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <span>Inquire About This Service</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 </div>
               </div>

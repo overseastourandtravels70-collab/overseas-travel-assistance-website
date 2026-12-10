@@ -15,6 +15,20 @@
   h1, h2, h3 {
     text-wrap: balance;
   }
+
+  main > section:not(#hero) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #e11d48;
+    outline-offset: 2px;
+  }
 }
 
 .font-display {
@@ -77,7 +91,6 @@
 
 .animate-ken-burns {
   animation: kenBurnsDrift 24s ease-in-out infinite;
-  will-change: transform;
 }
 
 .agency-underline {

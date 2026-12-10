@@ -62,7 +62,7 @@ export const SafetyStandards: React.FC<SafetyStandardsProps> = ({ onOpenInquiry 
   ];
 
   return (
-    <section id="medical" className="py-20 sm:py-24 bg-white border-t border-slate-200">
+    <section id="medical" aria-labelledby="medical-heading" className="py-20 sm:py-24 bg-white border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
@@ -70,7 +70,7 @@ export const SafetyStandards: React.FC<SafetyStandardsProps> = ({ onOpenInquiry 
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 mb-2">
                 08 / Wilderness Safety Governance
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
+              <h2 id="medical-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
                 Himalayan Safety Standards
               </h2>
             </div>
@@ -90,9 +90,9 @@ export const SafetyStandards: React.FC<SafetyStandardsProps> = ({ onOpenInquiry 
                 className="p-7 bg-white hover:bg-slate-50/70 transition-colors duration-150 flex flex-col justify-between gap-6 border-b border-slate-200 lg:[&:nth-last-child(-n+3)]:border-b-0"
               >
                 <div>
-                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-5">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-600 mb-5">
                     <span>{item.num}</span>
-                    <Icon className="w-5 h-5 text-emerald-600" />
+                    <Icon className="w-5 h-5 text-emerald-700" aria-hidden="true" />
                   </div>
                   <h3 className="text-lg font-bold text-slate-950 font-display mb-2">
                     {item.title}
@@ -109,7 +109,7 @@ export const SafetyStandards: React.FC<SafetyStandardsProps> = ({ onOpenInquiry 
           <div className="mt-10 p-6 sm:p-8 rounded-2xl bg-[#070B14] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 text-emerald-400 text-[11px] font-bold uppercase tracking-[0.16em]">
-                <HeartPulse className="w-4 h-4" />
+                <HeartPulse className="w-4 h-4" aria-hidden="true" />
                 <span>Wilderness Tele-Medicine Screen</span>
               </div>
               <h3 className="text-xl font-bold font-display">
@@ -125,7 +125,7 @@ export const SafetyStandards: React.FC<SafetyStandardsProps> = ({ onOpenInquiry 
               className="shrink-0 py-3 px-5 rounded-lg bg-white text-slate-950 hover:bg-emerald-200 font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <span>Consult Medical Team</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
         </Reveal>
