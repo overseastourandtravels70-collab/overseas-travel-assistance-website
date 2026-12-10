@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next';
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = (
     process.env.NEXT_PUBLIC_SITE_URL ||
-    'https://ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775.asia-northeast1.run.app'
+    'https://overseastravelsassistance.com'
   ).replace(/\/$/, '');
 
   const lastModified = new Date('2026-12-01T00:00:00Z');

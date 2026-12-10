@@ -2,6 +2,7 @@ import React from 'react';
 import { Logo } from './Logo.tsx';
 import {
   Compass,
+  Globe,
   HeartPulse,
   Lock,
   Mail,
@@ -61,6 +62,16 @@ export const Footer: React.FC<FooterProps> = ({
               >
                 <Mail className="w-4 h-4 text-rose-400" aria-hidden="true" />
                 <span>overseastourandtravels70@gmail.com</span>
+              </a>
+
+              <a
+                href="https://overseastravelsassistance.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-amber-300 hover:text-amber-200 transition-colors font-semibold"
+              >
+                <Globe className="w-4 h-4" aria-hidden="true" />
+                <span>overseastravelsassistance.com</span>
               </a>
 
               <div className="flex items-start gap-2 text-slate-300">

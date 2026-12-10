@@ -10,10 +10,17 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
+const isAiStudioDev =
+  process.env.npm_lifecycle_event === 'dev' || process.env.DISABLE_HMR === 'true';
+const hasBuiltDist = fs.existsSync(path.resolve(__dirname, 'dist', 'index.html'));
 const isProduction =
   process.env.NODE_ENV === 'production' ||
-  (!fs.existsSync(path.resolve(__dirname, 'src')) &&
-    fs.existsSync(path.resolve(__dirname, 'dist', 'index.html')));
+  (!isAiStudioDev && hasBuiltDist) ||
+  (!fs.existsSync(path.resolve(__dirname, 'src')) && hasBuiltDist);
+
+const CANONICAL_SITE_URL = (
+  process.env.CANONICAL_SITE_URL || 'https://overseastravelsassistance.com'
+).replace(/\/$/, '');
 
 // Server-side data directory & ephemeral fallback session key
 const DATA_DIR = path.resolve(__dirname, '.data');
@@ -269,6 +276,8 @@ app.use((req, res, next) => {
   if (
     origin &&
     (origin === currentOrigin ||
+      origin === 'https://overseastravelsassistance.com' ||
+      origin === 'https://www.overseastravelsassistance.com' ||
       origin.endsWith('.run.app') ||
       origin.includes('localhost') ||
       origin.includes('127.0.0.1'))
@@ -304,14 +313,10 @@ app.get('/api/health', (req: Request, res: Response) => {
   });
 });
 
-// Dynamic XML Sitemap (matches the live request host)
-app.get('/sitemap.xml', (req: Request, res: Response) => {
-  const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
-  const proto = forwardedProto || req.protocol || 'https';
-  const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || 'localhost:3000');
-  const safeHost = rawHost.replace(/[^a-zA-Z0-9.\-:]/g, '');
-  const baseUrl = `${proto}://${safeHost}`;
-  const lastmod = '2026-12-01';
+// XML Sitemap (canonical domain: https://overseastravelsassistance.com)
+app.get('/sitemap.xml', (_req: Request, res: Response) => {
+  const baseUrl = CANONICAL_SITE_URL;
+  const lastmod = '2026-12-10';
 
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
@@ -349,14 +354,10 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
 </urlset>`);
 });
 
-app.get('/robots.txt', (req: Request, res: Response) => {
-  const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
-  const proto = forwardedProto || req.protocol || 'https';
-  const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || 'localhost:3000');
-  const safeHost = rawHost.replace(/[^a-zA-Z0-9.\-:]/g, '');
+app.get('/robots.txt', (_req: Request, res: Response) => {
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
-  res.send(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /infinityfree/\nDisallow: /code.html\nDisallow: /standalone.html\n\nSitemap: ${proto}://${safeHost}/sitemap.xml\n`);
+  res.send(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /infinityfree/\nDisallow: /code.html\nDisallow: /standalone.html\n\nSitemap: ${CANONICAL_SITE_URL}/sitemap.xml\n`);
 });
 
 // Safe Read-Only Online Source Code API
@@ -802,15 +803,22 @@ app.get(
 const getRequestOrigin = (req: Request) => {
   const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
   const proto = forwardedProto || req.protocol || 'https';
-  const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || 'localhost:3000');
+  const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || '');
   const safeHost = rawHost.replace(/[^a-zA-Z0-9.\-:]/g, '');
+  if (safeHost.includes('.run.app') || safeHost.includes('ai.studio')) {
+    return `${proto}://${safeHost}`;
+  }
+  if (!safeHost || isProduction || safeHost.includes('overseastravelsassistance.com') || safeHost.includes('hostingersite.com')) {
+    return CANONICAL_SITE_URL;
+  }
   return `${proto}://${safeHost}`;
 };
 
 const rewriteCanonicalUrls = (html: string, origin: string) =>
   html
     .replace(/https:\/\/overseas-travel-assistance\.ai\.studio/g, origin)
-    .replace(/https:\/\/ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775\.asia-northeast1\.run\.app/g, origin);
+    .replace(/https:\/\/ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775\.asia-northeast1\.run\.app/g, origin)
+    .replace(/https:\/\/overseastravelsassistance\.com/g, origin);
 
 const LCP_PRELOAD_LINK =
   '</images/hero-everest-768.webp>; rel=preload; as=image; type="image/webp"; imagesrcset="/images/hero-everest-480.webp 480w, /images/hero-everest-768.webp 768w, /images/hero-everest-960.webp 960w, /images/hero-everest-1376.webp 1376w"; imagesizes="100vw"; fetchpriority=high';
