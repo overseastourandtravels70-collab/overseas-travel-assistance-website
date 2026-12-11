@@ -65,9 +65,6 @@ const TrekModal = lazy(() =>
 const InquiryModal = lazy(() =>
   import('./components/InquiryModal.tsx').then((m) => ({ default: m.InquiryModal }))
 );
-const AdminModal = lazy(() =>
-  import('./components/AdminModal.tsx').then((m) => ({ default: m.AdminModal }))
-);
 
 export default function App() {
   const savedPrefs = loadUserPreferences();
@@ -77,7 +74,6 @@ export default function App() {
   const [currentCurrency, setCurrentCurrency] = useState<Currency>(initialCurrency);
   const [selectedTrek, setSelectedTrek] = useState<Trek | null>(null);
   const [isInquiryOpen, setIsInquiryOpen] = useState<boolean>(false);
-  const [isAdminOpen, setIsAdminOpen] = useState<boolean>(false);
   const [inquirySubject, setInquirySubject] = useState<string>('');
   const [selectedRegionFilter, setSelectedRegionFilter] = useState<string>(
     savedPrefs.region || 'all'
@@ -91,15 +87,6 @@ export default function App() {
 
   useEffect(() => {
     captureAttribution();
-    const checkAdminHash = () => {
-      const hash = window.location.hash.toLowerCase();
-      if (hash === '#admin' || hash === '#admin-login') {
-        setIsAdminOpen(true);
-      }
-    };
-    checkAdminHash();
-    window.addEventListener('hashchange', checkAdminHash);
-    return () => window.removeEventListener('hashchange', checkAdminHash);
   }, []);
 
   const handleCurrencyChange = (currency: Currency) => {
@@ -133,7 +120,6 @@ export default function App() {
       <Header
         onOpenInquiry={openInquiry}
         onNavigateSection={scrollToSection}
-        onOpenAdmin={() => setIsAdminOpen(true)}
       />
 
       <main id="main-content" tabIndex={-1} className="flex-1 bg-white outline-none">
@@ -201,7 +187,6 @@ export default function App() {
         <Footer
           onNavigateSection={scrollToSection}
           onOpenInquiry={openInquiry}
-          onOpenAdmin={() => setIsAdminOpen(true)}
         />
       </Suspense>
 
@@ -223,13 +208,6 @@ export default function App() {
             isOpen={isInquiryOpen}
             initialSubject={inquirySubject}
             onClose={() => setIsInquiryOpen(false)}
-          />
-        )}
-
-        {isAdminOpen && (
-          <AdminModal
-            isOpen={isAdminOpen}
-            onClose={() => setIsAdminOpen(false)}
           />
         )}
 

@@ -164,18 +164,8 @@ export const PatientJourney: React.FC<PatientJourneyProps> = ({ onOpenInquiry })
                   <p className="text-sm italic text-slate-700 leading-relaxed mb-4">
                     {current.quote}
                   </p>
-                  <div className="flex items-center gap-3 pt-3 border-t border-slate-200">
-                    <div className="w-8 h-8 rounded-lg bg-slate-950 flex items-center justify-center text-white font-bold text-[11px] font-mono">
-                      OTA
-                    </div>
-                    <div>
-                      <span className="text-xs font-bold text-slate-900 block">
-                        Verified Expedition Traveler
-                      </span>
-                      <span className="text-[11px] text-slate-500">
-                        Clinical &amp; Alpine Cohort
-                      </span>
-                    </div>
+                  <div className="pt-3 border-t border-slate-200 text-xs font-bold text-slate-900">
+                    — Verified Expedition Traveler
                   </div>
                 </div>
 

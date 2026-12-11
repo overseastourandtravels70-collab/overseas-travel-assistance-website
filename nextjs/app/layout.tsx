@@ -66,6 +66,13 @@ export const metadata: Metadata = {
       'Explore Nepal & Tibet with clinical confidence. Book Kailash Mansarovar Yatra, Everest Base Camp, Muktinath packages with 24/7 medical support.',
     images: ['/images/hero-everest.jpg'],
   },
+  robots: {
+    index: true,
+    follow: true,
+    other: {
+      robots: 'noai, noimageai',
+    },
+  },
   verification: {
     google: [
       'GvpJhVKnArrWbDNoXMo2ut0PXdsgaOo6Mfg4pasuHUg',

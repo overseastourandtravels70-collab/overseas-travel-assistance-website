@@ -4,7 +4,6 @@ import {
   Compass,
   Globe,
   HeartPulse,
-  Lock,
   Mail,
   MapPin,
   MessageCircle,
@@ -16,13 +15,11 @@ import {
 interface FooterProps {
   onNavigateSection: (sectionId: string) => void;
   onOpenInquiry: (subject?: string) => void;
-  onOpenAdmin: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   onNavigateSection,
   onOpenInquiry,
-  onOpenAdmin,
 }) => {
   return (
     <footer className="bg-[#070B14] border-t border-white/10 text-slate-300 text-xs">
@@ -265,18 +262,95 @@ export const Footer: React.FC<FooterProps> = ({
                   Head Office Contact Desk
                 </button>
               </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={onOpenAdmin}
-                  className="text-amber-300 hover:text-amber-200 font-semibold transition-colors text-left cursor-pointer inline-flex items-center gap-1.5"
-                >
-                  <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Admin Login &amp; Password</span>
-                </button>
-              </li>
             </ul>
           </nav>
+        </div>
+
+        <div className="mb-8 p-4 sm:p-5 rounded-xl bg-slate-900/70 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2
+              id="footer-payment-heading"
+              className="text-sm font-bold text-amber-400 tracking-wide"
+            >
+              We Accept for Payment
+            </h2>
+            <p className="text-[11px] text-slate-300 mt-0.5">
+              Secure international card payments and direct bank wire transfers.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {/* MasterCard */}
+            <div className="w-[88px] h-[52px] rounded-md bg-[#1a237e] border border-white/20 flex items-center justify-center p-1.5">
+              <svg viewBox="0 0 80 48" className="w-full h-full" aria-hidden="true">
+                <circle cx="29" cy="24" r="16" fill="#EB001B" />
+                <circle cx="51" cy="24" r="16" fill="#F79E1B" fillOpacity="0.92" />
+                <text
+                  x="40"
+                  y="27"
+                  textAnchor="middle"
+                  fontSize="10.5"
+                  fontWeight="800"
+                  fontStyle="italic"
+                  fontFamily="sans-serif"
+                  fill="#ffffff"
+                >
+                  MasterCard
+                </text>
+              </svg>
+              <span className="sr-only">MasterCard</span>
+            </div>
+
+            {/* VISA */}
+            <div className="w-[88px] h-[52px] rounded-md bg-white border border-slate-300 flex items-center justify-center p-1.5">
+              <svg viewBox="0 0 80 48" className="w-full h-full" aria-hidden="true">
+                <polygon points="10,16 19,16 14,22" fill="#F79E1B" />
+                <text
+                  x="42"
+                  y="32"
+                  textAnchor="middle"
+                  fontSize="21"
+                  fontWeight="900"
+                  fontStyle="italic"
+                  fontFamily="sans-serif"
+                  letterSpacing="0.5"
+                  fill="#1A1F71"
+                >
+                  VISA
+                </text>
+              </svg>
+              <span className="sr-only">VISA</span>
+            </div>
+
+            {/* Wire Transfer */}
+            <div className="w-[88px] h-[52px] rounded-md bg-[#1976D2] border border-sky-300/30 flex items-center justify-center p-1.5">
+              <svg viewBox="0 0 80 48" className="w-full h-full" aria-hidden="true">
+                <text
+                  x="10"
+                  y="22"
+                  fontSize="15"
+                  fontWeight="800"
+                  fontFamily="sans-serif"
+                  fill="#ffffff"
+                >
+                  wire
+                </text>
+                <polygon points="48,14 55,18 48,22" fill="#bae6fd" />
+                <polygon points="56,14 63,18 56,22" fill="#bae6fd" />
+                <text
+                  x="10"
+                  y="36"
+                  fontSize="13.5"
+                  fontWeight="700"
+                  fontFamily="sans-serif"
+                  fill="#ffffff"
+                >
+                  transfer
+                </text>
+              </svg>
+              <span className="sr-only">Wire Transfer</span>
+            </div>
+          </div>
         </div>
 
         <div className="p-4 sm:p-5 rounded-xl bg-slate-900/70 border border-white/10 text-[11px] text-slate-300 leading-relaxed mb-8">
@@ -325,15 +399,6 @@ export const Footer: React.FC<FooterProps> = ({
             >
               XML Sitemap
             </a>
-            <span className="text-slate-600" aria-hidden="true">|</span>
-            <button
-              type="button"
-              onClick={onOpenAdmin}
-              className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold inline-flex items-center gap-1 cursor-pointer"
-            >
-              <Lock className="w-3 h-3" aria-hidden="true" />
-              <span>Admin Login</span>
-            </button>
           </div>
         </div>
       </div>

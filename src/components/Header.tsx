@@ -1,17 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Logo } from './Logo.tsx';
-import { ArrowUpRight, Lock, Menu, MessageCircle, X } from 'lucide-react';
+import { ArrowUpRight, Menu, MessageCircle, X } from 'lucide-react';
 
 interface HeaderProps {
   onOpenInquiry: (subject?: string) => void;
   onNavigateSection: (sectionId: string) => void;
-  onOpenAdmin?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   onOpenInquiry,
   onNavigateSection,
-  onOpenAdmin,
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -164,20 +162,6 @@ export const Header: React.FC<HeaderProps> = ({
               <span>WhatsApp</span>
             </a>
           </div>
-
-          {onOpenAdmin && (
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenAdmin();
-              }}
-              className="w-full py-2.5 px-3 rounded-lg border border-slate-200 hover:border-slate-300 bg-slate-50 text-slate-800 font-semibold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <Lock className="w-3.5 h-3.5 text-slate-700" aria-hidden="true" />
-              <span>Admin Login &amp; Password</span>
-            </button>
-          )}
         </nav>
       )}
     </header>
