@@ -1,6 +1,7 @@
 import express, { Request, Response } from 'express';
 import compression from 'compression';
 import crypto from 'crypto';
+import http from 'http';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
@@ -817,6 +818,8 @@ async function startServer() {
     });
   }
 
+  const httpServer = http.createServer(app);
+
   if (!isProduction) {
     // Serve public images and uploaded media assets with Range/caching support before Vite middleware in dev
     app.use(
@@ -832,10 +835,53 @@ async function startServer() {
       })
     );
 
+    // When HMR is explicitly disabled (e.g. DISABLE_HMR=true), serve a clean no-op Vite client shim
+    // so Vite 8's default client does not attempt a WebSocket connection to :24678 and throw Unhandled Rejection.
+    if (process.env.DISABLE_HMR === 'true') {
+      app.get('/@vite/client', (_req: Request, res: Response) => {
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-store');
+        res.send(`export function createHotContext() {
+  return {
+    data: {},
+    accept() {},
+    acceptExports() {},
+    dispose() {},
+    prune() {},
+    decline() {},
+    invalidate() {},
+    on() {},
+    off() {},
+    send() {},
+  };
+}
+export function updateStyle(id, content) {
+  let style = document.querySelector('style[data-vite-dev-id="' + id + '"]');
+  if (!style) {
+    style = document.createElement('style');
+    style.setAttribute('data-vite-dev-id', id);
+    document.head.appendChild(style);
+  }
+  style.textContent = content;
+}
+export function removeStyle(id) {
+  const style = document.querySelector('style[data-vite-dev-id="' + id + '"]');
+  if (style) style.remove();
+}
+export function injectQuery(url) {
+  return url;
+}
+`);
+      });
+    }
+
     // In development: transform index.html and sitemap.html with strict canonical URLs & preview noindex
     const { createServer } = await import('vite');
     const vite = await createServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        ws: process.env.DISABLE_HMR === 'true' ? false : { server: httpServer },
+      },
       appType: 'custom',
     });
 
@@ -955,7 +1001,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`🚀 Overseas Travel Assistance Node.js server running at http://0.0.0.0:${PORT}`);
     console.log(`📡 Environment: ${isProduction ? 'Production' : 'Development'}`);
     console.log(`🏥 Healthcheck: http://0.0.0.0:${PORT}/api/health`);

@@ -2,6 +2,7 @@
 import express from "express";
 import compression from "compression";
 import crypto from "crypto";
+import http from "http";
 import path from "path";
 import fs from "fs";
 import { fileURLToPath } from "url";
@@ -684,6 +685,7 @@ async function startServer() {
       return handleStaticPage(req, res, route, file);
     });
   }
+  const httpServer = http.createServer(app);
   if (!isProduction) {
     app.use(
       "/images",
@@ -697,9 +699,49 @@ async function startServer() {
         maxAge: "1d"
       })
     );
+    if (process.env.DISABLE_HMR === "true") {
+      app.get("/@vite/client", (_req, res) => {
+        res.setHeader("Content-Type", "application/javascript; charset=utf-8");
+        res.setHeader("Cache-Control", "no-store");
+        res.send(`export function createHotContext() {
+  return {
+    data: {},
+    accept() {},
+    acceptExports() {},
+    dispose() {},
+    prune() {},
+    decline() {},
+    invalidate() {},
+    on() {},
+    off() {},
+    send() {},
+  };
+}
+export function updateStyle(id, content) {
+  let style = document.querySelector('style[data-vite-dev-id="' + id + '"]');
+  if (!style) {
+    style = document.createElement('style');
+    style.setAttribute('data-vite-dev-id', id);
+    document.head.appendChild(style);
+  }
+  style.textContent = content;
+}
+export function removeStyle(id) {
+  const style = document.querySelector('style[data-vite-dev-id="' + id + '"]');
+  if (style) style.remove();
+}
+export function injectQuery(url) {
+  return url;
+}
+`);
+      });
+    }
     const { createServer } = await import("vite");
     const vite = await createServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        ws: process.env.DISABLE_HMR === "true" ? false : { server: httpServer }
+      },
       appType: "custom"
     });
     app.get("/", async (req, res, next) => {
@@ -804,7 +846,7 @@ async function startServer() {
       res.status(404).send("Page not found");
     });
   }
-  app.listen(PORT, "0.0.0.0", () => {
+  httpServer.listen(PORT, "0.0.0.0", () => {
     console.log(`\u{1F680} Overseas Travel Assistance Node.js server running at http://0.0.0.0:${PORT}`);
     console.log(`\u{1F4E1} Environment: ${isProduction ? "Production" : "Development"}`);
     console.log(`\u{1F3E5} Healthcheck: http://0.0.0.0:${PORT}/api/health`);
