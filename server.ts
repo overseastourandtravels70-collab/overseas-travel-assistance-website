@@ -61,114 +61,9 @@ const writeInquiries = (items: StoredInquiry[]) => {
   fs.renameSync(tmpFile, INQUIRIES_FILE);
 };
 
-const AI_CRAWLER_UA_REGEX =
-  /\b(GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-Web|Claude-SearchBot|Claude-User|anthropic-ai|Google-Extended|GoogleOther|Google-CloudVertexBot|PerplexityBot|Perplexity-User|CCBot|Meta-ExternalAgent|Meta-ExternalFetcher|FacebookBot|Bytespider|Amazonbot|Applebot-Extended|cohere-ai|cohere-training-data-crawler|Diffbot|YouBot|DuckAssistBot|Timpibot|ImagesiftBot|AI2Bot|Ai2Bot-Dolma|omgili|omgilibot|MistralAI-User|DeepSeekBot|PetalBot)\b/i;
-
-const AI_OPT_OUT_ROBOTS_TXT = [
-  '# Content Signals: allow standard search indexing, disallow all AI input & AI training',
-  'Content-Signal: search=yes, ai-input=no, ai-train=no',
-  '',
-  'User-agent: GPTBot',
-  'Disallow: /',
-  '',
-  'User-agent: OAI-SearchBot',
-  'Disallow: /',
-  '',
-  'User-agent: ChatGPT-User',
-  'Disallow: /',
-  '',
-  'User-agent: ClaudeBot',
-  'Disallow: /',
-  '',
-  'User-agent: Claude-Web',
-  'Disallow: /',
-  '',
-  'User-agent: Claude-SearchBot',
-  'Disallow: /',
-  '',
-  'User-agent: Claude-User',
-  'Disallow: /',
-  '',
-  'User-agent: anthropic-ai',
-  'Disallow: /',
-  '',
-  'User-agent: Google-Extended',
-  'Disallow: /',
-  '',
-  'User-agent: GoogleOther',
-  'Disallow: /',
-  '',
-  'User-agent: Google-CloudVertexBot',
-  'Disallow: /',
-  '',
-  'User-agent: PerplexityBot',
-  'Disallow: /',
-  '',
-  'User-agent: Perplexity-User',
-  'Disallow: /',
-  '',
-  'User-agent: CCBot',
-  'Disallow: /',
-  '',
-  'User-agent: Meta-ExternalAgent',
-  'Disallow: /',
-  '',
-  'User-agent: Meta-ExternalFetcher',
-  'Disallow: /',
-  '',
-  'User-agent: FacebookBot',
-  'Disallow: /',
-  '',
-  'User-agent: Bytespider',
-  'Disallow: /',
-  '',
-  'User-agent: Amazonbot',
-  'Disallow: /',
-  '',
-  'User-agent: Applebot-Extended',
-  'Disallow: /',
-  '',
-  'User-agent: cohere-ai',
-  'Disallow: /',
-  '',
-  'User-agent: cohere-training-data-crawler',
-  'Disallow: /',
-  '',
-  'User-agent: Diffbot',
-  'Disallow: /',
-  '',
-  'User-agent: YouBot',
-  'Disallow: /',
-  '',
-  'User-agent: DuckAssistBot',
-  'Disallow: /',
-  '',
-  'User-agent: Timpibot',
-  'Disallow: /',
-  '',
-  'User-agent: ImagesiftBot',
-  'Disallow: /',
-  '',
-  'User-agent: AI2Bot',
-  'Disallow: /',
-  '',
-  'User-agent: Ai2Bot-Dolma',
-  'Disallow: /',
-  '',
-  'User-agent: omgili',
-  'Disallow: /',
-  '',
-  'User-agent: omgilibot',
-  'Disallow: /',
-  '',
-  'User-agent: MistralAI-User',
-  'Disallow: /',
-  '',
-  'User-agent: DeepSeekBot',
-  'Disallow: /',
-  '',
-  'User-agent: PetalBot',
-  'Disallow: /',
+const AI_ALLOW_ROBOTS_TXT = [
+  '# Content Signals: allow standard search indexing, AI input/search retrieval, and AI training',
+  'Content-Signal: search=yes, ai-input=yes, ai-train=yes',
   '',
   'User-agent: Googlebot',
   'Allow: /',
@@ -181,21 +76,93 @@ const AI_OPT_OUT_ROBOTS_TXT = [
   'Allow: /',
   'Disallow: /api/',
   '',
+  'User-agent: GPTBot',
+  'Allow: /',
+  '',
+  'User-agent: OAI-SearchBot',
+  'Allow: /',
+  '',
+  'User-agent: ChatGPT-User',
+  'Allow: /',
+  '',
+  'User-agent: ClaudeBot',
+  'Allow: /',
+  '',
+  'User-agent: Claude-Web',
+  'Allow: /',
+  '',
+  'User-agent: Claude-SearchBot',
+  'Allow: /',
+  '',
+  'User-agent: Claude-User',
+  'Allow: /',
+  '',
+  'User-agent: anthropic-ai',
+  'Allow: /',
+  '',
+  'User-agent: Google-Extended',
+  'Allow: /',
+  '',
+  'User-agent: PerplexityBot',
+  'Allow: /',
+  '',
+  'User-agent: Perplexity-User',
+  'Allow: /',
+  '',
+  'User-agent: CCBot',
+  'Allow: /',
+  '',
+  'User-agent: Meta-ExternalAgent',
+  'Allow: /',
+  '',
+  'User-agent: Applebot-Extended',
+  'Allow: /',
+  '',
+  'User-agent: Amazonbot',
+  'Allow: /',
+  '',
+  'User-agent: DuckAssistBot',
+  'Allow: /',
+  '',
+  'User-agent: cohere-ai',
+  'Allow: /',
+  '',
   'User-agent: *',
   'Allow: /',
+  'Allow: /llms.txt',
+  'Allow: /llms-full.txt',
+  'Allow: /.well-known/mcp/server-card.json',
   'Disallow: /api/',
   'Disallow: /infinityfree/',
   'Disallow: /code.html',
   'Disallow: /standalone.html',
-  'Disallow: /llms.txt',
-  'Disallow: /llms-full.txt',
-  'Disallow: /.well-known/mcp',
-  'Disallow: /.well-known/mcp.json',
-  'Disallow: /.well-known/ai-plugin.json',
   '',
   `Sitemap: ${CANONICAL_SITE_URL}/sitemap.xml`,
   '',
 ].join('\n');
+
+const getRequestHost = (req: Request): string =>
+  String(req.headers['x-forwarded-host'] || req.headers.host || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase()
+    .replace(/:\d+$/, '');
+
+const isExplicitHttp = (req: Request): boolean => {
+  const fwdProto = String(req.headers['x-forwarded-proto'] || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
+  if (fwdProto) return fwdProto === 'http';
+  const cfVisitor = String(req.headers['cf-visitor'] || '').toLowerCase();
+  if (cfVisitor.includes('"scheme":"http"')) return true;
+  return false;
+};
+
+const isPreviewHost = (host: string): boolean =>
+  host.includes('.run.app') ||
+  host.includes('ai.studio') ||
+  host.includes('hostingersite.com');
 
 // Middleware
 app.set('trust proxy', 1);
@@ -203,26 +170,33 @@ app.use(compression({ threshold: 1024 }));
 app.use(express.json({ limit: '64kb' }));
 app.use(express.urlencoded({ extended: true, limit: '64kb' }));
 
-// Block direct static probes into server data/zip files and deny AI crawler user-agents
+// Single-hop 301 canonicalization for www. or explicit plain http on custom domain + Content-Signal headers
 app.use((req, res, next) => {
-  res.setHeader('Content-Signal', 'search=yes, ai-input=no, ai-train=no');
+  res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=yes');
+
+  const host = getRequestHost(req);
+  const isCustomWww = host === 'www.overseastravelsassistance.com';
+  const isCustomHttp = host === 'overseastravelsassistance.com' && isExplicitHttp(req);
+
+  if (isCustomWww || isCustomHttp) {
+    const qIdx = req.originalUrl.indexOf('?');
+    const rawPath = qIdx >= 0 ? req.originalUrl.slice(0, qIdx) : req.originalUrl;
+    const rawQuery = qIdx >= 0 ? req.originalUrl.slice(qIdx) : '';
+    const cleanPath = rawPath === '/index.html' ? '/' : rawPath;
+    return res.redirect(301, `${CANONICAL_SITE_URL}${cleanPath}${rawQuery}`);
+  }
+
   if (req.path.startsWith('/.data') || req.path.endsWith('.zip')) {
     return res.status(404).send('Not found');
   }
   if (
-    req.path === '/llms.txt' ||
-    req.path === '/llms-full.txt' ||
-    req.path.startsWith('/.well-known/mcp') ||
-    req.path === '/.well-known/ai-plugin.json'
+    req.path === '/standalone.html' ||
+    req.path === '/code.html' ||
+    req.path.startsWith('/infinityfree')
   ) {
-    res.setHeader('X-Robots-Tag', 'noindex, nofollow, noai, noimageai');
-    return res.status(404).send('Not found');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   }
-  const userAgent = String(req.headers['user-agent'] || '');
-  if (req.path !== '/robots.txt' && AI_CRAWLER_UA_REGEX.test(userAgent)) {
-    res.setHeader('X-Robots-Tag', 'noindex, nofollow, noai, noimageai');
-    return res.status(403).type('text/plain').send('AI automated crawling and training are disallowed on this site.');
-  }
+
   next();
 });
 
@@ -275,12 +249,16 @@ app.get('/api/health', (req: Request, res: Response) => {
 });
 
 // XML Sitemap (canonical domain: https://overseastravelsassistance.com)
-app.get('/sitemap.xml', (_req: Request, res: Response) => {
+app.get('/sitemap.xml', (req: Request, res: Response) => {
   const baseUrl = CANONICAL_SITE_URL;
-  const lastmod = '2026-12-10';
+  const lastmod = '2026-12-14';
+  const host = getRequestHost(req);
 
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
+  if (isPreviewHost(host)) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
   res.send(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
@@ -307,6 +285,30 @@ app.get('/sitemap.xml', (_req: Request, res: Response) => {
     </image:image>
   </url>
   <url>
+    <loc>${baseUrl}/about</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/contact</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/privacy-policy</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/terms</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>${baseUrl}/sitemap.html</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
@@ -318,7 +320,56 @@ app.get('/sitemap.xml', (_req: Request, res: Response) => {
 app.get('/robots.txt', (_req: Request, res: Response) => {
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
-  res.send(AI_OPT_OUT_ROBOTS_TXT);
+  res.send(AI_ALLOW_ROBOTS_TXT);
+});
+
+const readPublicOrDistText = (relPath: string): string | null => {
+  const candidates = [
+    path.resolve(__dirname, 'public', relPath),
+    path.resolve(__dirname, 'dist', relPath),
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      return fs.readFileSync(candidate, 'utf-8');
+    }
+  }
+  return null;
+};
+
+app.get('/llms.txt', (_req: Request, res: Response) => {
+  const content = readPublicOrDistText('llms.txt');
+  if (!content) return res.status(404).send('Not found');
+  res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  return res.send(content);
+});
+
+app.get('/llms-full.txt', (_req: Request, res: Response) => {
+  const content = readPublicOrDistText('llms-full.txt');
+  if (!content) return res.status(404).send('Not found');
+  res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  return res.send(content);
+});
+
+app.get('/.well-known/mcp/server-card.json', (_req: Request, res: Response) => {
+  const content = readPublicOrDistText(path.join('.well-known', 'mcp', 'server-card.json'));
+  if (!content) return res.status(404).send('Not found');
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  return res.send(content);
+});
+
+app.get('/.well-known/mcp.json', (_req: Request, res: Response) => {
+  const content = readPublicOrDistText(path.join('.well-known', 'mcp.json'));
+  if (!content) return res.status(404).send('Not found');
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  return res.send(content);
 });
 
 // Safe Read-Only Online Source Code API
@@ -505,33 +556,249 @@ app.post('/api/inquiry', (req: Request, res: Response) => {
   });
 });
 
-const getRequestOrigin = (req: Request) => {
-  const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
-  const proto = forwardedProto || req.protocol || 'https';
-  const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || '');
-  const safeHost = rawHost.replace(/[^a-zA-Z0-9.\-:]/g, '');
-  if (safeHost.includes('.run.app') || safeHost.includes('ai.studio')) {
-    return `${proto}://${safeHost}`;
+// 5. Model Context Protocol (MCP) Streamable HTTP JSON-RPC 2.0 Endpoint
+app.post('/api/mcp', (req: Request, res: Response) => {
+  const { id = null, method, params } = req.body ?? {};
+  const baseCatalog = {
+    company: 'Overseas Travel Assistance Nepal',
+    registration: '10ICYPM6628G1Z4',
+    indianTours: [
+      { id: 'muktinath-jomsom', title: 'Muktinath & Jomsom Sacred Darshan', duration: '6 Days / 5 Nights', priceUSD: 420, pureVegJain: true },
+      { id: 'pashupatinath-everest', title: 'Pashupatinath & Everest Panorama Luxury View', duration: '7 Days / 6 Nights', priceUSD: 560, pureVegJain: true },
+      { id: 'annapurna-base-camp-short', title: 'Annapurna Base Camp Short Trek', duration: '8 Days / 7 Nights', priceUSD: 450, altitude: '4,130m' },
+      { id: 'kathmandu-pokhara', title: 'Kathmandu Valley & Pokhara Scenic Holiday', duration: '5 Days / 4 Nights', priceUSD: 320, pureVegJain: true },
+    ],
+    kailashYatra: [
+      { id: 'kailash-overland', title: '14-Day Overland via Kyirong', priceUSD: 2450 },
+      { id: 'kailash-helicopter', title: '11-Day VIP Helicopter via Simikot', priceUSD: 3850 },
+      { id: 'kailash-lapcha', title: '8-Day Lapcha Syar Pass (No Chinese Visa)', priceUSD: 1950 },
+      { id: 'kailash-lhasa', title: '17-Day Lhasa Heritage & Kailash Kora', priceUSD: 3650 },
+    ],
+    treks: [
+      { id: 'ebc', title: 'Everest Base Camp & Kala Patthar', duration: '15 Days', priceUSD: 1340, maxAltitude: '5,545m' },
+      { id: 'act', title: 'Annapurna Circuit & Thorong La Pass', duration: '16 Days', priceUSD: 1005, maxAltitude: '5,416m' },
+      { id: 'mardi', title: 'Mardi Himal & Machhapuchhre (Fishtail)', duration: '7 Days', priceUSD: 550, maxAltitude: '4,500m' },
+    ],
+  };
+
+  if (method === 'initialize') {
+    return res.json({
+      jsonrpc: '2.0',
+      id,
+      result: {
+        protocolVersion: '2025-06-18',
+        capabilities: { tools: {}, resources: {} },
+        serverInfo: { name: 'overseas-travel-assistance-nepal', version: '1.0.0' },
+      },
+    });
   }
-  if (!safeHost || isProduction || safeHost.includes('overseastravelsassistance.com') || safeHost.includes('hostingersite.com')) {
+
+  if (method === 'tools/list') {
+    const card = readPublicOrDistText(path.join('.well-known', 'mcp', 'server-card.json'));
+    const parsed = card ? JSON.parse(card) : { tools: [] };
+    return res.json({ jsonrpc: '2.0', id, result: { tools: parsed.tools || [] } });
+  }
+
+  if (method === 'resources/list') {
+    const card = readPublicOrDistText(path.join('.well-known', 'mcp', 'server-card.json'));
+    const parsed = card ? JSON.parse(card) : { resources: [] };
+    return res.json({ jsonrpc: '2.0', id, result: { resources: parsed.resources || [] } });
+  }
+
+  if (method === 'tools/call') {
+    const toolName = String(params?.name || '');
+    const args = (params?.arguments ?? {}) as Record<string, unknown>;
+    if (toolName === 'list_expedition_packages') {
+      const cat = String(args.category || 'all');
+      const payload =
+        cat === 'treks'
+          ? { treks: baseCatalog.treks }
+          : cat === 'kailash'
+            ? { kailashYatra: baseCatalog.kailashYatra }
+            : cat === 'indianTours'
+              ? { indianTours: baseCatalog.indianTours }
+              : baseCatalog;
+      return res.json({
+        jsonrpc: '2.0',
+        id,
+        result: { content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }] },
+      });
+    }
+    if (toolName === 'get_exchange_rates') {
+      return res.json({
+        jsonrpc: '2.0',
+        id,
+        result: {
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify({ base: 'USD', rates: { USD: 1.0, INR: 84.5, NPR: 135.2, EUR: 0.92, GBP: 0.79, AUD: 1.52 } }),
+            },
+          ],
+        },
+      });
+    }
+    return res.status(400).json({ jsonrpc: '2.0', id, error: { code: -32601, message: `Unsupported tool: ${toolName}` } });
+  }
+
+  return res.status(400).json({ jsonrpc: '2.0', id, error: { code: -32601, message: 'Method not found' } });
+});
+
+const getRequestOrigin = (req: Request) => {
+  const host = getRequestHost(req);
+  if (!host || isPreviewHost(host) || host.includes('overseastravelsassistance.com')) {
     return CANONICAL_SITE_URL;
   }
-  return `${proto}://${safeHost}`;
+  const proto =
+    String(req.headers['x-forwarded-proto'] || '')
+      .split(',')[0]
+      .trim()
+      .toLowerCase() ||
+    req.protocol ||
+    'https';
+  const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').replace(
+    /[^a-zA-Z0-9.\-:]/g,
+    ''
+  );
+  return `${proto}://${rawHost}`;
 };
 
-const rewriteCanonicalUrls = (html: string, origin: string) =>
-  html
-    .replace(/https:\/\/overseas-travel-assistance\.ai\.studio/g, origin)
-    .replace(/https:\/\/ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775\.asia-northeast1\.run\.app/g, origin)
-    .replace(/https:\/\/overseastravelsassistance\.com/g, origin);
+const applySeoDirectives = (html: string, req: Request) => {
+  const canonicalOrigin = CANONICAL_SITE_URL;
+  let output = html
+    .replace(/https:\/\/overseas-travel-assistance\.ai\.studio/g, canonicalOrigin)
+    .replace(/https:\/\/ais-pre-gqysrjwbdtfok7nmv76x7s-695677259775\.asia-northeast1\.run\.app/g, canonicalOrigin);
+
+  const host = getRequestHost(req);
+  if (isPreviewHost(host)) {
+    output = output.replace(
+      /<meta\s+name=["']robots["']\s+content=["'][^"']*["']\s*\/?>/i,
+      '<meta name="robots" content="noindex, nofollow" />'
+    );
+  }
+  return output;
+};
+
+const getRobotsHeader = (req: Request, defaultValue: string) =>
+  isPreviewHost(getRequestHost(req)) ? 'noindex, nofollow' : defaultValue;
+
+const prefersMarkdown = (req: Request): boolean => {
+  if (req.query.format === 'markdown' || req.path.endsWith('.md')) return true;
+  const accept = String(req.headers.accept || '').toLowerCase();
+  if (!accept) return false;
+  const mdIdx = accept.indexOf('text/markdown');
+  const xMdIdx = accept.indexOf('text/x-markdown');
+  const targetIdx = mdIdx >= 0 ? mdIdx : xMdIdx;
+  if (targetIdx < 0) return false;
+  const htmlIdx = accept.indexOf('text/html');
+  return htmlIdx < 0 || targetIdx < htmlIdx;
+};
+
+const getMarkdownForRoute = (routePath: string): string => {
+  switch (routePath) {
+    case '/about':
+      return `# About Overseas Travel Assistance Nepal
+
+**Government of India Registration**: 10ICYPM6628G1Z4
+**Website**: https://overseastravelsassistance.com/about
+
+Overseas Travel Assistance Nepal integrates certified Sherpa mountain leadership, physician-guided high-altitude acclimatization protocols, Kailash Mansarovar Yatra 2027-28 logistics, and dedicated Pure Vegetarian & Jain Maharaj hospitality across India, Nepal, and Tibet.
+
+- **India Operations Desk**: Ground Floor, Bldg No. 00, Shrikhandi Bhitta, Bhithamore, Sitamarhi, Bihar – 843331 (+91 9157655752)
+- **Nepal Hub**: Kathmandu, Nepal (+977 9812117278)
+- **Associations**: TAAN, Nepal Tourism Board (NTB), Nepal Mountaineering Association (NMA), PATA Nepal Chapter
+- **Contact**: [Contact Operations Desk](https://overseastravelsassistance.com/contact)
+`;
+    case '/contact':
+      return `# Contact Overseas Travel Assistance Nepal
+
+- **India Operations Desk (Sitamarhi, Bihar – 843331)**: +91 9157655752 (https://wa.me/9157655752)
+- **Nepal Hub (Kathmandu)**: +977 9812117278 (https://wa.me/9779812117278)
+- **Official Email**: overseastourandtravels70@gmail.com
+- **Hours**: Open 24/7 Monday – Sunday
+- **Govt. of India Regd.**: 10ICYPM6628G1Z4
+`;
+    case '/privacy-policy':
+      return `# Privacy Policy — Overseas Travel Assistance Nepal
+
+Overseas Travel Assistance Nepal collects traveler inquiry details (name, phone/WhatsApp, email, expedition preference, dietary needs) solely to coordinate requested Nepal/Tibet itineraries, permits, and medical safety logistics. We never sell personal data to third-party advertisers.
+
+Contact: overseastourandtravels70@gmail.com | +91 9157655752
+`;
+    case '/terms':
+      return `# Terms, Cancellation & Legal Governance
+
+- **Registration**: Govt. of India Regd. 10ICYPM6628G1Z4
+- **Permits**: Indian citizens may enter Nepal with a valid Passport or Voter ID; Kailash Mansarovar (Tibet) requires a passport with 6+ months validity.
+- **Medical & Evacuation**: High-altitude treks require compliance with daily SpO2 checks and high-altitude rescue insurance.
+- **Payments**: MasterCard, VISA, Direct Bank Wire Transfer, UPI (USD, INR, NPR, EUR, GBP, AUD).
+`;
+    default:
+      return readPublicOrDistText('llms.txt') || '# Overseas Travel Assistance Nepal\n\nhttps://overseastravelsassistance.com/\n';
+  }
+};
+
+const AGENT_DISCOVERY_LINKS = [
+  '</llms.txt>; rel="alternate"; type="text/markdown"',
+  '</.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"',
+];
 
 const LCP_PRELOAD_LINK =
   '</images/hero-everest-768.webp>; rel=preload; as=image; type="image/webp"; imagesrcset="/images/hero-everest-480.webp 480w, /images/hero-everest-768.webp 768w, /images/hero-everest-960.webp 960w, /images/hero-everest-1376.webp 1376w"; imagesizes="100vw"; fetchpriority=high';
 
+const sendMarkdownIfRequested = (req: Request, res: Response, routePath: string): boolean => {
+  if (!prefersMarkdown(req)) return false;
+  res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+  res.setHeader('Vary', 'Accept');
+  res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+  res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=yes');
+  res.setHeader('Link', AGENT_DISCOVERY_LINKS);
+  res.setHeader('X-Robots-Tag', getRobotsHeader(req, 'index, follow'));
+  res.status(200).send(getMarkdownForRoute(routePath));
+  return true;
+};
+
 // Static files & Vite integration
 async function startServer() {
   // Always redirect /index.html -> / to prevent duplicate URL indexing
-  app.get('/index.html', (_req: Request, res: Response) => res.redirect(301, '/'));
+  app.get('/index.html', (req: Request, res: Response) => {
+    const qIdx = req.originalUrl.indexOf('?');
+    const rawQuery = qIdx >= 0 ? req.originalUrl.slice(qIdx) : '';
+    const targetBase = isPreviewHost(getRequestHost(req)) ? '' : CANONICAL_SITE_URL;
+    return res.redirect(301, `${targetBase}/${rawQuery}`);
+  });
+
+  app.get('/legal', (req: Request, res: Response) => {
+    const targetBase = isPreviewHost(getRequestHost(req)) ? '' : CANONICAL_SITE_URL;
+    return res.redirect(301, `${targetBase}/terms`);
+  });
+
+  const handleStaticPage = (req: Request, res: Response, routePath: string, relFile: string) => {
+    if (sendMarkdownIfRequested(req, res, routePath)) return;
+    const rawHtml = readPublicOrDistText(relFile);
+    if (!rawHtml) return res.status(404).send('Not Found');
+    const html = applySeoDirectives(rawHtml, req);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Vary', 'Accept');
+    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+    res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=yes');
+    res.setHeader('Link', AGENT_DISCOVERY_LINKS);
+    res.setHeader('X-Robots-Tag', getRobotsHeader(req, 'index, follow'));
+    return res.status(200).send(html);
+  };
+
+  app.get(['/about', '/about/'], (req: Request, res: Response) =>
+    handleStaticPage(req, res, '/about', path.join('about', 'index.html'))
+  );
+  app.get(['/contact', '/contact/'], (req: Request, res: Response) =>
+    handleStaticPage(req, res, '/contact', path.join('contact', 'index.html'))
+  );
+  app.get(['/privacy-policy', '/privacy-policy/'], (req: Request, res: Response) =>
+    handleStaticPage(req, res, '/privacy-policy', path.join('privacy-policy', 'index.html'))
+  );
+  app.get(['/terms', '/terms/'], (req: Request, res: Response) =>
+    handleStaticPage(req, res, '/terms', path.join('terms', 'index.html'))
+  );
 
   if (!isProduction) {
     // Serve public images and uploaded media assets with Range/caching support before Vite middleware in dev
@@ -548,7 +815,7 @@ async function startServer() {
       })
     );
 
-    // In development: transform index.html and sitemap.html with live self-referencing canonical URLs
+    // In development: transform index.html and sitemap.html with strict canonical URLs & preview noindex
     const { createServer } = await import('vite');
     const vite = await createServer({
       server: { middlewareMode: true },
@@ -556,16 +823,20 @@ async function startServer() {
     });
 
     app.get('/', async (req: Request, res: Response, next) => {
+      if (sendMarkdownIfRequested(req, res, '/')) return;
       try {
         const rawHtml = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8');
         const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
-        const origin = getRequestOrigin(req);
-        const html = rewriteCanonicalUrls(transformed, origin);
+        const html = applySeoDirectives(transformed, req);
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.setHeader('Vary', 'Accept');
         res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
-        res.setHeader('Link', LCP_PRELOAD_LINK);
-        res.setHeader('Content-Signal', 'search=yes, ai-input=no, ai-train=no');
-        res.setHeader('X-Robots-Tag', 'index, follow, noai, noimageai, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+        res.setHeader('Link', [LCP_PRELOAD_LINK, ...AGENT_DISCOVERY_LINKS]);
+        res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=yes');
+        res.setHeader(
+          'X-Robots-Tag',
+          getRobotsHeader(req, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')
+        );
         return res.status(200).send(html);
       } catch (err) {
         return next(err);
@@ -573,15 +844,17 @@ async function startServer() {
     });
 
     app.get('/sitemap.html', (req: Request, res: Response, next) => {
+      if (sendMarkdownIfRequested(req, res, '/sitemap.html')) return;
       try {
         const sitemapPath = path.resolve(__dirname, 'public/sitemap.html');
         const rawHtml = fs.readFileSync(sitemapPath, 'utf-8');
-        const origin = getRequestOrigin(req);
-        const html = rewriteCanonicalUrls(rawHtml, origin);
+        const html = applySeoDirectives(rawHtml, req);
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.setHeader('Vary', 'Accept');
         res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
-        res.setHeader('Content-Signal', 'search=yes, ai-input=no, ai-train=no');
-        res.setHeader('X-Robots-Tag', 'index, follow, noai, noimageai');
+        res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=yes');
+        res.setHeader('Link', AGENT_DISCOVERY_LINKS);
+        res.setHeader('X-Robots-Tag', getRobotsHeader(req, 'index, follow'));
         return res.status(200).send(html);
       } catch (err) {
         return next(err);
@@ -596,11 +869,12 @@ async function startServer() {
       res.status(404).send('Page not found');
     });
   } else {
-    // In production: serve pre-built static assets with compression, long-term caching & dynamic canonical URLs
+    // In production: serve pre-built static assets with compression, long-term caching & strict apex canonicals
     const distPath = path.resolve(__dirname, 'dist');
     const htmlCache = new Map<string, string>();
 
-    const sendHtmlWithCanonical = (req: Request, res: Response, filename: string) => {
+    const sendHtmlWithCanonical = (req: Request, res: Response, filename: string, routePath: string) => {
+      if (sendMarkdownIfRequested(req, res, routePath)) return;
       let template = htmlCache.get(filename);
       if (!template) {
         const filePath = path.join(distPath, filename);
@@ -610,20 +884,30 @@ async function startServer() {
         template = fs.readFileSync(filePath, 'utf-8');
         htmlCache.set(filename, template);
       }
-      const origin = getRequestOrigin(req);
-      const html = rewriteCanonicalUrls(template, origin);
+      const html = applySeoDirectives(template, req);
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Vary', 'Accept');
       res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
-      res.setHeader('Content-Signal', 'search=yes, ai-input=no, ai-train=no');
+      res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=yes');
       if (filename === 'index.html') {
-        res.setHeader('Link', LCP_PRELOAD_LINK);
+        res.setHeader('Link', [LCP_PRELOAD_LINK, ...AGENT_DISCOVERY_LINKS]);
+      } else {
+        res.setHeader('Link', AGENT_DISCOVERY_LINKS);
       }
-      res.setHeader('X-Robots-Tag', 'index, follow, noai, noimageai, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+      res.setHeader(
+        'X-Robots-Tag',
+        getRobotsHeader(
+          req,
+          filename === 'sitemap.html'
+            ? 'index, follow'
+            : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        )
+      );
       return res.send(html);
     };
 
-    app.get('/', (req: Request, res: Response) => sendHtmlWithCanonical(req, res, 'index.html'));
-    app.get('/sitemap.html', (req: Request, res: Response) => sendHtmlWithCanonical(req, res, 'sitemap.html'));
+    app.get('/', (req: Request, res: Response) => sendHtmlWithCanonical(req, res, 'index.html', '/'));
+    app.get('/sitemap.html', (req: Request, res: Response) => sendHtmlWithCanonical(req, res, 'sitemap.html', '/sitemap.html'));
 
     app.use(
       '/assets',
@@ -639,7 +923,7 @@ async function startServer() {
         setHeaders: (res, filePath) => {
           if (/\.(webp|jpg|jpeg|png|svg|ico|woff2)$/i.test(filePath)) {
             res.setHeader('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=86400');
-          } else if (/\.(xml|txt)$/i.test(filePath)) {
+          } else if (/\.(xml|txt|json)$/i.test(filePath)) {
             res.setHeader('Cache-Control', 'public, max-age=3600');
           }
         },

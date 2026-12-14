@@ -214,7 +214,12 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form
+                onSubmit={handleSubmit}
+                toolname="submit_travel_inquiry"
+                tooldescription="Submit a customized Nepal or Tibet expedition inquiry to Overseas Travel Assistance Nepal"
+                className="space-y-4"
+              >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="contact-name" className="block text-[11px] font-bold text-slate-700 uppercase tracking-[0.12em] mb-1.5">
@@ -222,8 +227,10 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                     </label>
                     <input
                       id="contact-name"
+                      name="name"
                       type="text"
                       required
+                      toolparamdescription="Full name of the lead traveler"
                       placeholder="e.g. Rahul Sharma"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -237,8 +244,10 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                     </label>
                     <input
                       id="contact-phone"
+                      name="phone"
                       type="tel"
                       required
+                      toolparamdescription="WhatsApp or mobile phone number including country code"
                       placeholder="+91 98765 43210"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}

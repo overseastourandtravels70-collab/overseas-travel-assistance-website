@@ -69,9 +69,6 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    other: {
-      robots: 'noai, noimageai',
-    },
   },
   verification: {
     google: [
@@ -83,13 +80,19 @@ export const metadata: Metadata = {
 
 const travelAgencyJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'TravelAgency',
+  '@type': ['Organization', 'LocalBusiness', 'TravelAgency'],
+  '@id': 'https://overseastravelsassistance.com/#organization',
   name: 'Overseas Travel Assistance Nepal',
   legalName: 'Overseas Travel Assistance',
+  url: 'https://overseastravelsassistance.com/',
+  foundingDate: '2012-01-01',
+  taxID: '10ICYPM6628G1Z4',
   identifier: '10ICYPM6628G1Z4',
   telephone: ['+919157655752', '+9779812117278'],
   email: 'overseastourandtravels70@gmail.com',
+  priceRange: '$$',
   currenciesAccepted: 'INR, USD, NPR, EUR, GBP, AUD',
+  sameAs: ['https://wa.me/9157655752', 'https://wa.me/9779812117278'],
   address: [
     {
       '@type': 'PostalAddress',
@@ -101,7 +104,10 @@ const travelAgencyJsonLd = {
     },
     {
       '@type': 'PostalAddress',
+      streetAddress: 'Thamel Operations Hub',
       addressLocality: 'Kathmandu',
+      addressRegion: 'Bagmati',
+      postalCode: '44600',
       addressCountry: 'NP',
     },
   ],

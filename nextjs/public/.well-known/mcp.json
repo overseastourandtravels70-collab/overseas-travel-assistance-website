@@ -1,0 +1,63 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/server-card/v1.json",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "overseas-travel-assistance-nepal",
+    "title": "Overseas Travel Assistance Nepal",
+    "version": "1.0.0",
+    "description": "Official expedition, Kailash Mansarovar Yatra 2027-28, sacred Indian pilgrimage, and clinical altitude support MCP interface for Overseas Travel Assistance Nepal.",
+    "websiteUrl": "https://overseastravelsassistance.com"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://overseastravelsassistance.com/api/mcp"
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "capabilities": {
+    "tools": { "listChanged": false },
+    "resources": { "subscribe": false, "listChanged": false },
+    "prompts": { "listChanged": false }
+  },
+  "tools": [
+    {
+      "name": "list_expedition_packages",
+      "description": "Retrieve Kailash Mansarovar Yatra 2027-28 routes, Special Indian Tourist Packages, and Himalayan treks with tariffs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": { "type": "string", "enum": ["all", "treks", "kailash", "indianTours"] }
+        }
+      }
+    },
+    {
+      "name": "get_exchange_rates",
+      "description": "Get live tariff currency conversion rates across USD, INR, NPR, EUR, GBP, and AUD.",
+      "inputSchema": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "submit_travel_inquiry",
+      "description": "Submit a customized Nepal or Tibet travel inquiry to Overseas Travel Assistance Nepal.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["name", "phone"],
+        "properties": {
+          "name": { "type": "string" },
+          "phone": { "type": "string" },
+          "email": { "type": "string" },
+          "service": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://overseastravelsassistance.com/llms.txt",
+      "name": "Site Summary (llms.txt)",
+      "mimeType": "text/markdown"
+    }
+  ]
+}

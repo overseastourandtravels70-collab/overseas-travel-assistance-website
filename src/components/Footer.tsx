@@ -387,6 +387,34 @@ export const Footer: React.FC<FooterProps> = ({
             </a>
             <span className="text-slate-600" aria-hidden="true">|</span>
             <a
+              href="/about"
+              className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
+            >
+              About Us
+            </a>
+            <span className="text-slate-600" aria-hidden="true">|</span>
+            <a
+              href="/contact"
+              className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
+            >
+              Contact
+            </a>
+            <span className="text-slate-600" aria-hidden="true">|</span>
+            <a
+              href="/privacy-policy"
+              className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
+            >
+              Privacy Policy
+            </a>
+            <span className="text-slate-600" aria-hidden="true">|</span>
+            <a
+              href="/terms"
+              className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
+            >
+              Terms &amp; Legal
+            </a>
+            <span className="text-slate-600" aria-hidden="true">|</span>
+            <a
               href="/sitemap.html"
               className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
             >
@@ -398,6 +426,13 @@ export const Footer: React.FC<FooterProps> = ({
               className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
             >
               XML Sitemap
+            </a>
+            <span className="text-slate-600" aria-hidden="true">|</span>
+            <a
+              href="/llms.txt"
+              className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
+            >
+              llms.txt
             </a>
           </div>
         </div>

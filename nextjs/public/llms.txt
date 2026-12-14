@@ -1,0 +1,49 @@
+# Overseas Travel Assistance Nepal
+
+> Govt. of India registered cross-border Himalayan trekking, Kailash Mansarovar Yatra 2027-28, sacred Indian pilgrimage packages (with pure Jain & Sattvic vegetarian kitchens), and 24/7 clinical altitude medical evacuation operator serving India, Nepal, and Tibet.
+
+- **Official Website**: https://overseastravelsassistance.com/
+- **Registration Number**: Govt. of India Regd. 10ICYPM6628G1Z4
+- **India Operations Desk**: Ground Floor, Bldg No. 00, Shrikhandi Bhitta, Bhithamore, Sitamarhi, Bihar – 843331 (+91 9157655752)
+- **Nepal Hub**: Kathmandu, Nepal (+977 9812117278)
+- **Official Email**: overseastourandtravels70@gmail.com
+- **Industry Associations**: TAAN, Nepal Tourism Board (NTB), Nepal Mountaineering Association (NMA), PATA Nepal Chapter
+- **Payment Methods**: MasterCard, VISA, Bank Wire Transfer, UPI (Currencies: USD, INR, NPR, EUR, GBP, AUD)
+
+## Core Pages
+
+- [Home & Expedition Catalog](https://overseastravelsassistance.com/): Complete Himalayan treks, Kailash Mansarovar Yatra 2027-28 routes, Indian tourist packages, transparent tariff comparison, and instant inquiry desk.
+- [About Overseas Travel Assistance](https://overseastravelsassistance.com/about): Company profile, Govt. of India registration, clinical altitude governance, and Himalayan Sherpa & Maharaj culinary standards.
+- [Contact & Operations Desk](https://overseastravelsassistance.com/contact): 24/7 WhatsApp hotlines (+91 9157655752, +977 9812117278), Sitamarhi India address, Kathmandu hub, and direct booking channels.
+- [Privacy Policy](https://overseastravelsassistance.com/privacy-policy): Inquiry data handling, confidentiality, and privacy commitments.
+- [Terms & Legal Governance](https://overseastravelsassistance.com/terms): Booking, cancellation, permit governance, and high-altitude helicopter evacuation terms.
+- [HTML Site Directory](https://overseastravelsassistance.com/sitemap.html): Full index of expeditions, pilgrimages, wellness programs, and field journal articles.
+
+## Kailash Mansarovar Yatra 2027-28
+
+- [14-Day Overland via Kyirong](https://overseastravelsassistance.com/#kailash-mansarovar): USD 2,450 — Full Tibet permits, Chinese Group Visa, 52 km Parikrama Kora, pure Sattvic kitchen, and oxygen backup.
+- [11-Day VIP Helicopter via Simikot](https://overseastravelsassistance.com/#kailash-mansarovar): USD 3,850 — Fast-track aerial access via Nepalgunj, Simikot, and Hilsa for senior pilgrims and time-conscious travelers.
+- [8-Day Lapcha Syar Pass Darshan](https://overseastravelsassistance.com/#kailash-mansarovar): USD 1,950 — Clear panoramic Darshan of Mount Kailash & Lake Mansarovar from Nepal side with NO Chinese visa required.
+- [17-Day Lhasa Heritage & Kailash Kora](https://overseastravelsassistance.com/#kailash-mansarovar): USD 3,650 — Potala Palace, Sera Monastery, Shigatse, and sacred Kailash circuit.
+
+## Special Indian Tourist Packages (Pure Veg & Jain Food)
+
+- [Muktinath & Jomsom Sacred Darshan](https://overseastravelsassistance.com/#indian-tourists): 6 Days / USD 420 — Pashupatinath, Pokhara, Jomsom, 108 Mukti Dhara spouts, Tatopani hot springs, separate Maharaj Jain kitchen.
+- [Pashupatinath & Everest Panorama Luxury View](https://overseastravelsassistance.com/#indian-tourists): 7 Days / USD 560 — Kathmandu UNESCO heritage, Nagarkot Himalayan sunrise, Everest scenic view.
+- [Annapurna Base Camp Short Trek](https://overseastravelsassistance.com/#indian-tourists): 8 Days / USD 450 — Altitude 4,130m sanctuary trek tailored for Indian guests.
+- [Kathmandu Valley & Pokhara Scenic Holiday](https://overseastravelsassistance.com/#indian-tourists): 5 Days / USD 320 — Family pilgrimage & lakeside vacation. Travel freely with Indian Passport or Voter ID.
+
+## Flagship Himalayan Treks
+
+- [Everest Base Camp & Kala Patthar](https://overseastravelsassistance.com/#treks): 15 Days | 5,545m | USD 1,340
+- [Annapurna Circuit & Thorong La Pass](https://overseastravelsassistance.com/#treks): 16 Days | 5,416m | USD 1,005
+- [Mardi Himal & Machhapuchhre Ridge](https://overseastravelsassistance.com/#treks): 7 Days | 4,500m | USD 550
+- [Manaslu Circuit Expedition](https://overseastravelsassistance.com/#treks): 16 Days | 5,106m
+- [Langtang Valley & Gosaikunda Lakes](https://overseastravelsassistance.com/#treks): 11 Days | 4,984m
+
+## Optional & Machine-Readable Endpoints
+
+- [Full Agent Guide (llms-full.txt)](https://overseastravelsassistance.com/llms-full.txt): Extended markdown documentation including medical safety protocols, FAQs, and JSON endpoints.
+- [MCP Server Card](https://overseastravelsassistance.com/.well-known/mcp/server-card.json): Model Context Protocol capability card for AI agents.
+- [Expedition Packages API](https://overseastravelsassistance.com/api/packages): Live JSON catalog of expeditions and rates.
+- [Exchange Rates API](https://overseastravelsassistance.com/api/rates): Multi-currency reference conversion rates (USD, INR, NPR, EUR, GBP, AUD).

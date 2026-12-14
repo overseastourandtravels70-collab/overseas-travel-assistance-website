@@ -172,3 +172,44 @@ export interface BlogPost {
   relatedInquirySubject: string;
 }
 
+export interface WebMcpToolDefinition {
+  name: string;
+  description: string;
+  inputSchema: Record<string, unknown>;
+  execute?: (input: Record<string, unknown>) => Promise<unknown> | unknown;
+  annotations?: {
+    readOnlyHint?: boolean;
+  };
+}
+
+export interface WebMcpModelContext {
+  registerTool?: (tool: WebMcpToolDefinition) => void;
+  provideContext?: (context: { tools: WebMcpToolDefinition[] }) => void;
+  unregisterTool?: (name: string) => void;
+  clearContext?: () => void;
+  getTools?: () => WebMcpToolDefinition[];
+}
+
+declare global {
+  interface Navigator {
+    modelContext?: WebMcpModelContext;
+  }
+}
+
+declare module 'react' {
+  interface FormHTMLAttributes<T> {
+    toolname?: string;
+    tooldescription?: string;
+    toolautosubmit?: string | boolean;
+  }
+  interface InputHTMLAttributes<T> {
+    toolparamtitle?: string;
+    toolparamdescription?: string;
+  }
+  interface TextareaHTMLAttributes<T> {
+    toolparamtitle?: string;
+    toolparamdescription?: string;
+  }
+}
+
+

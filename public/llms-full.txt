@@ -1,0 +1,34 @@
+# Overseas Travel Assistance Nepal — Full Expedition & Clinical Operations Reference
+
+> Overseas Travel Assistance Nepal (Govt. of India Regd. 10ICYPM6628G1Z4) operates high-altitude Himalayan treks, Kailash Mansarovar Yatra 2027-28, sacred Indian pilgrimage packages with pure Jain/Sattvic kitchens, wellness retreats, and physician-monitored altitude medical support across India, Nepal, and Tibet.
+
+## Quick Facts & Entity Verification
+
+- **Brand Name**: Overseas Travel Assistance Nepal (also Overseas Tour & Travels)
+- **Registration**: Government of India Registration Number `10ICYPM6628G1Z4`
+- **Website**: https://overseastravelsassistance.com/
+- **India Operations Desk**: Ground Floor, Bldg No. 00, Shrikhandi Bhitta, Bhithamore, Sitamarhi, Bihar – 843331, India
+- **Nepal Hub**: Kathmandu, Nepal
+- **India Hotline / WhatsApp**: +91 9157655752 (https://wa.me/9157655752)
+- **Nepal Hotline / WhatsApp**: +977 9812117278 (https://wa.me/9779812117278)
+- **Official Email**: overseastourandtravels70@gmail.com
+- **Payments Accepted**: MasterCard, VISA, Direct Bank Wire Transfer, UPI
+
+## Safety & Clinical Altitude Governance
+
+1. Twice-daily pulse oximetry (SpO2) and Lake Louise Acute Mountain Sickness symptom scoring by trained Sherpa leaders.
+2. Pre-trip telemedicine altitude clearance screening before international flights.
+3. Emergency portable hyperbaric chamber (Gamow Bag) protocol & bottled supplementary medical oxygen on high-pass expeditions.
+4. Direct 24/7 helicopter medevac dispatch to accredited hospitals in Kathmandu.
+
+## Pure Vegetarian & Jain Culinary Protocol
+
+Dedicated Indian Maharaj cooks prepare fresh Sattvic vegetarian and strict Jain meals (no onion, no garlic, no root vegetables) using separate dedicated cookware across Muktinath, Pashupatinath, Pokhara, Kathmandu, and Kailash Mansarovar itineraries.
+
+## Machine Endpoints
+
+- `GET https://overseastravelsassistance.com/api/packages` — Featured tours, Kailash routes, and Himalayan treks in JSON.
+- `GET https://overseastravelsassistance.com/api/rates` — Exchange rates (USD, INR, NPR, EUR, GBP, AUD).
+- `POST https://overseastravelsassistance.com/api/inquiry` — Submit traveler booking inquiry (`name`, `phone`, `email`, `service`, `notes`).
+- `GET https://overseastravelsassistance.com/.well-known/mcp/server-card.json` — Published MCP Server Card.
+- `POST https://overseastravelsassistance.com/api/mcp` — Streamable HTTP JSON-RPC 2.0 MCP tool endpoint.

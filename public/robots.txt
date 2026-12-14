@@ -1,107 +1,5 @@
-# Content Signals: allow standard search indexing, disallow all AI input & AI training
-Content-Signal: search=yes, ai-input=no, ai-train=no
-
-User-agent: GPTBot
-Disallow: /
-
-User-agent: OAI-SearchBot
-Disallow: /
-
-User-agent: ChatGPT-User
-Disallow: /
-
-User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Claude-Web
-Disallow: /
-
-User-agent: Claude-SearchBot
-Disallow: /
-
-User-agent: Claude-User
-Disallow: /
-
-User-agent: anthropic-ai
-Disallow: /
-
-User-agent: Google-Extended
-Disallow: /
-
-User-agent: GoogleOther
-Disallow: /
-
-User-agent: Google-CloudVertexBot
-Disallow: /
-
-User-agent: PerplexityBot
-Disallow: /
-
-User-agent: Perplexity-User
-Disallow: /
-
-User-agent: CCBot
-Disallow: /
-
-User-agent: Meta-ExternalAgent
-Disallow: /
-
-User-agent: Meta-ExternalFetcher
-Disallow: /
-
-User-agent: FacebookBot
-Disallow: /
-
-User-agent: Bytespider
-Disallow: /
-
-User-agent: Amazonbot
-Disallow: /
-
-User-agent: Applebot-Extended
-Disallow: /
-
-User-agent: cohere-ai
-Disallow: /
-
-User-agent: cohere-training-data-crawler
-Disallow: /
-
-User-agent: Diffbot
-Disallow: /
-
-User-agent: YouBot
-Disallow: /
-
-User-agent: DuckAssistBot
-Disallow: /
-
-User-agent: Timpibot
-Disallow: /
-
-User-agent: ImagesiftBot
-Disallow: /
-
-User-agent: AI2Bot
-Disallow: /
-
-User-agent: Ai2Bot-Dolma
-Disallow: /
-
-User-agent: omgili
-Disallow: /
-
-User-agent: omgilibot
-Disallow: /
-
-User-agent: MistralAI-User
-Disallow: /
-
-User-agent: DeepSeekBot
-Disallow: /
-
-User-agent: PetalBot
-Disallow: /
+# Content Signals: allow standard search indexing, AI search/input retrieval, and AI training
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: Googlebot
 Allow: /
@@ -114,17 +12,66 @@ User-agent: Bingbot
 Allow: /
 Disallow: /api/
 
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /.well-known/mcp/server-card.json
 Disallow: /api/
 Disallow: /infinityfree/
 Disallow: /code.html
 Disallow: /standalone.html
-Disallow: /llms.txt
-Disallow: /llms-full.txt
-Disallow: /.well-known/mcp
-Disallow: /.well-known/mcp.json
-Disallow: /.well-known/ai-plugin.json
 
 # XML Sitemap
 Sitemap: https://overseastravelsassistance.com/sitemap.xml

@@ -10,6 +10,7 @@ import {
   loadUserPreferences,
   saveUserPreferences,
 } from './utils/attribution.ts';
+import { registerWebMcpTools } from './utils/webmcp.ts';
 
 const KailashYatra = lazy(() =>
   import('./components/KailashYatra.tsx').then((m) => ({ default: m.KailashYatra }))
@@ -87,6 +88,30 @@ export default function App() {
 
   useEffect(() => {
     captureAttribution();
+    const cleanupWebMcp = registerWebMcpTools({
+      onSelectSection: (sectionId) => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      },
+      onSelectCurrency: (currencyCode) => {
+        const matched = currencies.find((c) => c.code === currencyCode);
+        if (matched) {
+          setCurrentCurrency(matched);
+          saveUserPreferences({ currencyCode: matched.code });
+        }
+      },
+      onFilterTreks: (region, difficulty, duration) => {
+        setSelectedRegionFilter(region);
+        setSelectedDifficultyFilter(difficulty);
+        setSelectedDurationFilter(duration);
+        saveUserPreferences({ region, difficulty, duration });
+      },
+      onOpenInquiry: (subject) => {
+        setInquirySubject(subject || 'General Expedition Inquiry');
+        setIsInquiryOpen(true);
+      },
+    });
+    return cleanupWebMcp;
   }, []);
 
   const handleCurrencyChange = (currency: Currency) => {

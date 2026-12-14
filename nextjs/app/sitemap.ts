@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'https://overseastravelsassistance.com'
   ).replace(/\/$/, '');
 
-  const lastModified = new Date('2026-12-01T00:00:00Z');
+  const lastModified = new Date('2026-12-14T00:00:00Z');
 
   return [
     {
@@ -14,6 +14,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: 'daily',
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/privacy-policy`,
+      lastModified,
+      changeFrequency: 'yearly',
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified,
+      changeFrequency: 'yearly',
+      priority: 0.5,
     },
     {
       url: `${baseUrl}/sitemap.html`,
