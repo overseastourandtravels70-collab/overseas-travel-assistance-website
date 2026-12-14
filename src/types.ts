@@ -194,6 +194,9 @@ declare global {
   interface Navigator {
     modelContext?: WebMcpModelContext;
   }
+  interface Document {
+    modelContext?: WebMcpModelContext;
+  }
 }
 
 declare module 'react' {
@@ -207,6 +210,10 @@ declare module 'react' {
     toolparamdescription?: string;
   }
   interface TextareaHTMLAttributes<T> {
+    toolparamtitle?: string;
+    toolparamdescription?: string;
+  }
+  interface SelectHTMLAttributes<T> {
     toolparamtitle?: string;
     toolparamdescription?: string;
   }

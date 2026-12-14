@@ -363,6 +363,19 @@
             <p class="text-sm text-slate-700">
               India Desk (Sitamarhi, Bihar – 843331): +91 9157655752 · Nepal Hub (Kathmandu): +977 9812117278 · Email: overseastourandtravels70@gmail.com
             </p>
+            <form
+              action="/api/inquiry"
+              method="post"
+              toolname="submit_travel_inquiry"
+              tooldescription="Submit a customized Nepal trekking, Kailash Mansarovar Yatra 2027-28, or Indian Darshan inquiry to Overseas Travel Assistance Nepal"
+              class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl"
+            >
+              <input type="text" name="name" required placeholder="Full Name *" toolparamdescription="Full name of the lead traveler" class="px-3 py-2 border border-slate-300 rounded-lg text-xs" />
+              <input type="tel" name="phone" required placeholder="WhatsApp / Phone *" toolparamdescription="WhatsApp or phone number with country code" class="px-3 py-2 border border-slate-300 rounded-lg text-xs" />
+              <input type="text" name="service" placeholder="Expedition or Yatra Package" toolparamdescription="Selected trek, Kailash route, or Indian package" class="px-3 py-2 border border-slate-300 rounded-lg text-xs" />
+              <input type="text" name="notes" placeholder="Preferred Dates, Group Size &amp; Veg/Jain Notes" toolparamdescription="Travel dates, headcount, and Pure Veg/Jain dietary needs" class="px-3 py-2 border border-slate-300 rounded-lg text-xs" />
+              <button type="submit" class="sm:col-span-2 px-4 py-2 rounded-lg bg-slate-950 text-white text-xs font-bold uppercase tracking-wider">Submit Expedition Inquiry</button>
+            </form>
           </div>
         </section>
       </main>
@@ -380,6 +393,98 @@
         </div>
       </footer>
     </div>
+    <script>
+      (function () {
+        if (typeof navigator === 'undefined') return;
+        var initialTools = [
+          {
+            name: 'list_expedition_packages',
+            description: 'Retrieve Himalayan trekking expeditions, Kailash Mansarovar Yatra 2027-28 routes, and Indian tourist packages with USD pricing.',
+            annotations: { readOnlyHint: true },
+            inputSchema: {
+              type: 'object',
+              properties: {
+                category: { type: 'string', enum: ['all', 'treks', 'kailash', 'indianTours'], description: 'Optional package category filter' }
+              }
+            },
+            execute: function (input) {
+              return fetch('/api/packages').then(function (r) { return r.json(); }).then(function (data) {
+                var cat = input && input.category ? String(input.category) : 'all';
+                if (cat === 'treks') return { treks: data.treks };
+                if (cat === 'kailash') return { kailashYatra: data.kailashYatra };
+                if (cat === 'indianTours') return { indianTours: data.indianTours };
+                return data;
+              });
+            }
+          },
+          {
+            name: 'get_exchange_rates',
+            description: 'Fetch live multi-currency reference exchange rates (USD, INR, NPR, EUR, GBP, AUD).',
+            annotations: { readOnlyHint: true },
+            inputSchema: { type: 'object', properties: {} },
+            execute: function () {
+              return fetch('/api/rates').then(function (r) { return r.json(); });
+            }
+          },
+          {
+            name: 'submit_travel_inquiry',
+            description: 'Submit a custom expedition, Kailash Yatra, or Indian Darshan package inquiry to Overseas Travel Assistance Nepal.',
+            inputSchema: {
+              type: 'object',
+              required: ['name', 'phone'],
+              properties: {
+                name: { type: 'string', description: 'Traveler full name' },
+                phone: { type: 'string', description: 'WhatsApp or phone number with country code' },
+                email: { type: 'string', description: 'Optional email address' },
+                service: { type: 'string', description: 'Package or trek name' },
+                notes: { type: 'string', description: 'Dates, group size, Pure Veg/Jain food notes' }
+              }
+            },
+            execute: function (input) {
+              return fetch('/api/inquiry', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(input || {})
+              }).then(function (r) { return r.json(); });
+            }
+          }
+        ];
+        try {
+          if (!navigator.modelContext) {
+            var registry = new Map();
+            Object.defineProperty(navigator, 'modelContext', {
+              configurable: true,
+              enumerable: true,
+              writable: true,
+              value: {
+                registerTool: function (tool) { registry.set(tool.name, tool); },
+                unregisterTool: function (name) { registry.delete(name); },
+                provideContext: function (ctx) {
+                  registry.clear();
+                  if (ctx && Array.isArray(ctx.tools)) ctx.tools.forEach(function (t) { registry.set(t.name, t); });
+                },
+                clearContext: function () { registry.clear(); },
+                getTools: function () { return Array.from(registry.values()); }
+              }
+            });
+          }
+          var targets = [navigator.modelContext];
+          if (typeof document !== 'undefined' && document.modelContext && document.modelContext !== navigator.modelContext) {
+            targets.push(document.modelContext);
+          }
+          targets.forEach(function (mc) {
+            if (!mc) return;
+            if (typeof mc.registerTool === 'function') {
+              initialTools.forEach(function (tool) {
+                try { mc.registerTool(tool); } catch (e) {}
+              });
+            } else if (typeof mc.provideContext === 'function') {
+              try { mc.provideContext({ tools: initialTools }); } catch (e) {}
+            }
+          });
+        } catch (e) {}
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

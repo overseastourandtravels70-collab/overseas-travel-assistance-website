@@ -97,6 +97,23 @@
         <p><strong>Registration:</strong> 10ICYPM6628G1Z4</p>
       </section>
     </div>
+
+    <section class="card" style="margin-top:24px;" aria-labelledby="contact-form-heading">
+      <h2 id="contact-form-heading">Direct Expedition Inquiry</h2>
+      <form
+        action="/api/inquiry"
+        method="post"
+        toolname="submit_travel_inquiry"
+        tooldescription="Submit a customized Nepal trekking, Kailash Mansarovar Yatra 2027-28, or Indian Darshan inquiry to Overseas Travel Assistance Nepal"
+        style="display:grid;gap:12px;margin-top:12px;max-width:640px;"
+      >
+        <input type="text" name="name" required placeholder="Full Name *" toolparamdescription="Full name of the lead traveler" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b14;color:#f8fafc;" />
+        <input type="tel" name="phone" required placeholder="WhatsApp / Phone *" toolparamdescription="WhatsApp or phone number with country code" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b14;color:#f8fafc;" />
+        <input type="text" name="service" placeholder="Package or Trek Name" toolparamdescription="Selected expedition or pilgrimage package" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b14;color:#f8fafc;" />
+        <textarea name="notes" rows="3" placeholder="Preferred dates, group size, and Pure Veg / Jain dietary notes" toolparamdescription="Travel dates, group size, and dietary preferences" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b14;color:#f8fafc;"></textarea>
+        <button type="submit" style="padding:11px 18px;border-radius:8px;border:none;background:#be123c;color:#fff;font-weight:700;cursor:pointer;">Submit Inquiry</button>
+      </form>
+    </section>
   </main>
 
   <footer class="container">

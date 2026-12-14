@@ -5,6 +5,7 @@ import crypto from "crypto";
 import http from "http";
 import path from "path";
 import fs from "fs";
+import zlib from "zlib";
 import { fileURLToPath } from "url";
 var __filename = fileURLToPath(import.meta.url);
 var __dirname = path.dirname(__filename);
@@ -362,6 +363,140 @@ app.get("/api/source", (req, res) => {
     res.send(content);
   } catch (err) {
     res.status(500).send("// Error reading file");
+  }
+});
+var CRC32_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) {
+      c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
+    }
+    table[i] = c >>> 0;
+  }
+  return table;
+})();
+var computeCrc32 = (buf) => {
+  let crc = 4294967295;
+  for (let i = 0; i < buf.length; i++) {
+    crc = CRC32_TABLE[(crc ^ buf[i]) & 255] ^ crc >>> 8;
+  }
+  return (crc ^ 4294967295) >>> 0;
+};
+var SKIP_ZIP_DIRS = /* @__PURE__ */ new Set(["node_modules", ".git", ".data", ".next", ".aistudio"]);
+var collectSourceFiles = (dir, baseDir, options = {}, out = []) => {
+  const skipDirs = options.skipDirs ?? SKIP_ZIP_DIRS;
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    if (skipDirs.has(entry.name)) continue;
+    const absPath = path.join(dir, entry.name);
+    const relPath = path.relative(baseDir, absPath).split(path.sep).join("/");
+    if (entry.isDirectory()) {
+      collectSourceFiles(absPath, baseDir, options, out);
+    } else if (entry.isFile()) {
+      if (entry.name.endsWith(".zip") || entry.name === ".env" || entry.name === ".env.local" || entry.name === ".env.production") {
+        continue;
+      }
+      if (options.includeFile && !options.includeFile(relPath, entry.name)) {
+        continue;
+      }
+      out.push({ rel: relPath, abs: absPath });
+    }
+  }
+  return out;
+};
+var buildSourceCodeZip = (rootDir, options) => {
+  const files = collectSourceFiles(rootDir, rootDir, options);
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+  const now = /* @__PURE__ */ new Date();
+  const dosTime = (now.getHours() & 31) << 11 | (now.getMinutes() & 63) << 5 | now.getSeconds() >> 1 & 31;
+  const dosDate = (Math.max(1980, now.getFullYear()) - 1980 & 127) << 9 | (now.getMonth() + 1 & 15) << 5 | now.getDate() & 31;
+  for (const file of files) {
+    const raw = fs.readFileSync(file.abs);
+    const compressed = zlib.deflateRawSync(raw, { level: 6 });
+    const useStore = compressed.length >= raw.length;
+    const payload = useStore ? raw : compressed;
+    const method = useStore ? 0 : 8;
+    const crc = computeCrc32(raw);
+    const nameBuf = Buffer.from(file.rel, "utf-8");
+    const localHeader = Buffer.alloc(30);
+    localHeader.writeUInt32LE(67324752, 0);
+    localHeader.writeUInt16LE(20, 4);
+    localHeader.writeUInt16LE(2048, 6);
+    localHeader.writeUInt16LE(method, 8);
+    localHeader.writeUInt16LE(dosTime, 10);
+    localHeader.writeUInt16LE(dosDate, 12);
+    localHeader.writeUInt32LE(crc, 14);
+    localHeader.writeUInt32LE(payload.length, 18);
+    localHeader.writeUInt32LE(raw.length, 22);
+    localHeader.writeUInt16LE(nameBuf.length, 26);
+    localHeader.writeUInt16LE(0, 28);
+    localParts.push(localHeader, nameBuf, payload);
+    const centralHeader = Buffer.alloc(46);
+    centralHeader.writeUInt32LE(33639248, 0);
+    centralHeader.writeUInt16LE(20, 4);
+    centralHeader.writeUInt16LE(20, 6);
+    centralHeader.writeUInt16LE(2048, 8);
+    centralHeader.writeUInt16LE(method, 10);
+    centralHeader.writeUInt16LE(dosTime, 12);
+    centralHeader.writeUInt16LE(dosDate, 14);
+    centralHeader.writeUInt32LE(crc, 16);
+    centralHeader.writeUInt32LE(payload.length, 20);
+    centralHeader.writeUInt32LE(raw.length, 24);
+    centralHeader.writeUInt16LE(nameBuf.length, 28);
+    centralHeader.writeUInt16LE(0, 30);
+    centralHeader.writeUInt16LE(0, 32);
+    centralHeader.writeUInt16LE(0, 34);
+    centralHeader.writeUInt16LE(0, 36);
+    centralHeader.writeUInt32LE(0, 38);
+    centralHeader.writeUInt32LE(offset, 42);
+    centralParts.push(centralHeader, nameBuf);
+    offset += localHeader.length + nameBuf.length + payload.length;
+  }
+  const centralDirBuf = Buffer.concat(centralParts);
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(101010256, 0);
+  eocd.writeUInt16LE(0, 4);
+  eocd.writeUInt16LE(0, 6);
+  eocd.writeUInt16LE(files.length, 8);
+  eocd.writeUInt16LE(files.length, 10);
+  eocd.writeUInt32LE(centralDirBuf.length, 12);
+  eocd.writeUInt32LE(offset, 16);
+  eocd.writeUInt16LE(0, 20);
+  return Buffer.concat([...localParts, centralDirBuf, eocd]);
+};
+app.get("/api/source-zip", (_req, res) => {
+  try {
+    const zipBuffer = buildSourceCodeZip(__dirname);
+    res.setHeader("Content-Type", "application/zip");
+    res.setHeader(
+      "Content-Disposition",
+      'attachment; filename="overseas-travel-assistance-github-and-build.zip"'
+    );
+    res.setHeader("Content-Length", String(zipBuffer.length));
+    res.setHeader("Cache-Control", "no-store");
+    res.send(zipBuffer);
+  } catch {
+    res.status(500).json({ error: "Unable to package source code archive." });
+  }
+});
+app.get("/api/build-zip", (_req, res) => {
+  try {
+    const zipBuffer = buildSourceCodeZip(__dirname, {
+      includeFile: (relPath) => relPath.startsWith("dist/") || relPath.startsWith("hostinger/public_html/") || relPath === "server.js" || relPath === "package.json" || relPath === "bun.lock" || relPath === ".env.example"
+    });
+    res.setHeader("Content-Type", "application/zip");
+    res.setHeader(
+      "Content-Disposition",
+      'attachment; filename="overseas-travel-assistance-build-folder.zip"'
+    );
+    res.setHeader("Content-Length", String(zipBuffer.length));
+    res.setHeader("Cache-Control", "no-store");
+    res.send(zipBuffer);
+  } catch {
+    res.status(500).json({ error: "Unable to package production build archive." });
   }
 });
 app.get("/api/rates", (req, res) => {

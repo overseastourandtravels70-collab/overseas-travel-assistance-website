@@ -141,6 +141,30 @@ const buildWebMcpTools = (options: WebMcpRegistrationOptions): WebMcpToolDefinit
   },
 ];
 
+function applyToolsToContext(
+  mc: NonNullable<Navigator['modelContext']>,
+  tools: WebMcpToolDefinition[]
+) {
+  if (typeof mc.registerTool === 'function') {
+    for (const tool of tools) {
+      try {
+        mc.unregisterTool?.(tool.name);
+      } catch {
+        // Ignore if not previously registered
+      }
+      try {
+        mc.registerTool(tool);
+      } catch {
+        // Ignore duplicate tool error if unregisterTool is unsupported
+      }
+    }
+    return;
+  }
+  if (typeof mc.provideContext === 'function') {
+    mc.provideContext({ tools });
+  }
+}
+
 export function registerWebMcpTools(options: WebMcpRegistrationOptions): () => void {
   if (typeof window === 'undefined' || typeof navigator === 'undefined') {
     return () => {};
@@ -154,6 +178,7 @@ export function registerWebMcpTools(options: WebMcpRegistrationOptions): () => v
       Object.defineProperty(navigator, 'modelContext', {
         configurable: true,
         enumerable: true,
+        writable: true,
         value: {
           provideContext: (ctx: { tools: WebMcpToolDefinition[] }) => {
             registered.clear();
@@ -175,11 +200,11 @@ export function registerWebMcpTools(options: WebMcpRegistrationOptions): () => v
       });
     }
 
-    const mc = navigator.modelContext;
-    if (mc?.provideContext) {
-      mc.provideContext({ tools });
-    } else if (mc?.registerTool) {
-      tools.forEach((tool) => mc.registerTool?.(tool));
+    if (navigator.modelContext) {
+      applyToolsToContext(navigator.modelContext, tools);
+    }
+    if (typeof document !== 'undefined' && document.modelContext && document.modelContext !== navigator.modelContext) {
+      applyToolsToContext(document.modelContext, tools);
     }
   } catch {
     // Gracefully ignore in locked browser contexts
@@ -187,9 +212,20 @@ export function registerWebMcpTools(options: WebMcpRegistrationOptions): () => v
 
   return () => {
     try {
-      const mc = navigator.modelContext;
-      if (mc?.unregisterTool) {
-        tools.forEach((tool) => mc.unregisterTool?.(tool.name));
+      const contexts = [
+        navigator.modelContext,
+        typeof document !== 'undefined' ? document.modelContext : undefined,
+      ];
+      for (const mc of contexts) {
+        if (mc?.unregisterTool) {
+          tools.forEach((tool) => {
+            try {
+              mc.unregisterTool?.(tool.name);
+            } catch {
+              // Ignore cleanup errors
+            }
+          });
+        }
       }
     } catch {
       // Ignore cleanup errors

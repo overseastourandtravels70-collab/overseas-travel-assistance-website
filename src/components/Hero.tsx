@@ -289,6 +289,8 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="space-y-4">
           <form
             onSubmit={handleSubmit}
+            toolname="filter_trek_catalog"
+            tooldescription="Filter Himalayan trekking expeditions by region, difficulty grade, and duration window"
             className="bg-[#0C1322]/95 border border-white/15 rounded-xl p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end"
           >
             <div>
@@ -297,6 +299,8 @@ export const Hero: React.FC<HeroProps> = ({
               </label>
               <select
                 id="hero-region"
+                name="region"
+                toolparamdescription="Himalayan region filter such as all, Everest, Annapurna, Mardi, Manaslu, Langtang, or Mustang"
                 value={selectedRegion}
                 onChange={(e) => setSelectedRegion(e.target.value)}
                 className="w-full bg-slate-950 border border-slate-700/80 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-500 cursor-pointer"
@@ -317,6 +321,8 @@ export const Hero: React.FC<HeroProps> = ({
               </label>
               <select
                 id="hero-difficulty"
+                name="difficulty"
+                toolparamdescription="Trek difficulty filter: all, Moderate, Challenging, or Strenuous"
                 value={selectedDifficulty}
                 onChange={(e) => setSelectedDifficulty(e.target.value)}
                 className="w-full bg-slate-950 border border-slate-700/80 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-500 cursor-pointer"
@@ -334,6 +340,8 @@ export const Hero: React.FC<HeroProps> = ({
               </label>
               <select
                 id="hero-duration"
+                name="duration"
+                toolparamdescription="Duration filter: all, short (1-7 days), medium (8-12 days), or long (13-17 days)"
                 value={selectedDuration}
                 onChange={(e) => setSelectedDuration(e.target.value)}
                 className="w-full bg-slate-950 border border-slate-700/80 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-500 cursor-pointer"
