@@ -30,6 +30,10 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://overseastravelsassistance.com'),
+  alternates: {
+    canonical: '/',
+  },
   title: 'Overseas Travel Assistance Nepal | Himalayan Treks & Kailash Yatra',
   description:
     'Explore Nepal & Tibet with clinical confidence. Book Kailash Mansarovar Yatra, Everest Base Camp, Muktinath packages with 24/7 medical support & pure Jain food.',

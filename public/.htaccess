@@ -1,20 +1,41 @@
-# Hostinger / Apache configuration for Overseas Travel Assistance React SPA
+# Hostinger / Apache configuration for Overseas Travel Assistance
+DirectoryIndex index.html
+DirectorySlash Off
+Options -Indexes
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
-  # Force HTTPS
-  RewriteCond %{HTTPS} !=on
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Single-hop Force HTTPS & non-www apex domain
+  RewriteCond %{HTTP_HOST} ^www\.overseastravelsassistance\.com$ [NC,OR]
+  RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]
+  RewriteRule ^(?:index\.html)?$ https://overseastravelsassistance.com/ [L,R=301]
 
-  # Don't rewrite files or directories that exist physically
+  RewriteCond %{HTTP_HOST} ^www\.overseastravelsassistance\.com$ [NC,OR]
+  RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]
+  RewriteRule ^(.+?)/?$ https://overseastravelsassistance.com/$1 [L,R=301]
+
+  # Canonicalize /index.html, trailing slashes on subpages, and /legal alias
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://overseastravelsassistance.com/ [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/+(about|contact|privacy-policy|terms)/index\.html[\s?] [NC]
+  RewriteRule ^(about|contact|privacy-policy|terms)/index\.html$ https://overseastravelsassistance.com/$1 [R=301,L]
+
+  RewriteRule ^(about|contact|privacy-policy|terms)/$ https://overseastravelsassistance.com/$1 [R=301,L]
+  RewriteRule ^legal/?$ https://overseastravelsassistance.com/terms [R=301,L]
+
+  # Serve canonical subpages directly at 200 OK without Apache DirectorySlash 301
+  RewriteRule ^(about|contact|privacy-policy|terms)$ $1/index.html [L]
+
+  # Serve existing physical files directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # Rewrite all other URLs to index.html for React SPA router
-  RewriteRule ^ index.html [L]
+  # Return clean 404 for unknown paths (prevents Soft 404 indexing issues)
+  RewriteRule ^ - [R=404,L]
 </IfModule>
 
 # Browser Caching for Fast Performance

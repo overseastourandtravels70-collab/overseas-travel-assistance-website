@@ -182,7 +182,11 @@ app.use((req, res, next) => {
     const qIdx = req.originalUrl.indexOf('?');
     const rawPath = qIdx >= 0 ? req.originalUrl.slice(0, qIdx) : req.originalUrl;
     const rawQuery = qIdx >= 0 ? req.originalUrl.slice(qIdx) : '';
-    const cleanPath = rawPath === '/index.html' ? '/' : rawPath;
+    let cleanPath = rawPath.replace(/\/index\.html$/i, '') || '/';
+    if (cleanPath === '/legal') cleanPath = '/terms';
+    if (/^\/(about|contact|privacy-policy|terms)\/$/.test(cleanPath)) {
+      cleanPath = cleanPath.slice(0, -1);
+    }
     return res.redirect(301, `${CANONICAL_SITE_URL}${cleanPath}${rawQuery}`);
   }
 
@@ -787,18 +791,31 @@ async function startServer() {
     return res.status(200).send(html);
   };
 
-  app.get(['/about', '/about/'], (req: Request, res: Response) =>
-    handleStaticPage(req, res, '/about', path.join('about', 'index.html'))
-  );
-  app.get(['/contact', '/contact/'], (req: Request, res: Response) =>
-    handleStaticPage(req, res, '/contact', path.join('contact', 'index.html'))
-  );
-  app.get(['/privacy-policy', '/privacy-policy/'], (req: Request, res: Response) =>
-    handleStaticPage(req, res, '/privacy-policy', path.join('privacy-policy', 'index.html'))
-  );
-  app.get(['/terms', '/terms/'], (req: Request, res: Response) =>
-    handleStaticPage(req, res, '/terms', path.join('terms', 'index.html'))
-  );
+  // Redirect trailing-slash & /index.html duplicates to exact canonical subpage paths (prevents Page with redirect / Alternate canonical warnings)
+  const CANONICAL_SUBPAGES = [
+    { route: '/about', file: path.join('about', 'index.html') },
+    { route: '/contact', file: path.join('contact', 'index.html') },
+    { route: '/privacy-policy', file: path.join('privacy-policy', 'index.html') },
+    { route: '/terms', file: path.join('terms', 'index.html') },
+  ];
+
+  for (const { route, file } of CANONICAL_SUBPAGES) {
+    app.get(`${route}/index.html`, (req: Request, res: Response) => {
+      const qIdx = req.originalUrl.indexOf('?');
+      const rawQuery = qIdx >= 0 ? req.originalUrl.slice(qIdx) : '';
+      const targetBase = isPreviewHost(getRequestHost(req)) ? '' : CANONICAL_SITE_URL;
+      return res.redirect(301, `${targetBase}${route}${rawQuery}`);
+    });
+    app.get(route, (req: Request, res: Response) => {
+      if (req.path === `${route}/`) {
+        const qIdx = req.originalUrl.indexOf('?');
+        const rawQuery = qIdx >= 0 ? req.originalUrl.slice(qIdx) : '';
+        const targetBase = isPreviewHost(getRequestHost(req)) ? '' : CANONICAL_SITE_URL;
+        return res.redirect(301, `${targetBase}${route}${rawQuery}`);
+      }
+      return handleStaticPage(req, res, route, file);
+    });
+  }
 
   if (!isProduction) {
     // Serve public images and uploaded media assets with Range/caching support before Vite middleware in dev
@@ -920,6 +937,7 @@ async function startServer() {
     app.use(
       express.static(distPath, {
         index: false,
+        redirect: false,
         setHeaders: (res, filePath) => {
           if (/\.(webp|jpg|jpeg|png|svg|ico|woff2)$/i.test(filePath)) {
             res.setHeader('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=86400');
