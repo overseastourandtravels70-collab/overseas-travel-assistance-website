@@ -141,7 +141,7 @@ app.use((req, res, next) => {
     const rawQuery = qIdx >= 0 ? req.originalUrl.slice(qIdx) : "";
     let cleanPath = rawPath.replace(/\/index\.html$/i, "") || "/";
     if (cleanPath === "/legal") cleanPath = "/terms";
-    if (/^\/(about|contact|privacy-policy|terms)\/$/.test(cleanPath)) {
+    if (/^\/(about|contact|privacy-policy|terms|sitemap\.html)\/$/.test(cleanPath)) {
       cleanPath = cleanPath.slice(0, -1);
     }
     return res.redirect(301, `${CANONICAL_SITE_URL}${cleanPath}${rawQuery}`);
@@ -765,6 +765,12 @@ export function injectQuery(url) {
       }
     });
     app.get("/sitemap.html", (req, res, next) => {
+      if (req.path === "/sitemap.html/") {
+        const qIdx = req.originalUrl.indexOf("?");
+        const rawQuery = qIdx >= 0 ? req.originalUrl.slice(qIdx) : "";
+        const targetBase = isPreviewHost(getRequestHost(req)) ? "" : CANONICAL_SITE_URL;
+        return res.redirect(301, `${targetBase}/sitemap.html${rawQuery}`);
+      }
       if (sendMarkdownIfRequested(req, res, "/sitemap.html")) return;
       try {
         const sitemapPath = path.resolve(__dirname, "public/sitemap.html");
@@ -820,7 +826,15 @@ export function injectQuery(url) {
       return res.send(html);
     };
     app.get("/", (req, res) => sendHtmlWithCanonical(req, res, "index.html", "/"));
-    app.get("/sitemap.html", (req, res) => sendHtmlWithCanonical(req, res, "sitemap.html", "/sitemap.html"));
+    app.get("/sitemap.html", (req, res) => {
+      if (req.path === "/sitemap.html/") {
+        const qIdx = req.originalUrl.indexOf("?");
+        const rawQuery = qIdx >= 0 ? req.originalUrl.slice(qIdx) : "";
+        const targetBase = isPreviewHost(getRequestHost(req)) ? "" : CANONICAL_SITE_URL;
+        return res.redirect(301, `${targetBase}/sitemap.html${rawQuery}`);
+      }
+      return sendHtmlWithCanonical(req, res, "sitemap.html", "/sitemap.html");
+    });
     app.use(
       "/assets",
       express.static(path.join(distPath, "assets"), {
