@@ -387,6 +387,13 @@ export const Footer: React.FC<FooterProps> = ({
             </a>
             <span className="text-slate-600" aria-hidden="true">|</span>
             <a
+              href="/guides"
+              className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
+            >
+              Field Guides
+            </a>
+            <span className="text-slate-600" aria-hidden="true">|</span>
+            <a
               href="/about"
               className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
             >

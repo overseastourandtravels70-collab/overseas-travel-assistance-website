@@ -32,7 +32,7 @@ export const VisualGallery: React.FC = () => {
             >
               <MediaFrame
                 src={item.image}
-                alt={item.title}
+                alt={`${item.title} photographed at ${item.location} during Himalayan expedition`}
                 className="w-full h-full"
                 imgClassName="transition-transform duration-700 group-hover:scale-105"
               />

@@ -134,7 +134,7 @@ export const KailashYatra: React.FC<KailashYatraProps> = ({
               <div className="lg:col-span-5 relative min-h-[320px] lg:min-h-[520px] overflow-hidden">
                 <MediaFrame
                   src={currentPkg.image}
-                  alt={currentPkg.title}
+                  alt={`${currentPkg.title} — ${currentPkg.duration} pilgrimage along ${currentPkg.route}`}
                   className="w-full h-full"
                   imgClassName="hover:scale-105 transition-transform duration-700"
                 />

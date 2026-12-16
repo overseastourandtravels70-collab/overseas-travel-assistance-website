@@ -20,14 +20,19 @@ Options -Indexes
   RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
   RewriteRule ^index\.html$ https://overseastravelsassistance.com/ [R=301,L]
 
-  RewriteCond %{THE_REQUEST} \s/+(about|contact|privacy-policy|terms)/index\.html[\s?] [NC]
-  RewriteRule ^(about|contact|privacy-policy|terms)/index\.html$ https://overseastravelsassistance.com/$1 [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+(about|contact|privacy-policy|terms|guides)/index\.html[\s?] [NC]
+  RewriteRule ^(about|contact|privacy-policy|terms|guides)/index\.html$ https://overseastravelsassistance.com/$1 [R=301,L]
 
-  RewriteRule ^(about|contact|privacy-policy|terms)/$ https://overseastravelsassistance.com/$1 [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+guides/([a-z0-9-]+)/index\.html[\s?] [NC]
+  RewriteRule ^guides/([a-z0-9-]+)/index\.html$ https://overseastravelsassistance.com/guides/$1 [R=301,L]
+
+  RewriteRule ^(about|contact|privacy-policy|terms|guides)/$ https://overseastravelsassistance.com/$1 [R=301,L]
+  RewriteRule ^guides/([a-z0-9-]+)/$ https://overseastravelsassistance.com/guides/$1 [R=301,L]
   RewriteRule ^legal/?$ https://overseastravelsassistance.com/terms [R=301,L]
 
   # Serve canonical subpages directly at 200 OK without Apache DirectorySlash 301
-  RewriteRule ^(about|contact|privacy-policy|terms)$ $1/index.html [L]
+  RewriteRule ^(about|contact|privacy-policy|terms|guides)$ $1/index.html [L]
+  RewriteRule ^guides/([a-z0-9-]+)$ guides/$1/index.html [L]
 
   # Serve existing physical files directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]

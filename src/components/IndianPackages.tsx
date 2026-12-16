@@ -81,7 +81,7 @@ export const IndianPackages: React.FC<IndianPackagesProps> = ({ onOpenInquiry })
                 <div className="sm:col-span-5 relative min-h-[220px] sm:min-h-full overflow-hidden">
                   <MediaFrame
                     src={tour.image}
-                    alt={tour.title}
+                    alt={`${tour.title} (${tour.duration}) — ${tour.subtitle} with pure vegetarian and Jain food`}
                     className="w-full h-full"
                     imgClassName="group-hover:scale-105 transition-transform duration-500"
                   />

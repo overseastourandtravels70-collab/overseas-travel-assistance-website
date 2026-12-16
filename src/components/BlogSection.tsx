@@ -120,9 +120,17 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenInquiry }) => {
             })}
           </div>
 
-          <span className="text-xs font-semibold text-slate-600 tabular-nums">
-            {filteredPosts.length} {filteredPosts.length === 1 ? 'article' : 'articles'} published
-          </span>
+          <div className="flex items-center gap-4">
+            <a
+              href="/guides"
+              className="text-xs font-bold text-rose-700 hover:text-slate-950 underline underline-offset-4 transition-colors"
+            >
+              Browse All Field Guides
+            </a>
+            <span className="text-xs font-semibold text-slate-600 tabular-nums">
+              {filteredPosts.length} {filteredPosts.length === 1 ? 'article' : 'articles'} published
+            </span>
+          </div>
         </div>
 
         {/* Featured Editorial Lead */}
@@ -132,7 +140,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenInquiry }) => {
               <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-full overflow-hidden">
                 <MediaFrame
                   src={featuredPost.image}
-                  alt={featuredPost.title}
+                  alt={`${featuredPost.title} — ${featuredPost.category} expedition visual`}
                   width={840}
                   height={560}
                   className="w-full h-full"
@@ -189,7 +197,13 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenInquiry }) => {
                     <span className="text-slate-600">{featuredPost.authorRole}</span>
                   </div>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={`/guides/${featuredPost.slug}`}
+                      className="text-xs font-bold text-slate-700 hover:text-rose-700 underline underline-offset-4 transition-colors"
+                    >
+                      Guide Page
+                    </a>
                     <button
                       type="button"
                       onClick={() => setActivePost(featuredPost)}
@@ -215,7 +229,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenInquiry }) => {
                     <div className="relative h-48 overflow-hidden">
                       <MediaFrame
                         src={post.image}
-                        alt={post.title}
+                        alt={`${post.title} — ${post.category} Nepal expedition guide`}
                         width={800}
                         height={533}
                         className="w-full h-full"
@@ -254,15 +268,24 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenInquiry }) => {
                       <span className="text-slate-600 block truncate">{post.publishedAt}</span>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => setActivePost(post)}
-                      className="py-2 px-3.5 rounded-lg bg-[#F8FAFC] hover:bg-slate-950 text-slate-900 hover:text-white border border-slate-200 text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                      aria-label={`Read article: ${post.title}`}
-                    >
-                      <span>Read</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <a
+                        href={`/guides/${post.slug}`}
+                        aria-label={`Open full guide page: ${post.title}`}
+                        className="text-[11px] font-semibold text-slate-600 hover:text-rose-700 underline underline-offset-4"
+                      >
+                        Page
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setActivePost(post)}
+                        className="py-2 px-3.5 rounded-lg bg-[#F8FAFC] hover:bg-slate-950 text-slate-900 hover:text-white border border-slate-200 text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        aria-label={`Read article: ${post.title}`}
+                      >
+                        <span>Read</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
                 </article>
               </Reveal>

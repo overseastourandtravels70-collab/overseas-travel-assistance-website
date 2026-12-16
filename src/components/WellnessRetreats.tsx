@@ -56,7 +56,7 @@ export const WellnessRetreats: React.FC<WellnessRetreatsProps> = ({
                     <div className="relative h-64 overflow-hidden">
                       <MediaFrame
                         src={pkg.image}
-                        alt={pkg.title}
+                        alt={`${pkg.title} (${pkg.duration}) at ${pkg.location} in Nepal`}
                         className="w-full h-full"
                         imgClassName="group-hover:scale-105 transition-transform duration-500"
                       />

@@ -185,7 +185,7 @@ export const TrekCatalog: React.FC<TrekCatalogProps> = ({
                       <div className="relative h-56 overflow-hidden">
                         <MediaFrame
                           src={trek.image}
-                          alt={trek.title}
+                          alt={`${trek.title} in ${trek.region} Nepal (${trek.durationDays} days up to ${trek.maxAltitudeMeters}m elevation)`}
                           className="w-full h-full"
                           imgClassName="group-hover:scale-105 transition-transform duration-500"
                         />

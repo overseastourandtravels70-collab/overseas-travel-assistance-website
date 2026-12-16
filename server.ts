@@ -186,7 +186,9 @@ app.use((req, res, next) => {
     const rawQuery = qIdx >= 0 ? req.originalUrl.slice(qIdx) : '';
     let cleanPath = rawPath.replace(/\/index\.html$/i, '') || '/';
     if (cleanPath === '/legal') cleanPath = '/terms';
-    if (/^\/(about|contact|privacy-policy|terms|sitemap\.html)\/$/.test(cleanPath)) {
+    if (/^\/(about|contact|privacy-policy|terms|guides|sitemap\.html)\/$/.test(cleanPath)) {
+      cleanPath = cleanPath.slice(0, -1);
+    } else if (/^\/guides\/[a-z0-9-]+\/$/.test(cleanPath)) {
       cleanPath = cleanPath.slice(0, -1);
     }
     return res.redirect(301, `${CANONICAL_SITE_URL}${cleanPath}${rawQuery}`);
@@ -257,7 +259,7 @@ app.get('/api/health', (req: Request, res: Response) => {
 // XML Sitemap (canonical domain: https://overseastravelsassistance.com)
 app.get('/sitemap.xml', (req: Request, res: Response) => {
   const baseUrl = CANONICAL_SITE_URL;
-  const lastmod = '2026-12-14';
+  const lastmod = '2026-12-15';
   const host = getRequestHost(req);
 
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
@@ -289,6 +291,54 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
       <image:loc>${baseUrl}/images/company-logo.jpg</image:loc>
       <image:title>Overseas Travel Assistance Nepal Official Crest</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>${baseUrl}/guides</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/guides/himalayan-trekking-teahouses-seasons-manaslu-everest-guide</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/guides/altitude-sickness-spo2-acclimatization-guide</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/guides/kailash-mansarovar-routes-2026-comparison</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/guides/pure-veg-jain-maharaj-kitchen-himalayas</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/guides/indian-tourists-nepal-entry-documents</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/guides/everest-base-camp-training-gear-checklist</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/guides/post-trek-ayurveda-sound-healing-recovery</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>${baseUrl}/about</loc>
@@ -970,6 +1020,14 @@ async function startServer() {
 
   // Redirect trailing-slash & /index.html duplicates to exact canonical subpage paths (prevents Page with redirect / Alternate canonical warnings)
   const CANONICAL_SUBPAGES = [
+    { route: '/guides', file: path.join('guides', 'index.html') },
+    { route: '/guides/himalayan-trekking-teahouses-seasons-manaslu-everest-guide', file: path.join('guides', 'himalayan-trekking-teahouses-seasons-manaslu-everest-guide', 'index.html') },
+    { route: '/guides/altitude-sickness-spo2-acclimatization-guide', file: path.join('guides', 'altitude-sickness-spo2-acclimatization-guide', 'index.html') },
+    { route: '/guides/kailash-mansarovar-routes-2026-comparison', file: path.join('guides', 'kailash-mansarovar-routes-2026-comparison', 'index.html') },
+    { route: '/guides/pure-veg-jain-maharaj-kitchen-himalayas', file: path.join('guides', 'pure-veg-jain-maharaj-kitchen-himalayas', 'index.html') },
+    { route: '/guides/indian-tourists-nepal-entry-documents', file: path.join('guides', 'indian-tourists-nepal-entry-documents', 'index.html') },
+    { route: '/guides/everest-base-camp-training-gear-checklist', file: path.join('guides', 'everest-base-camp-training-gear-checklist', 'index.html') },
+    { route: '/guides/post-trek-ayurveda-sound-healing-recovery', file: path.join('guides', 'post-trek-ayurveda-sound-healing-recovery', 'index.html') },
     { route: '/about', file: path.join('about', 'index.html') },
     { route: '/contact', file: path.join('contact', 'index.html') },
     { route: '/privacy-policy', file: path.join('privacy-policy', 'index.html') },
