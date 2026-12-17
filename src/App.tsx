@@ -156,10 +156,10 @@ export default function App() {
           onNavigateSection={scrollToSection}
         />
 
-        <Accreditations />
-
-        <Suspense fallback={<div className="min-h-screen bg-[#070B14]" aria-hidden="true" />}>
+        <Suspense fallback={<div className="min-h-screen bg-[#09101d]" aria-hidden="true" />}>
           <KailashYatra currentCurrency={currentCurrency} onOpenInquiry={openInquiry} />
+
+          <Accreditations />
 
           <IndianPackages onOpenInquiry={openInquiry} />
 

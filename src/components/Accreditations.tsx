@@ -46,7 +46,7 @@ export const Accreditations: React.FC = () => {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-rose-600 mb-2">
-                01 / Proven Himalayan Track Record
+                02 / Proven Himalayan Track Record
               </div>
               <h2
                 id="why-choose-us-heading"

@@ -1,11 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Currency, KailashPackage } from '../types.ts';
 import { kailashPackages } from '../data/kailash.ts';
+import kathmanduStupaImg from '../assets/images/kathmandu_heritage_stupa_1795333823857.webp';
 import { MediaFrame } from './MediaFrame.tsx';
 import { Reveal } from './Reveal.tsx';
 import {
+  ArrowRight,
   Calendar,
   Check,
+  CheckCircle2,
   Clock,
   Compass,
   MapPin,
@@ -54,91 +57,188 @@ export const KailashYatra: React.FC<KailashYatraProps> = ({
     window.open(url, '_blank');
   };
 
+  const scrollToRoutes = () => {
+    const el = document.getElementById('kailash-routes');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      setActiveModalPackage(currentPkg);
+    }
+  };
+
+  const confidenceChecklist = [
+    'Trip itinerary and duration',
+    'Accommodation and transport details',
+    "What's included and excluded",
+    'Departure dates and current pricing',
+  ];
+
   return (
     <section
       id="kailash-mansarovar"
       aria-labelledby="kailash-heading"
-      className="py-20 sm:py-28 bg-[#070B14] text-white relative overflow-hidden"
+      className="py-16 sm:py-24 bg-[#09101d] text-white relative overflow-hidden border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Editorial Header */}
-        <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 border-b border-white/10 pb-8">
-            <div className="lg:col-span-7">
-              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-400 mb-3">
-                02 / Sacred Tibet Pilgrimage · 2027–28 Season
+        {/* Featured Pilgrimage Intro Block matching Second Page Reference */}
+        <div className="min-h-[76vh] flex flex-col justify-center">
+          <Reveal>
+            <div className="max-w-2xl">
+              <div className="text-xs font-bold uppercase tracking-[0.2em] text-amber-400 mb-3">
+                Featured Pilgrimage
               </div>
               <h2
                 id="kailash-heading"
-                className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white font-display leading-[1.05]"
+                className="font-display font-extrabold tracking-tight text-white text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.12]"
               >
-                Kailash Mansarovar Yatra 2027–28
+                Kailash Mansarovar Yatra
               </h2>
+              <p className="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
+                Explore pilgrimage travel options, understand the journey, and contact our team for current availability and trip details.
+              </p>
             </div>
-            <p className="lg:col-span-5 text-sm sm:text-base text-slate-300 leading-relaxed">
-              Journey to Mount Kailash (6,638m) and holy <strong className="text-amber-200 font-semibold">Lake Mansarovar (4,590m)</strong> with full Tibet visa handling, licensed Sherpa leadership, Maharaj pure Jain &amp; vegetarian kitchen, and clinical altitude support.
-            </p>
-          </div>
-        </Reveal>
+          </Reveal>
 
-        {/* Animated Route Tabs */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-8" role="tablist" aria-label="Kailash Yatra Routes">
-          {kailashPackages.map((pkg, index) => {
-            const isSelected = selectedId === pkg.id;
-            return (
-              <button
-                key={pkg.id}
-                id={`kailash-tab-${pkg.id}`}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                aria-controls="kailash-tabpanel"
-                onClick={() => setSelectedId(pkg.id)}
-                className={`relative block w-full text-left p-4 rounded-xl border transition-colors duration-150 cursor-pointer ${
-                  isSelected
-                    ? 'bg-slate-900 border-amber-400/70 text-white'
-                    : 'bg-slate-950/60 hover:bg-slate-900/70 border-white/10 text-slate-300 hover:text-white'
-                }`}
-              >
-                {isSelected && (
-                  <span aria-hidden="true" className="block absolute inset-x-4 top-0 h-[2px] bg-amber-400" />
-                )}
-                <span className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.14em] mb-1.5">
-                  <span className={isSelected ? 'text-amber-300' : 'text-slate-300'}>
-                    Route 0{index + 1}
-                  </span>
-                  <span className="tabular-nums text-slate-300">{pkg.duration.split('/')[0].trim()}</span>
-                </span>
-                <span className="block text-sm font-bold leading-snug line-clamp-1">
-                  {pkg.title.split('(')[0].trim()}
-                </span>
-                {pkg.featured && (
-                  <span className="block text-[10px] uppercase tracking-[0.12em] text-amber-400 font-semibold mt-1">
-                    Recommended Route
-                  </span>
-                )}
-              </button>
-            );
-          })}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch mt-10">
+            {/* Left Column: Featured Pilgrimage Visual Card */}
+            <div className="lg:col-span-6">
+              <div className="relative h-full min-h-[340px] sm:min-h-[420px] lg:min-h-[460px] rounded-2xl overflow-hidden border border-white/10 bg-[#0d1526] shadow-2xl group">
+                <img
+                  src={kathmanduStupaImg}
+                  alt="Himalayan Buddhist pilgrimage stupa with prayer flags beneath snow-capped mountain peaks"
+                  width={1200}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#09101d]/75 via-transparent to-transparent" />
+                <div className="absolute bottom-5 left-5 inline-flex items-center px-4 py-2 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium text-white shadow-lg">
+                  Discover the pilgrimage
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Plan Your Journey Details Panel */}
+            <div className="lg:col-span-6 flex">
+              <div className="w-full rounded-2xl bg-[#101827] border border-white/10 p-6 sm:p-8 lg:p-10 flex flex-col justify-center shadow-xl">
+                <h3 className="font-display font-extrabold text-2xl sm:text-[1.75rem] text-white leading-snug">
+                  Plan your journey with confidence
+                </h3>
+                <p className="text-sm sm:text-[15px] text-slate-300 mt-3 leading-relaxed">
+                  Every journey needs careful preparation. Contact our team to discuss the route, travel requirements, dates and pricing for the package you are considering.
+                </p>
+
+                <ul className="space-y-3.5 mt-7">
+                  {confidenceChecklist.map((item) => (
+                    <li key={item} className="flex items-center gap-3 text-sm sm:text-[15px] text-slate-100 font-medium">
+                      <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap items-center gap-3.5 mt-8">
+                  <button
+                    type="button"
+                    onClick={scrollToRoutes}
+                    className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#ff2d55] hover:bg-[#e11d48] text-white text-sm font-semibold transition-colors duration-150 cursor-pointer shadow-lg shadow-rose-950/30 whitespace-nowrap"
+                  >
+                    <span>View Tour Details</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleWhatsAppBooking(currentPkg)}
+                    className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/20 text-white text-sm font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-4 h-4 text-slate-200" aria-hidden="true" />
+                    <span>Enquire on WhatsApp</span>
+                  </button>
+                </div>
+
+                <p className="text-xs text-slate-400 mt-5 leading-relaxed">
+                  Travel dates, permits, eligibility, inclusions and prices must be confirmed with the agency before booking.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Spotlight Card with Smooth Switch Transition */}
-        <div
-          key={currentPkg.id}
-          id="kailash-tabpanel"
-          role="tabpanel"
-          aria-labelledby={`kailash-tab-${currentPkg.id}`}
-          className="rounded-2xl bg-[#0C1322] border border-white/10 overflow-hidden animate-fadeIn"
-        >
+        {/* Interactive 4-Route Kailash Mansarovar Explorer */}
+        <div id="kailash-routes" className="mt-20 pt-14 border-t border-white/10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-8">
+            <div className="lg:col-span-7">
+              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-400 mb-2">
+                2027–28 Route Comparison &amp; Tariffs
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-white font-display tracking-tight">
+                Compare Kailash Yatra Routes
+              </h3>
+            </div>
+            <p className="lg:col-span-5 text-sm text-slate-300 leading-relaxed">
+              Select a route below to compare border access, helicopter connections, Pure Veg &amp; Jain Maharaj kitchen service, and day-by-day acclimatization schedules.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-8" role="tablist" aria-label="Kailash Yatra Routes">
+            {kailashPackages.map((pkg, index) => {
+              const isSelected = selectedId === pkg.id;
+              return (
+                <button
+                  key={pkg.id}
+                  id={`kailash-tab-${pkg.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-controls="kailash-tabpanel"
+                  onClick={() => setSelectedId(pkg.id)}
+                  className={`relative block w-full text-left p-4 rounded-xl border transition-colors duration-150 cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#101827] border-amber-400/70 text-white'
+                      : 'bg-slate-950/60 hover:bg-[#101827]/70 border-white/10 text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {isSelected && (
+                    <span aria-hidden="true" className="block absolute inset-x-4 top-0 h-[2px] bg-amber-400" />
+                  )}
+                  <span className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.14em] mb-1.5">
+                    <span className={isSelected ? 'text-amber-300' : 'text-slate-300'}>
+                      Route 0{index + 1}
+                    </span>
+                    <span className="tabular-nums text-slate-300">{pkg.duration.split('/')[0].trim()}</span>
+                  </span>
+                  <span className="block text-sm font-bold leading-snug line-clamp-1">
+                    {pkg.title.split('(')[0].trim()}
+                  </span>
+                  {pkg.featured && (
+                    <span className="block text-[10px] uppercase tracking-[0.12em] text-amber-400 font-semibold mt-1">
+                      Recommended Route
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            key={currentPkg.id}
+            id="kailash-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`kailash-tab-${currentPkg.id}`}
+            className="rounded-2xl bg-[#101827] border border-white/10 overflow-hidden animate-fadeIn"
+          >
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-5 relative min-h-[320px] lg:min-h-[520px] overflow-hidden">
+              <div className="lg:col-span-5 relative min-h-[320px] lg:min-h-[500px] overflow-hidden">
                 <MediaFrame
                   src={currentPkg.image}
                   alt={`${currentPkg.title} — ${currentPkg.duration} pilgrimage along ${currentPkg.route}`}
                   className="w-full h-full"
                   imgClassName="hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/40 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#0C1322]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#09101d] via-[#09101d]/40 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#101827]" />
 
                 <div className="absolute bottom-5 left-5 right-5 space-y-2">
                   <div className="text-[10px] uppercase tracking-[0.16em] text-amber-300 font-bold">
@@ -165,9 +265,9 @@ export const KailashYatra: React.FC<KailashYatraProps> = ({
                 <div className="space-y-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/10 pb-5">
                     <div className="max-w-lg">
-                      <h3 className="text-2xl sm:text-3xl font-extrabold text-white font-display leading-tight">
+                      <h4 className="text-2xl sm:text-3xl font-extrabold text-white font-display leading-tight">
                         {currentPkg.title}
-                      </h3>
+                      </h4>
                     </div>
 
                     <div className="text-left sm:text-right">
@@ -195,9 +295,9 @@ export const KailashYatra: React.FC<KailashYatraProps> = ({
                   </p>
 
                   <div>
-                    <h4 className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300 mb-3">
+                    <h5 className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300 mb-3">
                       Expedition Highlights &amp; Sacred Blessings
-                    </h4>
+                    </h5>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {currentPkg.highlights.map((item, idx) => (
                         <div key={idx} className="flex items-start gap-2 text-xs text-slate-200 leading-relaxed">
@@ -208,7 +308,7 @@ export const KailashYatra: React.FC<KailashYatraProps> = ({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 border border-white/10 rounded-xl divide-x divide-white/10 bg-[#070B14]/60 py-3.5 px-2 text-center">
+                  <div className="grid grid-cols-3 border border-white/10 rounded-xl divide-x divide-white/10 bg-[#09101d]/60 py-3.5 px-2 text-center">
                     <div className="px-2 flex flex-col items-center">
                       <Utensils className="w-4 h-4 text-amber-400 mb-1" aria-hidden="true" />
                       <span className="text-[11px] font-bold text-white">Pure Veg / Jain</span>
@@ -249,27 +349,27 @@ export const KailashYatra: React.FC<KailashYatraProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenInquiry(`Kailash Mansarovar Yatra: ${currentPkg.title}`)}
-                    className="py-3 px-5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs uppercase tracking-[0.12em] transition-colors duration-150 cursor-pointer"
+                    className="py-3 px-5 rounded-lg bg-[#ff2d55] hover:bg-[#e11d48] text-white font-bold text-xs uppercase tracking-[0.12em] transition-colors duration-150 cursor-pointer"
                   >
                     Inquire
                   </button>
                 </div>
               </div>
             </div>
-        </div>
+          </div>
 
-        {/* Bottom Batch Availability Strip */}
-        <div className="mt-6 py-4 px-5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-300 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span>
-            <strong className="text-amber-300">2027–28 Fixed Batches Open:</strong> Full Moon departures available May through September.
-          </span>
-          <button
-            type="button"
-            onClick={() => handleWhatsAppBooking(currentPkg)}
-            className="agency-underline shrink-0 text-amber-300 hover:text-white font-bold uppercase tracking-[0.1em] text-[11px] cursor-pointer"
-          >
-            Check Batch Dates
-          </button>
+          <div className="mt-6 py-4 px-5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-300 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span>
+              <strong className="text-amber-300">2027–28 Fixed Batches Open:</strong> Full Moon departures available May through September.
+            </span>
+            <button
+              type="button"
+              onClick={() => handleWhatsAppBooking(currentPkg)}
+              className="agency-underline shrink-0 text-amber-300 hover:text-white font-bold uppercase tracking-[0.1em] text-[11px] cursor-pointer"
+            >
+              Check Batch Dates
+            </button>
+          </div>
         </div>
       </div>
 
