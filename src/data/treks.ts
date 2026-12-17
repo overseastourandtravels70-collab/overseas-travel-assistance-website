@@ -20,7 +20,7 @@ export const treks: Trek[] = [
     "image": heroEverestImg,
     "gallery": [
       heroEverestImg,
-      "/images/pashupatinath-everest.webp",
+      "/assets/aistudio/OIP_edb5d56b.webp",
       "/images/thorong-la-pass.webp"
     ],
     "overview": "Stand at the foot of Mount Everest with the utmost clinical confidence. Designed by travel medicine physicians, this package features paced ascent profiles, daily dual-time pulse oximetry tracking, and direct satellite tele-doctor support from Kathmandu.",
@@ -1302,9 +1302,9 @@ export const treks: Trek[] = [
     "priceUSD": 1950,
     "isFeatured": true,
     "badge": "Nepal Trekking Planner Official Rate",
-    "image": "/images/pashupatinath-everest.webp",
+    "image": "/assets/aistudio/OIP_edb5d56b.webp",
     "gallery": [
-      "/images/pashupatinath-everest.webp",
+      "/assets/aistudio/OIP_edb5d56b.webp",
       heroEverestImg
     ],
     "overview": "The ultimate Everest adventure with maximum efficiency. Trek up through the historic Khumbu Valley to Everest Base Camp and summit Kala Patthar, then bypass the 4-day knee-straining return trek by boarding a chartered helicopter right from Gorak Shep.",

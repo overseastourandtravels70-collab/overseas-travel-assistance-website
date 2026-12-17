@@ -133,6 +133,7 @@ app.use(express.json({ limit: "64kb" }));
 app.use(express.urlencoded({ extended: true, limit: "64kb" }));
 app.use((req, res, next) => {
   res.setHeader("Content-Signal", "search=yes, ai-input=yes, ai-train=yes");
+  res.setHeader("Vary", "Accept, Host, X-Forwarded-Host");
   const host = getRequestHost(req);
   const isCustomWww = host === "www.overseastravelsassistance.com";
   const isCustomHttp = host === "overseastravelsassistance.com" && isExplicitHttp(req);
@@ -210,12 +211,16 @@ app.get("/sitemap.xml", (req, res) => {
       <image:title>Overseas Travel Assistance Nepal - Himalayan Expeditions &amp; Trekking</image:title>
     </image:image>
     <image:image>
-      <image:loc>${baseUrl}/images/pashupatinath-everest.jpg</image:loc>
-      <image:title>Special Indian Tourist Packages - Muktinath &amp; Pashupatinath Darshan</image:title>
+      <image:loc>${baseUrl}/assets/aistudio/OIP_edb5d56b.webp</image:loc>
+      <image:title>High-Altitude Himalayan Trekking Expeditions - Everest &amp; Annapurna</image:title>
     </image:image>
     <image:image>
       <image:loc>${baseUrl}/images/thorong-la-pass.jpg</image:loc>
       <image:title>Annapurna Circuit, Kailash Yatra &amp; Everest Base Camp Treks</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>${baseUrl}/images/hero-everest-1376.webp</image:loc>
+      <image:title>Mount Everest Alpine Ridge in Solukhumbu Nepal</image:title>
     </image:image>
     <image:image>
       <image:loc>${baseUrl}/images/company-logo.jpg</image:loc>

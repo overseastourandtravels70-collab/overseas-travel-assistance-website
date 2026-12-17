@@ -1,16 +1,36 @@
 import React from 'react';
 import { Reveal } from './Reveal.tsx';
-import { Compass, HeartPulse, Sparkles, Stethoscope, ArrowUpRight, Check } from 'lucide-react';
+import { Compass, HeartPulse, Sparkles, Stethoscope, ArrowUpRight, Check, type LucideIcon } from 'lucide-react';
 
 interface FourPillarsProps {
   onSelectPillar: (pillar: 'trekking' | 'medical' | 'wellness' | 'tourism') => void;
   onOpenInquiry: (subject?: string) => void;
 }
 
+interface PillarItem {
+  num: string;
+  id: 'trekking' | 'medical' | 'wellness' | 'tourism';
+  title: string;
+  tagline: string;
+  icon: LucideIcon;
+  accentText: string;
+  spanClass: string;
+  surfaceClass: string;
+  mutedText: string;
+  featureText: string;
+  dividerClass: string;
+  buttonClass: string;
+  description: string;
+  features: string[];
+  image?: string;
+  imageAlt?: string;
+  cta: string;
+}
+
 export const FourPillars: React.FC<FourPillarsProps> = ({
   onSelectPillar,
 }) => {
-  const pillars = [
+  const pillars: PillarItem[] = [
     {
       num: '01',
       id: 'trekking' as const,
@@ -32,6 +52,8 @@ export const FourPillars: React.FC<FourPillarsProps> = ({
         'Restricted Manaslu Circuit wilderness expedition',
         'Langtang Valley & sacred high-altitude glacial lakes',
       ],
+      image: '/assets/aistudio/OIP_edb5d56b.webp',
+      imageAlt: 'Guided trekkers hiking across snow-covered Himalayan trail beneath alpine mountain peaks',
       cta: 'Explore Trek Packages',
     },
     {
@@ -140,6 +162,22 @@ export const FourPillars: React.FC<FourPillarsProps> = ({
                       </span>
                       <Icon className={`w-5 h-5 ${pillar.accentText}`} aria-hidden="true" />
                     </div>
+
+                    {pillar.image && (
+                      <div className="relative h-48 sm:h-56 w-full rounded-xl overflow-hidden border border-white/15 bg-slate-900 group">
+                        <img
+                          src={pillar.image}
+                          alt={pillar.imageAlt || pillar.title}
+                          width={960}
+                          height={540}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+                      </div>
+                    )}
 
                     <div>
                       <h3 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight">

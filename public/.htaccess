@@ -15,24 +15,28 @@ Options -Indexes
   # Tag non-canonical utility/backup files as noindex
   RewriteRule ^infinityfree(/|$) - [E=NOINDEX_FILE:1]
 
-  # 1. Force non-www apex domain (matches both HTTP_HOST and Hostinger CDN X-Forwarded-Host, with optional :port)
-  RewriteCond %{HTTP_HOST} ^www\.overseastravelsassistance\.com\.?(:\d+)?$ [NC,OR]
-  RewriteCond %{HTTP:X-Forwarded-Host} ^www\.overseastravelsassistance\.com\.?(:\d+)?$ [NC]
+  # 1. Force non-www apex domain (handles HTTP_HOST, X-Forwarded-Host with comma lists, X-Host, X-Original-Host)
+  RewriteCond %{HTTP_HOST} (^|,\s*)www\.overseastravelsassistance\.com [NC,OR]
+  RewriteCond %{HTTP:X-Forwarded-Host} (^|,\s*)www\.overseastravelsassistance\.com [NC,OR]
+  RewriteCond %{HTTP:X-Host} (^|,\s*)www\.overseastravelsassistance\.com [NC,OR]
+  RewriteCond %{HTTP:X-Original-Host} (^|,\s*)www\.overseastravelsassistance\.com [NC]
   RewriteRule ^(?:index\.html)?$ https://overseastravelsassistance.com/ [L,R=301,QSA]
 
-  RewriteCond %{HTTP_HOST} ^www\.overseastravelsassistance\.com\.?(:\d+)?$ [NC,OR]
-  RewriteCond %{HTTP:X-Forwarded-Host} ^www\.overseastravelsassistance\.com\.?(:\d+)?$ [NC]
+  RewriteCond %{HTTP_HOST} (^|,\s*)www\.overseastravelsassistance\.com [NC,OR]
+  RewriteCond %{HTTP:X-Forwarded-Host} (^|,\s*)www\.overseastravelsassistance\.com [NC,OR]
+  RewriteCond %{HTTP:X-Host} (^|,\s*)www\.overseastravelsassistance\.com [NC,OR]
+  RewriteCond %{HTTP:X-Original-Host} (^|,\s*)www\.overseastravelsassistance\.com [NC]
   RewriteRule ^(.+?)/?$ https://overseastravelsassistance.com/$1 [L,R=301,QSA]
 
   # 2. Force HTTPS on apex domain when plain HTTP reaches origin
   RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]
-  RewriteCond %{HTTP_HOST} ^overseastravelsassistance\.com\.?(:\d+)?$ [NC,OR]
-  RewriteCond %{HTTP:X-Forwarded-Host} ^overseastravelsassistance\.com\.?(:\d+)?$ [NC]
+  RewriteCond %{HTTP_HOST} (^|,\s*)overseastravelsassistance\.com [NC,OR]
+  RewriteCond %{HTTP:X-Forwarded-Host} (^|,\s*)overseastravelsassistance\.com [NC]
   RewriteRule ^(?:index\.html)?$ https://overseastravelsassistance.com/ [L,R=301,QSA]
 
   RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]
-  RewriteCond %{HTTP_HOST} ^overseastravelsassistance\.com\.?(:\d+)?$ [NC,OR]
-  RewriteCond %{HTTP:X-Forwarded-Host} ^overseastravelsassistance\.com\.?(:\d+)?$ [NC]
+  RewriteCond %{HTTP_HOST} (^|,\s*)overseastravelsassistance\.com [NC,OR]
+  RewriteCond %{HTTP:X-Forwarded-Host} (^|,\s*)overseastravelsassistance\.com [NC]
   RewriteRule ^(.+?)/?$ https://overseastravelsassistance.com/$1 [L,R=301,QSA]
 
   # 3. Canonicalize /index.html, trailing slashes on subpages, and /legal alias (apex only)
@@ -49,7 +53,7 @@ Options -Indexes
   RewriteRule ^guides/([a-z0-9-]+)/index\.html$ https://overseastravelsassistance.com/guides/$1 [R=301,L,QSA]
 
   RewriteCond %{ENV:PREVIEW_HOST} !^1$
-  RewriteRule ^(about|contact|privacy-policy|terms|guides)/$ https://overseastravelsassistance.com/$1 [R=301,L,QSA]
+  RewriteRule ^(about|contact|privacy-policy|terms|guides|sitemap\.html)/$ https://overseastravelsassistance.com/$1 [R=301,L,QSA]
 
   RewriteCond %{ENV:PREVIEW_HOST} !^1$
   RewriteRule ^guides/([a-z0-9-]+)/$ https://overseastravelsassistance.com/guides/$1 [R=301,L,QSA]
