@@ -148,7 +148,8 @@ const getRequestHost = (req: Request): string =>
     .split(',')[0]
     .trim()
     .toLowerCase()
-    .replace(/:\d+$/, '');
+    .replace(/:\d+$/, '')
+    .replace(/\.$/, '');
 
 const isExplicitHttp = (req: Request): boolean => {
   const fwdProto = String(req.headers['x-forwarded-proto'] || '')
@@ -259,7 +260,7 @@ app.get('/api/health', (req: Request, res: Response) => {
 // XML Sitemap (canonical domain: https://overseastravelsassistance.com)
 app.get('/sitemap.xml', (req: Request, res: Response) => {
   const baseUrl = CANONICAL_SITE_URL;
-  const lastmod = '2026-12-15';
+  const lastmod = '2026-12-16';
   const host = getRequestHost(req);
 
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
@@ -373,9 +374,13 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
 </urlset>`);
 });
 
-app.get('/robots.txt', (_req: Request, res: Response) => {
+app.get('/robots.txt', (req: Request, res: Response) => {
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('Vary', 'Host, X-Forwarded-Host');
   res.setHeader('Cache-Control', 'public, max-age=3600');
+  if (isPreviewHost(getRequestHost(req))) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
   res.send(AI_ALLOW_ROBOTS_TXT);
 });
 
@@ -392,39 +397,51 @@ const readPublicOrDistText = (relPath: string): string | null => {
   return null;
 };
 
-app.get('/llms.txt', (_req: Request, res: Response) => {
+app.get('/llms.txt', (req: Request, res: Response) => {
   const content = readPublicOrDistText('llms.txt');
   if (!content) return res.status(404).send('Not found');
   res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
   res.setHeader('Access-Control-Allow-Origin', '*');
+  if (isPreviewHost(getRequestHost(req))) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
   return res.send(content);
 });
 
-app.get('/llms-full.txt', (_req: Request, res: Response) => {
+app.get('/llms-full.txt', (req: Request, res: Response) => {
   const content = readPublicOrDistText('llms-full.txt');
   if (!content) return res.status(404).send('Not found');
   res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
   res.setHeader('Access-Control-Allow-Origin', '*');
+  if (isPreviewHost(getRequestHost(req))) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
   return res.send(content);
 });
 
-app.get('/.well-known/mcp/server-card.json', (_req: Request, res: Response) => {
+app.get('/.well-known/mcp/server-card.json', (req: Request, res: Response) => {
   const content = readPublicOrDistText(path.join('.well-known', 'mcp', 'server-card.json'));
   if (!content) return res.status(404).send('Not found');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
   res.setHeader('Access-Control-Allow-Origin', '*');
+  if (isPreviewHost(getRequestHost(req))) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
   return res.send(content);
 });
 
-app.get('/.well-known/mcp.json', (_req: Request, res: Response) => {
+app.get('/.well-known/mcp.json', (req: Request, res: Response) => {
   const content = readPublicOrDistText(path.join('.well-known', 'mcp.json'));
   if (!content) return res.status(404).send('Not found');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
   res.setHeader('Access-Control-Allow-Origin', '*');
+  if (isPreviewHost(getRequestHost(req))) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
   return res.send(content);
 });
 
@@ -1010,7 +1027,7 @@ async function startServer() {
     if (!rawHtml) return res.status(404).send('Not Found');
     const html = applySeoDirectives(rawHtml, req);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Vary', 'Accept');
+    res.setHeader('Vary', 'Accept, Host, X-Forwarded-Host');
     res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
     res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=yes');
     res.setHeader('Link', AGENT_DISCOVERY_LINKS);
@@ -1126,7 +1143,7 @@ export function injectQuery(url) {
         const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
         const html = applySeoDirectives(transformed, req);
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
-        res.setHeader('Vary', 'Accept');
+        res.setHeader('Vary', 'Accept, Host, X-Forwarded-Host');
         res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
         res.setHeader('Link', [LCP_PRELOAD_LINK, ...AGENT_DISCOVERY_LINKS]);
         res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=yes');
@@ -1153,7 +1170,7 @@ export function injectQuery(url) {
         const rawHtml = fs.readFileSync(sitemapPath, 'utf-8');
         const html = applySeoDirectives(rawHtml, req);
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
-        res.setHeader('Vary', 'Accept');
+        res.setHeader('Vary', 'Accept, Host, X-Forwarded-Host');
         res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
         res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=yes');
         res.setHeader('Link', AGENT_DISCOVERY_LINKS);
@@ -1189,7 +1206,7 @@ export function injectQuery(url) {
       }
       const html = applySeoDirectives(template, req);
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      res.setHeader('Vary', 'Accept');
+      res.setHeader('Vary', 'Accept, Host, X-Forwarded-Host');
       res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
       res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=yes');
       if (filename === 'index.html') {

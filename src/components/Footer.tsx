@@ -373,7 +373,7 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-slate-300">
+          <div className="flex flex-wrap items-center gap-3 text-slate-300 text-xs">
             <span className="text-emerald-300 font-medium flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
               Verified Government of India Enterprise
@@ -381,63 +381,63 @@ export const Footer: React.FC<FooterProps> = ({
             <span className="text-slate-600" aria-hidden="true">|</span>
             <a
               href="/"
-              className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
+              className="text-slate-200 hover:text-amber-300 transition-colors font-semibold"
             >
               Home
             </a>
             <span className="text-slate-600" aria-hidden="true">|</span>
             <a
               href="/guides"
-              className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
+              className="text-slate-200 hover:text-amber-300 transition-colors font-semibold"
             >
               Field Guides
             </a>
             <span className="text-slate-600" aria-hidden="true">|</span>
             <a
               href="/about"
-              className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
+              className="text-slate-200 hover:text-amber-300 transition-colors font-semibold"
             >
               About Us
             </a>
             <span className="text-slate-600" aria-hidden="true">|</span>
             <a
               href="/contact"
-              className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
+              className="text-slate-200 hover:text-amber-300 transition-colors font-semibold"
             >
               Contact
             </a>
             <span className="text-slate-600" aria-hidden="true">|</span>
             <a
               href="/privacy-policy"
-              className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
+              className="text-slate-200 hover:text-amber-300 transition-colors font-semibold"
             >
               Privacy Policy
             </a>
             <span className="text-slate-600" aria-hidden="true">|</span>
             <a
               href="/terms"
-              className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
+              className="text-slate-200 hover:text-amber-300 transition-colors font-semibold"
             >
               Terms &amp; Legal
             </a>
             <span className="text-slate-600" aria-hidden="true">|</span>
             <a
               href="/sitemap.html"
-              className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
+              className="text-slate-200 hover:text-amber-300 transition-colors font-semibold"
             >
               HTML Sitemap
             </a>
             <span className="text-slate-600" aria-hidden="true">|</span>
             <a
               href="/sitemap.xml"
-              className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
+              className="text-slate-200 hover:text-amber-300 transition-colors font-semibold"
             >
               XML Sitemap
             </a>
             <span className="text-slate-600" aria-hidden="true">|</span>
             <a
               href="/llms.txt"
-              className="text-slate-300 hover:text-amber-300 transition-colors text-[10px] font-semibold"
+              className="text-slate-200 hover:text-amber-300 transition-colors font-semibold"
             >
               llms.txt
             </a>

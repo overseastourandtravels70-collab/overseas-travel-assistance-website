@@ -1,1 +1,4 @@
-/*    /index.html   200
+# Force single-hop 301 from www and HTTP to canonical apex domain
+https://www.overseastravelsassistance.com/*  https://overseastravelsassistance.com/:splat  301!
+http://www.overseastravelsassistance.com/*   https://overseastravelsassistance.com/:splat  301!
+http://overseastravelsassistance.com/*       https://overseastravelsassistance.com/:splat  301!

@@ -1,4 +1,4 @@
-# Hostinger / Apache configuration for Overseas Travel Assistance
+# Hostinger / LiteSpeed / Apache configuration for Overseas Travel Assistance
 DirectoryIndex index.html
 DirectorySlash Off
 Options -Indexes
@@ -7,39 +7,66 @@ Options -Indexes
   RewriteEngine On
   RewriteBase /
 
-  # Single-hop Force HTTPS & non-www apex domain
-  RewriteCond %{HTTP_HOST} ^www\.overseastravelsassistance\.com$ [NC,OR]
-  RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]
-  RewriteRule ^(?:index\.html)?$ https://overseastravelsassistance.com/ [L,R=301]
+  # Tag preview/staging hosts so LiteSpeed never serves indexable static files (e.g. sitemap.html) on them
+  RewriteCond %{HTTP_HOST} (hostingersite\.com|run\.app|ai\.studio) [NC,OR]
+  RewriteCond %{HTTP:X-Forwarded-Host} (hostingersite\.com|run\.app|ai\.studio) [NC]
+  RewriteRule ^ - [E=PREVIEW_HOST:1]
 
-  RewriteCond %{HTTP_HOST} ^www\.overseastravelsassistance\.com$ [NC,OR]
-  RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]
-  RewriteRule ^(.+?)/?$ https://overseastravelsassistance.com/$1 [L,R=301]
+  # Tag non-canonical utility/backup files as noindex
+  RewriteRule ^infinityfree(/|$) - [E=NOINDEX_FILE:1]
 
-  # Canonicalize /index.html, trailing slashes on subpages, and /legal alias
+  # 1. Force non-www apex domain (matches both HTTP_HOST and Hostinger CDN X-Forwarded-Host, with optional :port)
+  RewriteCond %{HTTP_HOST} ^www\.overseastravelsassistance\.com\.?(:\d+)?$ [NC,OR]
+  RewriteCond %{HTTP:X-Forwarded-Host} ^www\.overseastravelsassistance\.com\.?(:\d+)?$ [NC]
+  RewriteRule ^(?:index\.html)?$ https://overseastravelsassistance.com/ [L,R=301,QSA]
+
+  RewriteCond %{HTTP_HOST} ^www\.overseastravelsassistance\.com\.?(:\d+)?$ [NC,OR]
+  RewriteCond %{HTTP:X-Forwarded-Host} ^www\.overseastravelsassistance\.com\.?(:\d+)?$ [NC]
+  RewriteRule ^(.+?)/?$ https://overseastravelsassistance.com/$1 [L,R=301,QSA]
+
+  # 2. Force HTTPS on apex domain when plain HTTP reaches origin
+  RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]
+  RewriteCond %{HTTP_HOST} ^overseastravelsassistance\.com\.?(:\d+)?$ [NC,OR]
+  RewriteCond %{HTTP:X-Forwarded-Host} ^overseastravelsassistance\.com\.?(:\d+)?$ [NC]
+  RewriteRule ^(?:index\.html)?$ https://overseastravelsassistance.com/ [L,R=301,QSA]
+
+  RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]
+  RewriteCond %{HTTP_HOST} ^overseastravelsassistance\.com\.?(:\d+)?$ [NC,OR]
+  RewriteCond %{HTTP:X-Forwarded-Host} ^overseastravelsassistance\.com\.?(:\d+)?$ [NC]
+  RewriteRule ^(.+?)/?$ https://overseastravelsassistance.com/$1 [L,R=301,QSA]
+
+  # 3. Canonicalize /index.html, trailing slashes on subpages, and /legal alias (apex only)
+  RewriteCond %{ENV:PREVIEW_HOST} !^1$
   RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
-  RewriteRule ^index\.html$ https://overseastravelsassistance.com/ [R=301,L]
+  RewriteRule ^index\.html$ https://overseastravelsassistance.com/ [R=301,L,QSA]
 
+  RewriteCond %{ENV:PREVIEW_HOST} !^1$
   RewriteCond %{THE_REQUEST} \s/+(about|contact|privacy-policy|terms|guides)/index\.html[\s?] [NC]
-  RewriteRule ^(about|contact|privacy-policy|terms|guides)/index\.html$ https://overseastravelsassistance.com/$1 [R=301,L]
+  RewriteRule ^(about|contact|privacy-policy|terms|guides)/index\.html$ https://overseastravelsassistance.com/$1 [R=301,L,QSA]
 
+  RewriteCond %{ENV:PREVIEW_HOST} !^1$
   RewriteCond %{THE_REQUEST} \s/+guides/([a-z0-9-]+)/index\.html[\s?] [NC]
-  RewriteRule ^guides/([a-z0-9-]+)/index\.html$ https://overseastravelsassistance.com/guides/$1 [R=301,L]
+  RewriteRule ^guides/([a-z0-9-]+)/index\.html$ https://overseastravelsassistance.com/guides/$1 [R=301,L,QSA]
 
-  RewriteRule ^(about|contact|privacy-policy|terms|guides)/$ https://overseastravelsassistance.com/$1 [R=301,L]
-  RewriteRule ^guides/([a-z0-9-]+)/$ https://overseastravelsassistance.com/guides/$1 [R=301,L]
-  RewriteRule ^legal/?$ https://overseastravelsassistance.com/terms [R=301,L]
+  RewriteCond %{ENV:PREVIEW_HOST} !^1$
+  RewriteRule ^(about|contact|privacy-policy|terms|guides)/$ https://overseastravelsassistance.com/$1 [R=301,L,QSA]
 
-  # Serve canonical subpages directly at 200 OK without Apache DirectorySlash 301
+  RewriteCond %{ENV:PREVIEW_HOST} !^1$
+  RewriteRule ^guides/([a-z0-9-]+)/$ https://overseastravelsassistance.com/guides/$1 [R=301,L,QSA]
+
+  RewriteCond %{ENV:PREVIEW_HOST} !^1$
+  RewriteRule ^legal/?$ https://overseastravelsassistance.com/terms [R=301,L,QSA]
+
+  # 4. Serve canonical subpages directly at 200 OK without Apache DirectorySlash 301
   RewriteRule ^(about|contact|privacy-policy|terms|guides)$ $1/index.html [L]
   RewriteRule ^guides/([a-z0-9-]+)$ guides/$1/index.html [L]
 
-  # Serve existing physical files directly
+  # 5. Serve existing physical files directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # Return clean 404 for unknown paths (prevents Soft 404 indexing issues)
+  # 6. Return clean 404 for unknown paths (prevents Soft 404 indexing issues)
   RewriteRule ^ - [R=404,L]
 </IfModule>
 
@@ -61,10 +88,21 @@ Options -Indexes
   AddOutputFilterByType DEFLATE text/plain text/html text/xml text/css application/xml application/xhtml+xml application/rss+xml application/javascript application/x-javascript image/svg+xml
 </IfModule>
 
-# Security Headers
+# Security, CDN Cache Variance & Search Directives
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set X-XSS-Protection "1; mode=block"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header append Vary "Accept"
+  Header append Vary "Host"
+  Header append Vary "X-Forwarded-Host"
+  Header set X-Robots-Tag "noindex, nofollow" env=PREVIEW_HOST
+  Header set X-Robots-Tag "noindex, nofollow" env=NOINDEX_FILE
 </IfModule>
+
+<FilesMatch "^(standalone\.html|code\.html)$">
+  <IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow"
+  </IfModule>
+</FilesMatch>

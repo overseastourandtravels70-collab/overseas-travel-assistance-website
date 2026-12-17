@@ -43,7 +43,7 @@
   <style>
     :root { --bg: #070b14; --surface: #0f172a; --border: rgba(255,255,255,0.14); --text: #f8fafc; --muted: #cbd5e1; --amber: #fbbf24; --emerald: #34d399; --rose: #be123c; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; }
     .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
     header { border-bottom: 1px solid var(--border); padding: 20px 0; background: rgba(7,11,20,0.95); }
     .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
@@ -54,10 +54,15 @@
     main { padding: 48px 0 64px; }
     h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin-bottom: 14px; line-height: 1.15; }
     h2 { font-size: 1.25rem; color: var(--amber); margin: 28px 0 10px; }
+    h3 { font-size: 1.02rem; color: #fff; margin: 16px 0 6px; }
     p, li { color: var(--muted); font-size: 0.96rem; margin-bottom: 12px; }
     ul { padding-left: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-top: 24px; }
-    .cta { display: inline-block; margin-top: 14px; padding: 11px 18px; border-radius: 8px; background: var(--rose); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.85rem; }
+    .mini-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .link-inline { color: var(--emerald); text-decoration: underline; }
+    .cta { display: inline-block; margin-top: 14px; margin-right: 10px; padding: 11px 18px; border-radius: 8px; background: var(--rose); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.85rem; }
+    .cta-alt { background: var(--surface); border: 1px solid var(--border); }
     footer { border-top: 1px solid var(--border); padding: 26px 0 40px; font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
     footer a { color: var(--muted); text-decoration: none; margin-right: 12px; }
     footer a:hover { color: #fff; }
@@ -80,29 +85,48 @@
   </header>
 
   <main class="container">
-    <p style="color:#fbbf24;font-size:0.78rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;">Govt. of India Regd. 10ICYPM6628G1Z4</p>
+    <p style="color:#fbbf24;font-size:0.78rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;">Govt. of India Regd. 10ICYPM6628G1Z4 · Est. 2012</p>
     <h1>About Overseas Travel Assistance Nepal</h1>
     <p>
-      Overseas Travel Assistance Nepal (Overseas Tour &amp; Travels) is a cross-border Himalayan expedition, pilgrimage, and medical travel assistance enterprise operating between Sitamarhi (Bihar, India) and Kathmandu (Nepal). Since 2012, we have integrated certified Sherpa expedition leadership with structured altitude clinical governance and dedicated pure Sattvic &amp; Jain hospitality.
+      Overseas Travel Assistance Nepal (Overseas Tour &amp; Travels) is a cross-border Himalayan expedition, sacred pilgrimage, and medical travel assistance enterprise operating directly between Sitamarhi (Bihar, India) and Kathmandu (Nepal). Founded to close the safety and hospitality gap for Indian families, senior yatri groups, and international mountaineers, our dual-hub model combines authentic local Sherpa logistics with structured clinical oversight.
+    </p>
+    <p>
+      Unlike remote online aggregators that subcontract unknown third-party porters, every itinerary we run—whether an <a href="/guides/everest-base-camp-training-gear-checklist" class="link-inline">Everest Base Camp expedition</a>, an Annapurna Sanctuary climb, or a <a href="/guides/kailash-mansarovar-routes-2026-comparison" class="link-inline">Kailash Mansarovar Yatra</a>—is coordinated end-to-end by our permanent India border desk and Kathmandu dispatch office.
     </p>
 
     <section class="card" aria-labelledby="mission-heading">
-      <h2 id="mission-heading" style="margin-top:0;">Core Operational Pillars</h2>
+      <h2 id="mission-heading" style="margin-top:0;">Core Operational Pillars &amp; Service Architecture</h2>
       <ul>
-        <li><strong>High-Altitude Himalayan Trekking:</strong> Guided expeditions across Everest Base Camp, Annapurna Circuit, Annapurna Sanctuary, Mardi Himal, Manaslu, and Langtang Valley.</li>
-        <li><strong>Kailash Mansarovar Yatra 2027–28:</strong> Overland via Kyirong, VIP Helicopter via Simikot, Lhasa Heritage Kora, and Lapcha Syar Pass (No Chinese Visa required).</li>
-        <li><strong>Indian Pilgrim &amp; Family Hospitality:</strong> Dedicated Maharaj cooks preparing fresh pure vegetarian and strict Jain meals (no onion, no garlic) with separate cookware.</li>
-        <li><strong>Clinical Altitude Safety:</strong> Pre-trip telemedicine checks, twice-daily pulse oximetry (SpO2) monitoring, portable Gamow hyperbaric chambers, oxygen reserves, and 24/7 helicopter medevac coordination to Kathmandu hospitals.</li>
+        <li><strong>High-Altitude Himalayan Trekking:</strong> Guided teahouse and alpine lodge expeditions across Everest Base Camp (5,545m), Annapurna Circuit &amp; Thorong La Pass (5,416m), Annapurna Base Camp (4,130m), Mardi Himal High Ridge, Manaslu Circuit, and Langtang Valley. Read our <a href="/guides/himalayan-trekking-teahouses-seasons-manaslu-everest-guide" class="link-inline">Himalayan Trekking Seasons &amp; Teahouses Guide</a>.</li>
+        <li><strong>Kailash Mansarovar Yatra 2027–28:</strong> Comprehensive Tibet permit issuance, Chinese Group Visa processing in Kathmandu, 14-Day Overland routes via Kyirong, 11-Day VIP Helicopter charters via Simikot and Hilsa, 17-Day Lhasa Heritage circuits, and 8-Day Lapcha Syar Pass Darshan (no Chinese visa needed).</li>
+        <li><strong>Pure Vegetarian &amp; Jain Maharaj Hospitality:</strong> Traveling Rajasthani and Nepali Maharaj kitchen teams carry separate dedicated pots, pans, and ladles to prepare strict Sattvic and Jain meals (no onion, no garlic, no root vegetables) on trails up to 4,900m. See our <a href="/guides/pure-veg-jain-maharaj-kitchen-himalayas" class="link-inline">Maharaj Kitchen Protocol</a>.</li>
+        <li><strong>Clinical Altitude Governance:</strong> Every high-altitude group receives pre-departure medical fitness screening, twice-daily pulse oximetry (SpO2) checks, standardized Lake Louise Acute Mountain Sickness scorecards, portable Gamow hyperbaric chamber access, supplemental oxygen, and 24/7 helicopter medevac coordination directly to accredited Kathmandu hospitals.</li>
       </ul>
-      <a href="/#contact" class="cta">Plan Your Expedition</a>
+      <a href="/contact" class="cta">Connect With Operations Desk</a>
+      <a href="/guides" class="cta cta-alt">Read Medical &amp; Trail Guides</a>
     </section>
 
+    <div class="grid" aria-label="Dual Hub Leadership">
+      <article class="mini-card">
+        <h3 style="margin-top:0;color:#fbbf24;">Sitamarhi Border Gateway (India)</h3>
+        <p style="margin-bottom:0;">
+          Located at Bhithamore, Sitamarhi (Bihar – 843331), our Indian office greets overland families, inspects valid <a href="/guides/indian-tourists-nepal-entry-documents" class="link-inline">Indian Passports and Voter IDs</a> before border transit, handles INR/UPI billing with GST-compliant documentation, and coordinates direct sleeper coaches and flights into Kathmandu and Janakpur.
+        </p>
+      </article>
+      <article class="mini-card">
+        <h3 style="margin-top:0;color:#fbbf24;">Kathmandu Dispatch Hub (Nepal)</h3>
+        <p style="margin-bottom:0;">
+          Our Kathmandu logistics base manages Tribhuvan International Airport VIP meet-and-greet, TIMS &amp; ACAP conservation permits, Lukla and Jomsom domestic flights, Tibetan border liaison officers, bilingual Sherpa sirdars, and rapid air-ambulance insurance authorizations.
+        </p>
+      </article>
+    </div>
+
     <section class="card" aria-labelledby="accreditations-heading">
-      <h2 id="accreditations-heading" style="margin-top:0;">Official Registration &amp; Associations</h2>
-      <p><strong>Government of India Registration Number:</strong> 10ICYPM6628G1Z4</p>
-      <p><strong>Associated Bodies:</strong> Trekking Agencies' Association of Nepal (TAAN), Nepal Tourism Board (NTB), Nepal Mountaineering Association (NMA), and Pacific Asia Travel Association (PATA — Nepal Chapter).</p>
-      <p><strong>India Desk Address:</strong> Ground Floor, Bldg No. 00, Shrikhandi Bhitta, Bhithamore, Sitamarhi, Bihar – 843331, India.</p>
-      <p><strong>Nepal Hub:</strong> Kathmandu, Nepal.</p>
+      <h2 id="accreditations-heading" style="margin-top:0;">Official Registration, Insurance &amp; Industry Associations</h2>
+      <p><strong>Government of India Registration Number:</strong> 10ICYPM6628G1Z4 (Registered Cross-Border Travel Enterprise)</p>
+      <p><strong>Industry &amp; Tourism Affiliations:</strong> Trekking Agencies' Association of Nepal (TAAN), Nepal Tourism Board (NTB), Nepal Mountaineering Association (NMA), and Pacific Asia Travel Association (PATA — Nepal Chapter).</p>
+      <p><strong>Medical &amp; Rescue Governance:</strong> High-altitude itineraries are supported by travel medicine consultation, daily SpO2 monitoring protocols detailed in our <a href="/guides/altitude-sickness-spo2-acclimatization-guide" class="link-inline">Altitude Acclimatization Medical Brief</a>, and direct Kathmandu trauma/ICU hospital coordination.</p>
+      <p><strong>Official Channels:</strong> India Desk <a href="tel:+919157655752" class="link-inline">+91 9157655752</a> · Nepal Hub <a href="tel:+9779812117278" class="link-inline">+977 9812117278</a> · Email <a href="mailto:overseastourandtravels70@gmail.com" class="link-inline">overseastourandtravels70@gmail.com</a></p>
     </section>
   </main>
 

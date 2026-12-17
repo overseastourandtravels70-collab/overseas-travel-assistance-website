@@ -379,6 +379,26 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                     <span>WhatsApp (NP)</span>
                   </button>
                 </div>
+
+                <p className="text-[11px] text-slate-600 pt-2 leading-relaxed">
+                  Review our{' '}
+                  <a href="/contact" className="text-rose-700 hover:text-slate-950 font-semibold underline underline-offset-2">
+                    Sitamarhi &amp; Kathmandu Operations Guide
+                  </a>
+                  ,{' '}
+                  <a href="/about" className="text-slate-800 hover:text-rose-700 font-semibold underline underline-offset-2">
+                    Company Credentials
+                  </a>
+                  ,{' '}
+                  <a href="/terms" className="text-slate-800 hover:text-rose-700 font-semibold underline underline-offset-2">
+                    Cancellation &amp; Permit Terms
+                  </a>
+                  , and{' '}
+                  <a href="/privacy-policy" className="text-slate-800 hover:text-rose-700 font-semibold underline underline-offset-2">
+                    Privacy Policy
+                  </a>
+                  .
+                </p>
               </form>
             )}
           </div>
