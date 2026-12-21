@@ -196,6 +196,18 @@ app.use((req, res, next) => {
     return res.redirect(301, `${CANONICAL_SITE_URL}${cleanPath}${rawQuery}`);
   }
 
+  if (
+    (req.method === 'GET' || req.method === 'HEAD') &&
+    !req.path.startsWith('/api/') &&
+    typeof req.query.m === 'string'
+  ) {
+    const urlObj = new URL(`${CANONICAL_SITE_URL}${req.originalUrl}`);
+    urlObj.searchParams.delete('m');
+    const cleanSearch = urlObj.searchParams.toString();
+    const targetBase = isPreviewHost(host) ? '' : CANONICAL_SITE_URL;
+    return res.redirect(301, `${targetBase}${req.path}${cleanSearch ? `?${cleanSearch}` : ''}`);
+  }
+
   if (req.path.startsWith('/.data') || req.path.endsWith('.zip')) {
     return res.status(404).send('Not found');
   }
@@ -259,9 +271,21 @@ app.get('/api/health', (req: Request, res: Response) => {
 });
 
 // XML Sitemap (canonical domain: https://overseastravelsassistance.com)
+app.get(
+  ['/sitemap', '/sitemap/', '/sitemap_index.xml', '/sitemaps.xml', '/wp-sitemap.xml'],
+  (req: Request, res: Response) => {
+    const targetBase = isPreviewHost(getRequestHost(req)) ? '' : CANONICAL_SITE_URL;
+    return res.redirect(301, `${targetBase}/sitemap.xml`);
+  }
+);
+
 app.get('/sitemap.xml', (req: Request, res: Response) => {
+  if (req.path === '/sitemap.xml/') {
+    const targetBase = isPreviewHost(getRequestHost(req)) ? '' : CANONICAL_SITE_URL;
+    return res.redirect(301, `${targetBase}/sitemap.xml`);
+  }
   const baseUrl = CANONICAL_SITE_URL;
-  const lastmod = '2026-12-16';
+  const lastmod = '2026-12-17';
   const host = getRequestHost(req);
 
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
@@ -370,12 +394,6 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url>
-    <loc>${baseUrl}/sitemap.html</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
 </urlset>`);
 });
 
@@ -391,6 +409,7 @@ app.get('/robots.txt', (req: Request, res: Response) => {
 
 const readPublicOrDistText = (relPath: string): string | null => {
   const candidates = [
+    path.resolve(__dirname, 'templates', relPath),
     path.resolve(__dirname, 'public', relPath),
     path.resolve(__dirname, 'dist', relPath),
   ];
@@ -473,6 +492,8 @@ const ALLOWED_SOURCE_FILES = new Set([
   'public/sitemap.html',
   'public/robots.txt',
   'public/standalone.html',
+  'templates/sitemap.html',
+  'templates/standalone.html',
   'infinityfree/index.html',
   'infinityfree/index.php',
   'infinityfree/.htaccess',
@@ -500,7 +521,13 @@ const ALLOWED_SOURCE_FILES = new Set([
 ]);
 
 app.get('/api/source', (req: Request, res: Response) => {
-  const file = String(req.query.file || 'server.ts');
+  const rawFile = String(req.query.file || 'server.ts');
+  const file =
+    rawFile === 'public/sitemap.html'
+      ? 'templates/sitemap.html'
+      : rawFile === 'public/standalone.html'
+        ? 'templates/standalone.html'
+        : rawFile;
   if (!ALLOWED_SOURCE_FILES.has(file)) {
     return res.status(403).send('// File access restricted or not in whitelist');
   }
@@ -675,6 +702,7 @@ app.get('/api/build-zip', (_req: Request, res: Response) => {
     const zipBuffer = buildSourceCodeZip(__dirname, {
       includeFile: (relPath) =>
         relPath.startsWith('dist/') ||
+        relPath.startsWith('templates/') ||
         relPath.startsWith('hostinger/public_html/') ||
         relPath === 'server.js' ||
         relPath === 'package.json' ||
@@ -1171,19 +1199,29 @@ export function injectQuery(url) {
       }
       if (sendMarkdownIfRequested(req, res, '/sitemap.html')) return;
       try {
-        const sitemapPath = path.resolve(__dirname, 'public/sitemap.html');
-        const rawHtml = fs.readFileSync(sitemapPath, 'utf-8');
+        const rawHtml = readPublicOrDistText('sitemap.html');
+        if (!rawHtml) return res.status(404).send('Not Found');
         const html = applySeoDirectives(rawHtml, req);
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         res.setHeader('Vary', 'Accept, Host, X-Forwarded-Host');
         res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
         res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=yes');
         res.setHeader('Link', AGENT_DISCOVERY_LINKS);
-        res.setHeader('X-Robots-Tag', getRobotsHeader(req, 'index, follow'));
+        res.setHeader('X-Robots-Tag', 'noindex, follow');
         return res.status(200).send(html);
       } catch (err) {
         return next(err);
       }
+    });
+
+    app.get(['/standalone.html', '/code.html'], (req: Request, res: Response) => {
+      const file = req.path === '/standalone.html' ? 'standalone.html' : 'code.html';
+      const content = readPublicOrDistText(file);
+      if (!content) return res.status(404).send('Not Found');
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      return res.status(200).send(content);
     });
 
     app.use(vite.middlewares);
@@ -1239,7 +1277,26 @@ export function injectQuery(url) {
         const targetBase = isPreviewHost(getRequestHost(req)) ? '' : CANONICAL_SITE_URL;
         return res.redirect(301, `${targetBase}/sitemap.html${rawQuery}`);
       }
-      return sendHtmlWithCanonical(req, res, 'sitemap.html', '/sitemap.html');
+      if (sendMarkdownIfRequested(req, res, '/sitemap.html')) return;
+      const rawHtml = readPublicOrDistText('sitemap.html');
+      if (!rawHtml) return res.status(404).send('Not Found');
+      const html = applySeoDirectives(rawHtml, req);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Vary', 'Accept, Host, X-Forwarded-Host');
+      res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+      res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=yes');
+      res.setHeader('Link', AGENT_DISCOVERY_LINKS);
+      res.setHeader('X-Robots-Tag', 'noindex, follow');
+      return res.status(200).send(html);
+    });
+    app.get(['/standalone.html', '/code.html'], (req: Request, res: Response) => {
+      const file = req.path === '/standalone.html' ? 'standalone.html' : 'code.html';
+      const content = readPublicOrDistText(file);
+      if (!content) return res.status(404).send('Not Found');
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      return res.status(200).send(content);
     });
 
     app.use(
