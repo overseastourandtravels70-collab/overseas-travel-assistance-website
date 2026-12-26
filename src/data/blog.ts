@@ -17,7 +17,7 @@ export const blogPosts: BlogPost[] = [
     readTime: '6 min read',
     author: 'Overseas Editorial & Field Team',
     authorRole: 'Kathmandu & Sitamarhi Trail Desk',
-    image: '/assets/aistudio/Screenshot_1-12-2026_111220_gemini.google.com_d5074e1a.jpeg',
+    image: '/images/himalayan-teahouse-trail.webp',
     featured: true,
     relatedInquirySubject: 'Himalayan Trekking Guidance (Everest, Manaslu & Beginner Routes)',
     keyTakeaways: [

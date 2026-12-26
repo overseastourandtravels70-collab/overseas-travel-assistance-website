@@ -74,6 +74,7 @@
     footer { border-top: 1px solid var(--border); padding: 26px 0 40px; font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
     footer a { color: var(--muted); text-decoration: none; margin-right: 12px; }
   </style>
+  <link rel="mcp-server-card" type="application/json" href="https://overseastravelsassistance.com/.well-known/mcp/server-card.json" />
 </head>
 <body>
   <header>
@@ -94,7 +95,10 @@
     <div class="crumb"><a href="/">Home</a> / <a href="/guides">Field Guides</a> / Nepal Travel Tips</div>
     <h1>Pure Vegetarian &amp; Jain Food in the Himalayas: How Dedicated Maharaj Kitchens Operate</h1>
     <div class="meta">By Chef Harish Tiwari (Head Sattvic Expedition Chef) · Updated December 16, 2026 · 6 min read</div>
-    <img src="/images/machhapuchhre.jpg" alt="Pure vegetarian and Jain expedition dining routes beneath Machhapuchhre peaks in Nepal" width="960" height="540" class="hero-img" />
+    <picture>
+      <source srcset="/images/machhapuchhre.webp" type="image/webp" />
+      <img src="/images/machhapuchhre.jpg" alt="Pure vegetarian and Jain expedition dining routes beneath Machhapuchhre peaks in Nepal" width="960" height="540" class="hero-img" decoding="async" fetchpriority="high" />
+    </picture>
 
     <section class="box" aria-labelledby="takeaways">
       <h2 id="takeaways" style="margin-top:0;">Key Kitchen &amp; Hygiene Standards</h2>
@@ -144,10 +148,11 @@
     <p>When booking your Kailash Mansarovar Yatra, Muktinath Darshan, or private Everest trek, inform our India (Sitamarhi) or Kathmandu desk of your exact dietary category: Pure Vegetarian (with milk), Strict Jain (no root vegetables), Swaminarayan (no onion/garlic), or Chovihar early dinner before sunset. Your trek leader and Maharaj chef carry your printed meal manifest from Day 1 until airport departure.</p>
 
     <div class="cta-row">
-      <a href="/contact" class="btn btn-primary">Request Custom Jain/Veg Itinerary</a>
-      <a href="/guides/indian-tourists-nepal-entry-documents" class="btn btn-secondary">Next: Indian Citizen Nepal Entry Rules</a>
-      <a href="/guides/kailash-mansarovar-routes-2026-comparison" class="btn btn-secondary">Compare Kailash Yatra Routes</a>
-      <a href="/#indian-tourists" class="btn btn-secondary">Indian Tourist Packages</a>
+      <a href="/jain-vegetarian-tours" class="btn btn-primary">Pure Veg &amp; Jain Tours ($315+)</a>
+      <a href="/muktinath-jomsom-yatra" class="btn btn-secondary">Muktinath &amp; Jomsom Darshan ($399)</a>
+      <a href="/kailash-mansarovar-yatra" class="btn btn-secondary">Kailash Mansarovar Yatra</a>
+      <a href="/guides/indian-tourists-nepal-entry-documents" class="btn btn-secondary">Indian Entry Rules Guide</a>
+      <a href="/contact" class="btn btn-secondary">Request Custom Jain Menu</a>
     </div>
   </main>
   <footer class="container">
@@ -162,5 +167,7 @@
       <a href="/sitemap.html">Sitemap</a>
     </div>
   </footer>
+  <script src="/webmcp.js"></script>
+  <script src="/analytics.js" defer></script>
 </body>
 </html>

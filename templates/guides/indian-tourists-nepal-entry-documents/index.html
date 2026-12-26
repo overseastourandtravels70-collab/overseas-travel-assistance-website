@@ -74,6 +74,7 @@
     footer { border-top: 1px solid var(--border); padding: 26px 0 40px; font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
     footer a { color: var(--muted); text-decoration: none; margin-right: 12px; }
   </style>
+  <link rel="mcp-server-card" type="application/json" href="https://overseastravelsassistance.com/.well-known/mcp/server-card.json" />
 </head>
 <body>
   <header>
@@ -94,7 +95,10 @@
     <div class="crumb"><a href="/">Home</a> / <a href="/guides">Field Guides</a> / Nepal Travel Tips</div>
     <h1>Nepal Entry Rules for Indian Citizens: Passport, Voter ID, Currency &amp; Border Guide</h1>
     <div class="meta">By Sunita Verma (India–Nepal Cross-Border Desk · Sitamarhi) · Updated December 16, 2026 · 6 min read</div>
-    <img src="/images/machhapuchhre.jpg" alt="Scenic Himalayan peaks in Pokhara and Kathmandu Nepal for Indian family tours" width="960" height="540" class="hero-img" />
+    <picture>
+      <source srcset="/images/machhapuchhre.webp" type="image/webp" />
+      <img src="/images/machhapuchhre.jpg" alt="Scenic Himalayan peaks in Pokhara and Kathmandu Nepal for Indian family tours" width="960" height="540" class="hero-img" decoding="async" fetchpriority="high" />
+    </picture>
 
     <section class="box" aria-labelledby="takeaways">
       <h2 id="takeaways" style="margin-top:0;">Official Travel Checklist</h2>
@@ -142,10 +146,11 @@
     <p>For mobile data, purchase a tourist Ncell or Nepal Telecom eSIM/SIM card at Kathmandu airport or via our operations desk using 1 passport photo and ID copy. Keeping our Sitamarhi (+91 9157655752) and Kathmandu (+977 9812117278) WhatsApp numbers saved ensures uninterrupted assistance on both sides of the border.</p>
 
     <div class="cta-row">
-      <a href="/contact" class="btn btn-primary">Plan Indian Family Nepal Tour</a>
-      <a href="/guides/pure-veg-jain-maharaj-kitchen-himalayas" class="btn btn-secondary">Read Pure Jain Kitchen Guide</a>
-      <a href="/guides/everest-base-camp-training-gear-checklist" class="btn btn-secondary">Next: EBC &amp; Annapurna Gear Checklist</a>
-      <a href="/#indian-tourists" class="btn btn-secondary">Special Indian Packages</a>
+      <a href="/muktinath-jomsom-yatra" class="btn btn-primary">Muktinath &amp; Jomsom Darshan ($399)</a>
+      <a href="/pashupatinath-pokhara-tour" class="btn btn-secondary">Pashupatinath &amp; Pokhara Tour ($315)</a>
+      <a href="/jain-vegetarian-tours" class="btn btn-secondary">Pure Veg &amp; Jain Nepal Tours</a>
+      <a href="/guides/pure-veg-jain-maharaj-kitchen-himalayas" class="btn btn-secondary">Pure Jain Kitchen Guide</a>
+      <a href="/contact" class="btn btn-secondary">Plan Indian Family Tour</a>
     </div>
   </main>
   <footer class="container">
@@ -160,5 +165,7 @@
       <a href="/sitemap.html">Sitemap</a>
     </div>
   </footer>
+  <script src="/webmcp.js"></script>
+  <script src="/analytics.js" defer></script>
 </body>
 </html>

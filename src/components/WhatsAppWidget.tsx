@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { getAttribution } from '../utils/attribution.ts';
+import { trackEvent } from '../utils/analytics.ts';
 import {
   ChevronRight,
   Compass,
@@ -28,6 +29,11 @@ export const WhatsAppWidget: React.FC = () => {
   const handleQuickSend = (msg: string) => {
     const attr = getAttribution();
     const enrichedMsg = `${msg}\n[Source: ${attr.source} · ${attr.device}]`;
+    trackEvent('whatsapp_click', {
+      placement: 'floating_widget',
+      desk: targetNumber === '9779812117278' ? 'nepal' : 'india',
+      source: attr.source,
+    });
     const url = `https://wa.me/${targetNumber}?text=${encodeURIComponent(enrichedMsg)}`;
     window.open(url, '_blank');
     setIsOpen(false);

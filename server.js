@@ -143,7 +143,7 @@ app.use((req, res, next) => {
     const rawQuery = qIdx >= 0 ? req.originalUrl.slice(qIdx) : "";
     let cleanPath = rawPath.replace(/\/index\.html$/i, "") || "/";
     if (cleanPath === "/legal") cleanPath = "/terms";
-    if (/^\/(about|contact|privacy-policy|terms|guides|sitemap\.html)\/$/.test(cleanPath)) {
+    if (/^\/(about|contact|privacy-policy|terms|guides|everest-base-camp-trek|kailash-mansarovar-yatra|muktinath-jomsom-yatra|jain-vegetarian-tours|annapurna-circuit-trek|manaslu-circuit-trek|pashupatinath-pokhara-tour|sitemap\.html)\/$/.test(cleanPath)) {
       cleanPath = cleanPath.slice(0, -1);
     } else if (/^\/guides\/[a-z0-9-]+\/$/.test(cleanPath)) {
       cleanPath = cleanPath.slice(0, -1);
@@ -209,7 +209,7 @@ app.get("/sitemap.xml", (req, res) => {
     return res.redirect(301, `${targetBase}/sitemap.xml`);
   }
   const baseUrl = CANONICAL_SITE_URL;
-  const lastmod = "2026-12-17";
+  const lastmod = "2026-12-25";
   const host = getRequestHost(req);
   res.setHeader("Content-Type", "application/xml; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=3600");
@@ -243,6 +243,76 @@ app.get("/sitemap.xml", (req, res) => {
     <image:image>
       <image:loc>${baseUrl}/images/company-logo.jpg</image:loc>
       <image:title>Overseas Travel Assistance Nepal Official Crest</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>${baseUrl}/everest-base-camp-trek</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>${baseUrl}/images/everest-base-camp-ridge.jpg</image:loc>
+      <image:title>Everest Base Camp &amp; Kala Patthar Trek (14 Days, 5,545m)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>${baseUrl}/kailash-mansarovar-yatra</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>${baseUrl}/images/kailash-mansarovar-dawn.jpg</image:loc>
+      <image:title>Mount Kailash Mansarovar Yatra 2027-28 Dawn View</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>${baseUrl}/muktinath-jomsom-yatra</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>${baseUrl}/images/pashupatinath-everest.jpg</image:loc>
+      <image:title>Muktinath &amp; Jomsom Sacred Darshan Pilgrimage Tour</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>${baseUrl}/jain-vegetarian-tours</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>${baseUrl}/images/machhapuchhre.jpg</image:loc>
+      <image:title>Pure Vegetarian &amp; Strict Jain Nepal Family Tours</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>${baseUrl}/annapurna-circuit-trek</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>${baseUrl}/images/thorong-la-pass.jpg</image:loc>
+      <image:title>Annapurna Circuit &amp; Thorong La Pass Trek (5,416m)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>${baseUrl}/manaslu-circuit-trek</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>${baseUrl}/images/manaslu-glacial-lake.jpg</image:loc>
+      <image:title>Manaslu Circuit Remote Himalayan Expedition (5,160m)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>${baseUrl}/pashupatinath-pokhara-tour</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>${baseUrl}/images/kathmandu-heritage-stupa.jpg</image:loc>
+      <image:title>Pashupatinath, Kathmandu Heritage &amp; Pokhara Family Tour</image:title>
     </image:image>
   </url>
   <url>
@@ -362,6 +432,58 @@ app.get("/llms-full.txt", (req, res) => {
     res.setHeader("X-Robots-Tag", "noindex, nofollow");
   }
   return res.send(content);
+});
+app.get("/webmcp.js", (_req, res) => {
+  const content = readPublicOrDistText("webmcp.js");
+  if (!content) return res.status(404).send("Not found");
+  res.setHeader("Content-Type", "application/javascript; charset=utf-8");
+  res.setHeader("Cache-Control", "public, max-age=3600");
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  return res.send(content);
+});
+var DEFAULT_GA_MEASUREMENT_ID = "G-T8BZFFCMHX";
+app.get("/analytics.js", (_req, res) => {
+  const gaId = String(process.env.VITE_GA_MEASUREMENT_ID || DEFAULT_GA_MEASUREMENT_ID).trim();
+  res.setHeader("Content-Type", "application/javascript; charset=utf-8");
+  res.setHeader("Cache-Control", "public, max-age=300");
+  if (!/^G-[A-Z0-9]+$/i.test(gaId)) {
+    return res.send("/* GA4 inactive: invalid Measurement ID */");
+  }
+  const safeId = JSON.stringify(gaId);
+  return res.send(`(function(){
+  if (window.__GA_INITIALIZED__) return;
+  var id = ${safeId};
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+  window.__GA_INITIALIZED__ = true;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', id, { send_page_view: true, anonymize_ip: true });
+  document.addEventListener('click', function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me/"]') : null;
+    if (!a) return;
+    gtag('event', 'whatsapp_click', { placement: 'static_page', link_url: a.href });
+  }, { passive: true });
+})();`);
+});
+app.get("/api/seo-profile", (_req, res) => {
+  const candidates = [
+    process.env.SOCIAL_GBP_URL,
+    process.env.SOCIAL_INSTAGRAM_URL,
+    process.env.SOCIAL_FACEBOOK_URL,
+    process.env.SOCIAL_YOUTUBE_URL,
+    process.env.SOCIAL_TRIPADVISOR_URL
+  ].map((u) => String(u || "").trim()).filter((u) => /^https:\/\/[^\s]+$/i.test(u));
+  const gaId = String(process.env.VITE_GA_MEASUREMENT_ID || DEFAULT_GA_MEASUREMENT_ID).trim();
+  res.json({
+    ga4Configured: /^G-[A-Z0-9]+$/i.test(gaId),
+    ga4MeasurementId: /^G-[A-Z0-9]+$/i.test(gaId) ? gaId : null,
+    sameAs: ["https://wa.me/9157655752", "https://wa.me/9779812117278", ...candidates]
+  });
 });
 app.get("/.well-known/mcp/server-card.json", (req, res) => {
   const content = readPublicOrDistText(path.join(".well-known", "mcp", "server-card.json"));
@@ -609,7 +731,7 @@ app.get("/api/packages", (req, res) => {
         id: "muktinath-jomsom",
         title: "Muktinath & Jomsom Sacred Darshan",
         duration: "6 Days / 5 Nights",
-        priceUSD: 420,
+        priceUSD: 399,
         pureVegJain: true
       },
       {
@@ -630,19 +752,20 @@ app.get("/api/packages", (req, res) => {
         id: "kathmandu-pokhara",
         title: "Kathmandu Valley & Pokhara Scenic Holiday",
         duration: "5 Days / 4 Nights",
-        priceUSD: 320,
+        priceUSD: 315,
         pureVegJain: true
       }
     ],
     kailashYatra: [
       { id: "kailash-overland", title: "14-Day Overland via Kyirong", priceUSD: 2450 },
-      { id: "kailash-helicopter", title: "11-Day VIP Helicopter via Simikot", priceUSD: 3850 },
-      { id: "kailash-lapcha", title: "8-Day Lapcha Syar Pass (No Chinese Visa)", priceUSD: 1950 },
-      { id: "kailash-lhasa", title: "17-Day Lhasa Heritage & Kailash Kora", priceUSD: 3650 }
+      { id: "kailash-helicopter", title: "11-Day VIP Helicopter via Simikot", priceUSD: 3450 },
+      { id: "kailash-lapcha", title: "8-Day Lapcha Syar Pass (No Chinese Visa)", priceUSD: 1850 },
+      { id: "kailash-lhasa", title: "17-Day Lhasa Heritage & Kailash Kora", priceUSD: 3850 }
     ],
     treks: [
-      { id: "ebc", title: "Everest Base Camp & Kala Patthar", duration: "15 Days", priceUSD: 1340, maxAltitude: "5,545m" },
+      { id: "ebc", title: "Everest Base Camp & Kala Patthar", duration: "14 Days", priceUSD: 1300, maxAltitude: "5,545m" },
       { id: "act", title: "Annapurna Circuit & Thorong La Pass", duration: "16 Days", priceUSD: 1005, maxAltitude: "5,416m" },
+      { id: "manaslu", title: "Manaslu Circuit & Larkya La Pass", duration: "15 Days", priceUSD: 950, maxAltitude: "5,160m" },
       { id: "mardi", title: "Mardi Himal & Machhapuchhre (Fishtail)", duration: "7 Days", priceUSD: 550, maxAltitude: "4,500m" }
     ]
   });
@@ -697,20 +820,21 @@ app.post("/api/mcp", (req, res) => {
     company: "Overseas Travel Assistance Nepal",
     registration: "10ICYPM6628G1Z4",
     indianTours: [
-      { id: "muktinath-jomsom", title: "Muktinath & Jomsom Sacred Darshan", duration: "6 Days / 5 Nights", priceUSD: 420, pureVegJain: true },
+      { id: "muktinath-jomsom", title: "Muktinath & Jomsom Sacred Darshan", duration: "6 Days / 5 Nights", priceUSD: 399, pureVegJain: true },
       { id: "pashupatinath-everest", title: "Pashupatinath & Everest Panorama Luxury View", duration: "7 Days / 6 Nights", priceUSD: 560, pureVegJain: true },
       { id: "annapurna-base-camp-short", title: "Annapurna Base Camp Short Trek", duration: "8 Days / 7 Nights", priceUSD: 450, altitude: "4,130m" },
-      { id: "kathmandu-pokhara", title: "Kathmandu Valley & Pokhara Scenic Holiday", duration: "5 Days / 4 Nights", priceUSD: 320, pureVegJain: true }
+      { id: "kathmandu-pokhara", title: "Kathmandu Valley & Pokhara Scenic Holiday", duration: "5 Days / 4 Nights", priceUSD: 315, pureVegJain: true }
     ],
     kailashYatra: [
       { id: "kailash-overland", title: "14-Day Overland via Kyirong", priceUSD: 2450 },
-      { id: "kailash-helicopter", title: "11-Day VIP Helicopter via Simikot", priceUSD: 3850 },
-      { id: "kailash-lapcha", title: "8-Day Lapcha Syar Pass (No Chinese Visa)", priceUSD: 1950 },
-      { id: "kailash-lhasa", title: "17-Day Lhasa Heritage & Kailash Kora", priceUSD: 3650 }
+      { id: "kailash-helicopter", title: "11-Day VIP Helicopter via Simikot", priceUSD: 3450 },
+      { id: "kailash-lapcha", title: "8-Day Lapcha Syar Pass (No Chinese Visa)", priceUSD: 1850 },
+      { id: "kailash-lhasa", title: "17-Day Lhasa Heritage & Kailash Kora", priceUSD: 3850 }
     ],
     treks: [
-      { id: "ebc", title: "Everest Base Camp & Kala Patthar", duration: "15 Days", priceUSD: 1340, maxAltitude: "5,545m" },
+      { id: "ebc", title: "Everest Base Camp & Kala Patthar", duration: "14 Days", priceUSD: 1300, maxAltitude: "5,545m" },
       { id: "act", title: "Annapurna Circuit & Thorong La Pass", duration: "16 Days", priceUSD: 1005, maxAltitude: "5,416m" },
+      { id: "manaslu", title: "Manaslu Circuit & Larkya La Pass", duration: "15 Days", priceUSD: 950, maxAltitude: "5,160m" },
       { id: "mardi", title: "Mardi Himal & Machhapuchhre (Fishtail)", duration: "7 Days", priceUSD: 550, maxAltitude: "4,500m" }
     ]
   };
@@ -758,6 +882,56 @@ app.post("/api/mcp", (req, res) => {
               text: JSON.stringify({ base: "USD", rates: { USD: 1, INR: 84.5, NPR: 135.2, EUR: 0.92, GBP: 0.79, AUD: 1.52 } })
             }
           ]
+        }
+      });
+    }
+    if (toolName === "get_contact_info") {
+      return res.json({
+        jsonrpc: "2.0",
+        id,
+        result: {
+          content: [
+            {
+              type: "text",
+              text: JSON.stringify({
+                company: "Overseas Travel Assistance Nepal",
+                registrationNumber: "10ICYPM6628G1Z4",
+                officialEmail: "overseastourandtravels70@gmail.com",
+                hotlineIndia: "+91 9157655752",
+                whatsappIndia: "https://wa.me/9157655752",
+                hotlineNepal: "+977 9812117278",
+                whatsappNepal: "https://wa.me/9779812117278"
+              })
+            }
+          ]
+        }
+      });
+    }
+    if (toolName === "submit_travel_inquiry") {
+      const cleanName = typeof args.name === "string" ? args.name.trim().slice(0, 120) : "";
+      const cleanPhone = typeof args.phone === "string" ? args.phone.trim().slice(0, 40) : "";
+      if (!cleanName || !cleanPhone) {
+        return res.status(400).json({ jsonrpc: "2.0", id, error: { code: -32602, message: "name and phone are required" } });
+      }
+      const savedRecord = {
+        id: crypto.randomUUID(),
+        name: cleanName,
+        phone: cleanPhone,
+        email: typeof args.email === "string" ? args.email.trim().slice(0, 120) : "",
+        service: typeof args.service === "string" ? args.service.trim().slice(0, 160) : "General Expedition",
+        notes: typeof args.notes === "string" ? args.notes.trim().slice(0, 1500) : "",
+        attribution: { source: "MCP Agent", device: "Agent" },
+        receivedAt: (/* @__PURE__ */ new Date()).toISOString()
+      };
+      try {
+        writeInquiries([savedRecord, ...readInquiries()]);
+      } catch {
+      }
+      return res.json({
+        jsonrpc: "2.0",
+        id,
+        result: {
+          content: [{ type: "text", text: JSON.stringify({ success: true, inquiryId: savedRecord.id }) }]
         }
       });
     }
@@ -840,6 +1014,61 @@ Contact: overseastourandtravels70@gmail.com | +91 9157655752
 - **Medical & Evacuation**: High-altitude treks require compliance with daily SpO2 checks and high-altitude rescue insurance.
 - **Payments**: MasterCard, VISA, Direct Bank Wire Transfer, UPI (USD, INR, NPR, EUR, GBP, AUD).
 `;
+    case "/everest-base-camp-trek":
+      return `# Everest Base Camp & Kala Patthar Trek (14\u201315 Days)
+
+- **Tariff**: From $1,300 USD
+- **Max Altitude**: 5,545m (Kala Patthar)
+- **Highlights**: Double acclimatization at Namche (3,440m) and Dingboche (4,410m), twice-daily SpO2 monitoring, licensed Sherpa guides, and optional Pure Veg/Jain support.
+- **URL**: https://overseastravelsassistance.com/everest-base-camp-trek
+`;
+    case "/kailash-mansarovar-yatra":
+      return `# Kailash Mansarovar Yatra 2027\u201328
+
+- **14-Day Overland via Kyirong**: $2,450 USD
+- **11-Day VIP Helicopter via Simikot**: $3,450 USD
+- **8-Day Lapcha Syar Pass (No Chinese Visa)**: $1,850 USD
+- **17-Day Lhasa Heritage & Kora**: $3,850 USD
+- **URL**: https://overseastravelsassistance.com/kailash-mansarovar-yatra
+`;
+    case "/muktinath-jomsom-yatra":
+      return `# Muktinath & Jomsom Sacred Darshan (6 Days)
+
+- **Tariff**: $399 USD (was $420)
+- **Highlights**: 108 Mukti Dhara spouts, Tatopani hot springs, Pokhara lakeside, pure veg/Jain meals, and Indian Passport or Voter ID entry.
+- **URL**: https://overseastravelsassistance.com/muktinath-jomsom-yatra
+`;
+    case "/jain-vegetarian-tours":
+      return `# Pure Vegetarian & Jain Nepal Tours (Maharaj Kitchen)
+
+- **Starting Tariff**: $315 USD
+- **Standards**: Separate cookware, zero onion/garlic/root vegetables, early Chauvihar dinner option, and boiled water across Muktinath, Pokhara, Kathmandu, and Kailash.
+- **URL**: https://overseastravelsassistance.com/jain-vegetarian-tours
+`;
+    case "/annapurna-circuit-trek":
+      return `# Annapurna Circuit & Thorong La Pass Trek (16 Days)
+
+- **Tariff**: $1,005 USD
+- **Max Altitude**: 5,416m (Thorong La Pass)
+- **Highlights**: Manang acclimatization, Muktinath shrine, Tatopani hot springs, Poon Hill sunrise, ACAP & TIMS permits.
+- **URL**: https://overseastravelsassistance.com/annapurna-circuit-trek
+`;
+    case "/manaslu-circuit-trek":
+      return `# Manaslu Circuit Remote Expedition (15 Days)
+
+- **Tariff**: $950 USD
+- **Max Altitude**: 5,160m (Larkya La Pass)
+- **Highlights**: Restricted Area Permit handling (min. 2 trekkers), satellite InReach comms, Samagaun & Birendra Lake.
+- **URL**: https://overseastravelsassistance.com/manaslu-circuit-trek
+`;
+    case "/pashupatinath-pokhara-tour":
+      return `# Pashupatinath, Kathmandu & Pokhara Family Tours
+
+- **5-Day Family Holiday**: $315 USD
+- **7-Day Everest Panorama Luxury View**: $560 USD
+- **Highlights**: Private AC vehicle, Maha Aarti, Sarangkot sunrise, Phewa Lake, Indian Voter ID welcome.
+- **URL**: https://overseastravelsassistance.com/pashupatinath-pokhara-tour
+`;
     default:
       return readPublicOrDistText("llms.txt") || "# Overseas Travel Assistance Nepal\n\nhttps://overseastravelsassistance.com/\n";
   }
@@ -885,6 +1114,13 @@ async function startServer() {
     return res.status(200).send(html);
   };
   const CANONICAL_SUBPAGES = [
+    { route: "/everest-base-camp-trek", file: path.join("everest-base-camp-trek", "index.html") },
+    { route: "/kailash-mansarovar-yatra", file: path.join("kailash-mansarovar-yatra", "index.html") },
+    { route: "/muktinath-jomsom-yatra", file: path.join("muktinath-jomsom-yatra", "index.html") },
+    { route: "/jain-vegetarian-tours", file: path.join("jain-vegetarian-tours", "index.html") },
+    { route: "/annapurna-circuit-trek", file: path.join("annapurna-circuit-trek", "index.html") },
+    { route: "/manaslu-circuit-trek", file: path.join("manaslu-circuit-trek", "index.html") },
+    { route: "/pashupatinath-pokhara-tour", file: path.join("pashupatinath-pokhara-tour", "index.html") },
     { route: "/guides", file: path.join("guides", "index.html") },
     { route: "/guides/himalayan-trekking-teahouses-seasons-manaslu-everest-guide", file: path.join("guides", "himalayan-trekking-teahouses-seasons-manaslu-everest-guide", "index.html") },
     { route: "/guides/altitude-sickness-spo2-acclimatization-guide", file: path.join("guides", "altitude-sickness-spo2-acclimatization-guide", "index.html") },

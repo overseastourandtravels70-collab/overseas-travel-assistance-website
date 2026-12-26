@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Check, MessageCircle, Send, X } from 'lucide-react';
 import { getAttribution } from '../utils/attribution.ts';
+import { trackEvent } from '../utils/analytics.ts';
 
 interface InquiryModalProps {
   isOpen: boolean;
@@ -75,6 +76,11 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
     } catch {
       // Fall back smoothly to local confirmation + WhatsApp dispatch
     } finally {
+      trackEvent('generate_lead', {
+        form_name: 'inquiry_modal',
+        service_interest: initialSubject || 'Quick Modal Inquiry',
+        source: attribution.source,
+      });
       setSubmitting(false);
       setSubmitted(true);
     }
@@ -84,6 +90,11 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
     const target = typeof number === 'string' ? number : '9157655752';
     const attr = getAttribution();
     const text = `Hello Overseas Travel Assistance!\nI am inquiring from your website:\nName: ${name || 'Guest'}\nEmail: ${email || 'N/A'}\nPhone: ${phone || 'N/A'}\nDetails: ${details || initialSubject || 'I would like to discuss a customized Himalayan trekking & wellness trip.'}\n[Source: ${attr.source} (${attr.device})]`;
+    trackEvent('whatsapp_click', {
+      placement: 'inquiry_modal',
+      desk: target === '9779812117278' ? 'nepal' : 'india',
+      source: attr.source,
+    });
     const url = `https://wa.me/${target}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank');
   };

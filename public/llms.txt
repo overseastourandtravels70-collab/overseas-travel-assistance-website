@@ -20,27 +20,25 @@
 - [Terms & Legal Governance](https://overseastravelsassistance.com/terms): Booking, cancellation, permit governance, and high-altitude helicopter evacuation terms.
 - [HTML Site Directory](https://overseastravelsassistance.com/sitemap.html): Full index of expeditions, pilgrimages, wellness programs, and field journal articles.
 
-## Kailash Mansarovar Yatra 2027-28
+## Dedicated Trekking & Pilgrimage Landing Pages
 
-- [14-Day Overland via Kyirong](https://overseastravelsassistance.com/#kailash-mansarovar): USD 2,450 — Full Tibet permits, Chinese Group Visa, 52 km Parikrama Kora, pure Sattvic kitchen, and oxygen backup.
-- [11-Day VIP Helicopter via Simikot](https://overseastravelsassistance.com/#kailash-mansarovar): USD 3,850 — Fast-track aerial access via Nepalgunj, Simikot, and Hilsa for senior pilgrims and time-conscious travelers.
-- [8-Day Lapcha Syar Pass Darshan](https://overseastravelsassistance.com/#kailash-mansarovar): USD 1,950 — Clear panoramic Darshan of Mount Kailash & Lake Mansarovar from Nepal side with NO Chinese visa required.
-- [17-Day Lhasa Heritage & Kailash Kora](https://overseastravelsassistance.com/#kailash-mansarovar): USD 3,650 — Potala Palace, Sera Monastery, Shigatse, and sacred Kailash circuit.
+- [Everest Base Camp & Kala Patthar Trek](https://overseastravelsassistance.com/everest-base-camp-trek): 14–15 Days | 5,545m | From USD 1,300 — Double acclimatization, twice-daily SpO2 monitoring, licensed Sherpa leadership.
+- [Annapurna Circuit & Thorong La Pass Trek](https://overseastravelsassistance.com/annapurna-circuit-trek): 16 Days | 5,416m | USD 1,005 — Manang acclimatization, Muktinath shrine, Tatopani hot springs, ACAP & TIMS permits.
+- [Manaslu Circuit Remote Expedition](https://overseastravelsassistance.com/manaslu-circuit-trek): 15 Days | 5,160m | USD 950 — Restricted Area Permit handling, Larkya La Pass, satellite InReach comms.
+- [Kailash Mansarovar Yatra 2027–28](https://overseastravelsassistance.com/kailash-mansarovar-yatra): 8–17 Days | From USD 1,850 — 14D Kyirong Overland ($2,450), 11D Simikot Helicopter ($3,450), 8D Lapcha Pass (No Chinese Visa, $1,850), 17D Lhasa Heritage ($3,850).
+- [Muktinath & Jomsom Sacred Darshan](https://overseastravelsassistance.com/muktinath-jomsom-yatra): 6 Days | USD 399 — 108 Mukti Dhara spouts, Tatopani hot springs, Pokhara, pure veg/Jain food.
+- [Pure Veg & Jain Nepal Tours](https://overseastravelsassistance.com/jain-vegetarian-tours): From USD 315 — Traveling Indian Maharaj cooks, separate cookware, zero onion/garlic/root vegetables, early Chauvihar dinner.
+- [Pashupatinath & Pokhara Family Tours](https://overseastravelsassistance.com/pashupatinath-pokhara-tour): 5 Days (USD 315) or 7 Days Everest Panorama Luxury View (USD 560) — Private AC vehicle, Indian Voter ID welcome.
 
-## Special Indian Tourist Packages (Pure Veg & Jain Food)
+## Field Guides
 
-- [Muktinath & Jomsom Sacred Darshan](https://overseastravelsassistance.com/#indian-tourists): 6 Days / USD 420 — Pashupatinath, Pokhara, Jomsom, 108 Mukti Dhara spouts, Tatopani hot springs, separate Maharaj Jain kitchen.
-- [Pashupatinath & Everest Panorama Luxury View](https://overseastravelsassistance.com/#indian-tourists): 7 Days / USD 560 — Kathmandu UNESCO heritage, Nagarkot Himalayan sunrise, Everest scenic view.
-- [Annapurna Base Camp Short Trek](https://overseastravelsassistance.com/#indian-tourists): 8 Days / USD 450 — Altitude 4,130m sanctuary trek tailored for Indian guests.
-- [Kathmandu Valley & Pokhara Scenic Holiday](https://overseastravelsassistance.com/#indian-tourists): 5 Days / USD 320 — Family pilgrimage & lakeside vacation. Travel freely with Indian Passport or Voter ID.
-
-## Flagship Himalayan Treks
-
-- [Everest Base Camp & Kala Patthar](https://overseastravelsassistance.com/#treks): 15 Days | 5,545m | USD 1,340
-- [Annapurna Circuit & Thorong La Pass](https://overseastravelsassistance.com/#treks): 16 Days | 5,416m | USD 1,005
-- [Mardi Himal & Machhapuchhre Ridge](https://overseastravelsassistance.com/#treks): 7 Days | 4,500m | USD 550
-- [Manaslu Circuit Expedition](https://overseastravelsassistance.com/#treks): 16 Days | 5,106m
-- [Langtang Valley & Gosaikunda Lakes](https://overseastravelsassistance.com/#treks): 11 Days | 4,984m
+- [Teahouses, Seasons & Manaslu vs Everest Guide](https://overseastravelsassistance.com/guides/himalayan-trekking-teahouses-seasons-manaslu-everest-guide)
+- [Altitude Sickness Prevention & SpO2 Benchmarks](https://overseastravelsassistance.com/guides/altitude-sickness-spo2-acclimatization-guide)
+- [Kailash Mansarovar 2027–28 Route Comparison](https://overseastravelsassistance.com/guides/kailash-mansarovar-routes-2026-comparison)
+- [Pure Vegetarian & Jain Maharaj Kitchen Protocol](https://overseastravelsassistance.com/guides/pure-veg-jain-maharaj-kitchen-himalayas)
+- [Nepal Entry Rules for Indian Citizens](https://overseastravelsassistance.com/guides/indian-tourists-nepal-entry-documents)
+- [EBC & Annapurna 8-Week Fitness & Gear Checklist](https://overseastravelsassistance.com/guides/everest-base-camp-training-gear-checklist)
+- [Post-Trek Ayurveda Abhyanga & Sound Healing Recovery](https://overseastravelsassistance.com/guides/post-trek-ayurveda-sound-healing-recovery)
 
 ## Optional & Machine-Readable Endpoints
 

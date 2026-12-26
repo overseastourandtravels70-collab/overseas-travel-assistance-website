@@ -4,7 +4,7 @@
   "serverInfo": {
     "name": "overseas-travel-assistance-nepal",
     "title": "Overseas Travel Assistance Nepal",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Official expedition, Kailash Mansarovar Yatra 2027-28, sacred Indian pilgrimage, and clinical altitude support MCP interface for Overseas Travel Assistance Nepal.",
     "websiteUrl": "https://overseastravelsassistance.com"
   },
@@ -24,9 +24,12 @@
   "tools": [
     {
       "name": "list_expedition_packages",
+      "title": "List Expedition & Pilgrimage Packages",
       "description": "Retrieve Kailash Mansarovar Yatra 2027-28 routes, Special Indian Tourist Packages, and Himalayan treks with tariffs.",
+      "annotations": { "readOnlyHint": true, "idempotentHint": true, "destructiveHint": false, "openWorldHint": false },
       "inputSchema": {
         "type": "object",
+        "additionalProperties": false,
         "properties": {
           "category": { "type": "string", "enum": ["all", "treks", "kailash", "indianTours"] }
         }
@@ -34,14 +37,26 @@
     },
     {
       "name": "get_exchange_rates",
+      "title": "Get Multi-Currency Exchange Rates",
       "description": "Get live tariff currency conversion rates across USD, INR, NPR, EUR, GBP, and AUD.",
-      "inputSchema": { "type": "object", "properties": {} }
+      "annotations": { "readOnlyHint": true, "idempotentHint": true, "destructiveHint": false, "openWorldHint": false },
+      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {} }
+    },
+    {
+      "name": "get_contact_info",
+      "title": "Get Operations Desk Contact Info",
+      "description": "Retrieve verified 24/7 India and Nepal WhatsApp hotlines, official email, address, and registration details.",
+      "annotations": { "readOnlyHint": true, "idempotentHint": true, "destructiveHint": false, "openWorldHint": false },
+      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {} }
     },
     {
       "name": "submit_travel_inquiry",
+      "title": "Submit Travel & Expedition Inquiry",
       "description": "Submit a customized Nepal or Tibet travel inquiry to Overseas Travel Assistance Nepal.",
+      "annotations": { "readOnlyHint": false, "idempotentHint": false, "destructiveHint": false, "openWorldHint": true },
       "inputSchema": {
         "type": "object",
+        "additionalProperties": false,
         "required": ["name", "phone"],
         "properties": {
           "name": { "type": "string" },

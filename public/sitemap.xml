@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://overseastravelsassistance.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -28,74 +28,144 @@
     </image:image>
   </url>
   <url>
+    <loc>https://overseastravelsassistance.com/everest-base-camp-trek</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://overseastravelsassistance.com/images/everest-base-camp-ridge.jpg</image:loc>
+      <image:title>Everest Base Camp &amp; Kala Patthar Trek (14 Days, 5,545m)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://overseastravelsassistance.com/kailash-mansarovar-yatra</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://overseastravelsassistance.com/images/kailash-mansarovar-dawn.jpg</image:loc>
+      <image:title>Mount Kailash Mansarovar Yatra 2027-28 Dawn View</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://overseastravelsassistance.com/muktinath-jomsom-yatra</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://overseastravelsassistance.com/images/pashupatinath-everest.jpg</image:loc>
+      <image:title>Muktinath &amp; Jomsom Sacred Darshan Pilgrimage Tour</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://overseastravelsassistance.com/jain-vegetarian-tours</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://overseastravelsassistance.com/images/machhapuchhre.jpg</image:loc>
+      <image:title>Pure Vegetarian &amp; Strict Jain Nepal Family Tours</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://overseastravelsassistance.com/annapurna-circuit-trek</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://overseastravelsassistance.com/images/thorong-la-pass.jpg</image:loc>
+      <image:title>Annapurna Circuit &amp; Thorong La Pass Trek (5,416m)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://overseastravelsassistance.com/manaslu-circuit-trek</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://overseastravelsassistance.com/images/manaslu-glacial-lake.jpg</image:loc>
+      <image:title>Manaslu Circuit Remote Himalayan Expedition (5,160m)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://overseastravelsassistance.com/pashupatinath-pokhara-tour</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://overseastravelsassistance.com/images/kathmandu-heritage-stupa.jpg</image:loc>
+      <image:title>Pashupatinath, Kathmandu Heritage &amp; Pokhara Family Tour</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://overseastravelsassistance.com/guides</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://overseastravelsassistance.com/guides/himalayan-trekking-teahouses-seasons-manaslu-everest-guide</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://overseastravelsassistance.com/guides/altitude-sickness-spo2-acclimatization-guide</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://overseastravelsassistance.com/guides/kailash-mansarovar-routes-2026-comparison</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://overseastravelsassistance.com/guides/pure-veg-jain-maharaj-kitchen-himalayas</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://overseastravelsassistance.com/guides/indian-tourists-nepal-entry-documents</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://overseastravelsassistance.com/guides/everest-base-camp-training-gear-checklist</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://overseastravelsassistance.com/guides/post-trek-ayurveda-sound-healing-recovery</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://overseastravelsassistance.com/about</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://overseastravelsassistance.com/contact</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://overseastravelsassistance.com/privacy-policy</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://overseastravelsassistance.com/terms</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>

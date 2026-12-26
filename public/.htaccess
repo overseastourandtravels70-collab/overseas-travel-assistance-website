@@ -45,15 +45,15 @@ Options -Indexes
   RewriteRule ^index\.html$ https://overseastravelsassistance.com/ [R=301,L,QSA]
 
   RewriteCond %{ENV:PREVIEW_HOST} !^1$
-  RewriteCond %{THE_REQUEST} \s/+(about|contact|privacy-policy|terms|guides)/index\.html[\s?] [NC]
-  RewriteRule ^(about|contact|privacy-policy|terms|guides)/index\.html$ https://overseastravelsassistance.com/$1 [R=301,L,QSA]
+  RewriteCond %{THE_REQUEST} \s/+(about|contact|privacy-policy|terms|guides|everest-base-camp-trek|kailash-mansarovar-yatra|muktinath-jomsom-yatra|jain-vegetarian-tours|annapurna-circuit-trek|manaslu-circuit-trek|pashupatinath-pokhara-tour)/index\.html[\s?] [NC]
+  RewriteRule ^(about|contact|privacy-policy|terms|guides|everest-base-camp-trek|kailash-mansarovar-yatra|muktinath-jomsom-yatra|jain-vegetarian-tours|annapurna-circuit-trek|manaslu-circuit-trek|pashupatinath-pokhara-tour)/index\.html$ https://overseastravelsassistance.com/$1 [R=301,L,QSA]
 
   RewriteCond %{ENV:PREVIEW_HOST} !^1$
   RewriteCond %{THE_REQUEST} \s/+guides/([a-z0-9-]+)/index\.html[\s?] [NC]
   RewriteRule ^guides/([a-z0-9-]+)/index\.html$ https://overseastravelsassistance.com/guides/$1 [R=301,L,QSA]
 
   RewriteCond %{ENV:PREVIEW_HOST} !^1$
-  RewriteRule ^(about|contact|privacy-policy|terms|guides|sitemap\.html)/$ https://overseastravelsassistance.com/$1 [R=301,L,QSA]
+  RewriteRule ^(about|contact|privacy-policy|terms|guides|everest-base-camp-trek|kailash-mansarovar-yatra|muktinath-jomsom-yatra|jain-vegetarian-tours|annapurna-circuit-trek|manaslu-circuit-trek|pashupatinath-pokhara-tour|sitemap\.html)/$ https://overseastravelsassistance.com/$1 [R=301,L,QSA]
 
   RewriteCond %{ENV:PREVIEW_HOST} !^1$
   RewriteRule ^guides/([a-z0-9-]+)/$ https://overseastravelsassistance.com/guides/$1 [R=301,L,QSA]
@@ -68,7 +68,7 @@ Options -Indexes
   RewriteRule ^sitemap\.xml/$ https://overseastravelsassistance.com/sitemap.xml [R=301,L,QSA]
 
   # 4. Serve canonical subpages directly at 200 OK without Apache DirectorySlash 301
-  RewriteRule ^(about|contact|privacy-policy|terms|guides)$ $1/index.html [L]
+  RewriteRule ^(about|contact|privacy-policy|terms|guides|everest-base-camp-trek|kailash-mansarovar-yatra|muktinath-jomsom-yatra|jain-vegetarian-tours|annapurna-circuit-trek|manaslu-circuit-trek|pashupatinath-pokhara-tour)$ $1/index.html [L]
   RewriteRule ^guides/([a-z0-9-]+)$ guides/$1/index.html [L]
 
   # 5. Serve existing physical files directly

@@ -74,6 +74,7 @@
     footer { border-top: 1px solid var(--border); padding: 26px 0 40px; font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
     footer a { color: var(--muted); text-decoration: none; margin-right: 12px; }
   </style>
+  <link rel="mcp-server-card" type="application/json" href="https://overseastravelsassistance.com/.well-known/mcp/server-card.json" />
 </head>
 <body>
   <header>
@@ -94,7 +95,10 @@
     <div class="crumb"><a href="/">Home</a> / <a href="/guides">Field Guides</a> / Altitude Medicine &amp; Wellness</div>
     <h1>Post-Trek Himalayan Recovery: Combining Ayurvedic Abhyanga With Tibetan Sound Baths</h1>
     <div class="meta">By Vaidya Keshav Sharma (Ayurvedic Recovery Specialist · Nagarkot) · Updated December 16, 2026 · 6 min read</div>
-    <img src="/images/machhapuchhre.jpg" alt="Machhapuchhre Himalayan sunrise view above Nagarkot and Pokhara recovery lodges" width="960" height="540" class="hero-img" />
+    <picture>
+      <source srcset="/images/machhapuchhre.webp" type="image/webp" />
+      <img src="/images/machhapuchhre.jpg" alt="Machhapuchhre Himalayan sunrise view above Nagarkot and Pokhara recovery lodges" width="960" height="540" class="hero-img" decoding="async" fetchpriority="high" />
+    </picture>
 
     <section class="box" aria-labelledby="takeaways">
       <h2 id="takeaways" style="margin-top:0;">Key Recovery Takeaways</h2>
@@ -147,8 +151,9 @@
 
     <div class="cta-row">
       <a href="/contact" class="btn btn-primary">Book Post-Trek Wellness Extension</a>
-      <a href="/#wellness" class="btn btn-secondary">View Wellness Retreats</a>
-      <a href="/guides/everest-base-camp-training-gear-checklist" class="btn btn-secondary">Read EBC Training &amp; Gear Checklist</a>
+      <a href="/everest-base-camp-trek" class="btn btn-secondary">Everest Base Camp Trek ($1,300)</a>
+      <a href="/annapurna-circuit-trek" class="btn btn-secondary">Annapurna Circuit Trek ($1,005)</a>
+      <a href="/guides/everest-base-camp-training-gear-checklist" class="btn btn-secondary">EBC Training &amp; Gear Checklist</a>
       <a href="/guides" class="btn btn-secondary">All Field Guides</a>
     </div>
   </main>
@@ -164,5 +169,7 @@
       <a href="/sitemap.html">Sitemap</a>
     </div>
   </footer>
+  <script src="/webmcp.js"></script>
+  <script src="/analytics.js" defer></script>
 </body>
 </html>

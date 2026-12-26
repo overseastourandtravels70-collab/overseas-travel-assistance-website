@@ -74,6 +74,7 @@
     footer { border-top: 1px solid var(--border); padding: 26px 0 40px; font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
     footer a { color: var(--muted); text-decoration: none; margin-right: 12px; }
   </style>
+  <link rel="mcp-server-card" type="application/json" href="https://overseastravelsassistance.com/.well-known/mcp/server-card.json" />
 </head>
 <body>
   <header>
@@ -147,10 +148,11 @@
     </ul>
 
     <div class="cta-row">
-      <a href="/contact" class="btn btn-primary">Ask Sherpa Packing Desk</a>
-      <a href="/guides/altitude-sickness-spo2-acclimatization-guide" class="btn btn-secondary">Read SpO2 Altitude Safety Guide</a>
-      <a href="/guides/post-trek-ayurveda-sound-healing-recovery" class="btn btn-secondary">Next: Post-Trek Ayurvedic Recovery</a>
-      <a href="/#treks" class="btn btn-secondary">Explore All Treks</a>
+      <a href="/everest-base-camp-trek" class="btn btn-primary">Everest Base Camp Trek ($1,300)</a>
+      <a href="/annapurna-circuit-trek" class="btn btn-secondary">Annapurna Circuit Trek ($1,005)</a>
+      <a href="/manaslu-circuit-trek" class="btn btn-secondary">Manaslu Circuit Trek ($950)</a>
+      <a href="/guides/altitude-sickness-spo2-acclimatization-guide" class="btn btn-secondary">SpO2 Altitude Safety Guide</a>
+      <a href="/contact" class="btn btn-secondary">Ask Sherpa Packing Desk</a>
     </div>
   </main>
   <footer class="container">
@@ -165,5 +167,7 @@
       <a href="/sitemap.html">Sitemap</a>
     </div>
   </footer>
+  <script src="/webmcp.js"></script>
+  <script src="/analytics.js" defer></script>
 </body>
 </html>

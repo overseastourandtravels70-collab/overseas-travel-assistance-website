@@ -166,7 +166,8 @@ export const Hero: React.FC<HeroProps> = ({
           <form
             onSubmit={handleSubmit}
             toolname="filter_trek_catalog"
-            tooldescription="Filter Himalayan trekking expeditions by region, difficulty grade, and duration window"
+            tooldescription="Filter Himalayan trekking expeditions by region, difficulty grade, duration window, and tariff currency"
+            toolautosubmit="false"
             className="bg-[#0C1322]/90 border border-white/15 rounded-xl p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end"
           >
             <div>
@@ -176,6 +177,7 @@ export const Hero: React.FC<HeroProps> = ({
               <select
                 id="hero-region"
                 name="region"
+                toolparamtitle="Destination Region"
                 toolparamdescription="Himalayan region filter such as all, Everest, Annapurna, Mardi, Manaslu, Langtang, or Mustang"
                 value={selectedRegion}
                 onChange={(e) => setSelectedRegion(e.target.value)}
@@ -198,6 +200,7 @@ export const Hero: React.FC<HeroProps> = ({
               <select
                 id="hero-difficulty"
                 name="difficulty"
+                toolparamtitle="Difficulty Grade"
                 toolparamdescription="Trek difficulty filter: all, Moderate, Challenging, or Strenuous"
                 value={selectedDifficulty}
                 onChange={(e) => setSelectedDifficulty(e.target.value)}
@@ -217,6 +220,7 @@ export const Hero: React.FC<HeroProps> = ({
               <select
                 id="hero-duration"
                 name="duration"
+                toolparamtitle="Duration Window"
                 toolparamdescription="Duration filter: all, short (1-7 days), medium (8-12 days), or long (13-17 days)"
                 value={selectedDuration}
                 onChange={(e) => setSelectedDuration(e.target.value)}
@@ -235,6 +239,9 @@ export const Hero: React.FC<HeroProps> = ({
               </label>
               <select
                 id="hero-currency-select"
+                name="currency"
+                toolparamtitle="Display Currency"
+                toolparamdescription="Tariff display currency code: USD, INR, NPR, EUR, GBP, or AUD"
                 value={currentCurrency.code}
                 onChange={(e) => {
                   const found = currencies.find((c) => c.code === e.target.value);

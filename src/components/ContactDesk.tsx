@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Reveal } from './Reveal.tsx';
 import { getAttribution } from '../utils/attribution.ts';
+import { trackEvent } from '../utils/analytics.ts';
 import {
   Check,
   Mail,
@@ -58,6 +59,11 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
     } catch {
       // Fall back smoothly to local confirmation + WhatsApp dispatch
     } finally {
+      trackEvent('generate_lead', {
+        form_name: 'contact_desk',
+        service_interest: formData.serviceInterest,
+        source: attribution.source,
+      });
       setSubmitting(false);
       setSubmitted(true);
     }
@@ -67,6 +73,11 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
     const target = typeof number === 'string' ? number : '9157655752';
     const attr = getAttribution();
     const text = `Hello Overseas Travel Assistance!\nName: ${formData.name || 'Guest'}\nEmail: ${formData.email || 'N/A'}\nPhone/WhatsApp: ${formData.phone || 'N/A'}\nInterest: ${formData.serviceInterest}\nTravel Month: ${formData.travelMonth}\nTravelers: ${formData.travelers}\nSpecial Requests: ${formData.medicalNotes || 'None'}\nMessage: ${formData.message || 'I would like to inquire about your trekking & wellness packages.'}\n[Source: ${attr.source} (${attr.device})]`;
+    trackEvent('whatsapp_click', {
+      placement: 'contact_desk_form',
+      desk: target === '9779812117278' ? 'nepal' : 'india',
+      source: attr.source,
+    });
     const url = `https://wa.me/${target}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank');
   };
@@ -109,6 +120,7 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                   href="https://wa.me/9157655752?text=Hello%20Overseas%20Travel%20Assistance,%20I%20am%20inquiring%20about%20your%20services."
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('whatsapp_click', { placement: 'contact_desk_card', desk: 'india' })}
                   className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
@@ -126,6 +138,7 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                   href="https://wa.me/9779812117278?text=Hello%20Overseas%20Travel%20Assistance%20Nepal,%20I%20am%20inquiring%20about%20trekking%20and%20yatra%20services."
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('whatsapp_click', { placement: 'contact_desk_card', desk: 'nepal' })}
                   className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
@@ -218,6 +231,7 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                 onSubmit={handleSubmit}
                 toolname="submit_travel_inquiry"
                 tooldescription="Submit a customized Nepal or Tibet expedition inquiry to Overseas Travel Assistance Nepal"
+                toolautosubmit="false"
                 className="space-y-4"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -230,6 +244,7 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                       name="name"
                       type="text"
                       required
+                      toolparamtitle="Full Name"
                       toolparamdescription="Full name of the lead traveler"
                       placeholder="e.g. Rahul Sharma"
                       value={formData.name}
@@ -247,6 +262,7 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                       name="phone"
                       type="tel"
                       required
+                      toolparamtitle="WhatsApp or Phone"
                       toolparamdescription="WhatsApp or mobile phone number including country code"
                       placeholder="+91 98765 43210"
                       value={formData.phone}
@@ -262,8 +278,11 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                   </label>
                   <input
                     id="contact-email"
+                    name="email"
                     type="email"
                     required
+                    toolparamtitle="Email Address"
+                    toolparamdescription="Traveler email address for receiving the itinerary and quote"
                     placeholder="you@domain.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -278,6 +297,9 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                     </label>
                     <select
                       id="contact-service"
+                      name="service"
+                      toolparamtitle="Service or Tour Package"
+                      toolparamdescription="Selected Himalayan trek, Kailash Mansarovar Yatra, or Indian pilgrimage package"
                       value={formData.serviceInterest}
                       onChange={(e) => setFormData({ ...formData, serviceInterest: e.target.value })}
                       className="w-full px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-slate-950 cursor-pointer"
@@ -306,6 +328,9 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                     </label>
                     <select
                       id="contact-month"
+                      name="travelMonth"
+                      toolparamtitle="Target Travel Window"
+                      toolparamdescription="Preferred departure season and year"
                       value={formData.travelMonth}
                       onChange={(e) => setFormData({ ...formData, travelMonth: e.target.value })}
                       className="w-full px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-slate-950 cursor-pointer"
@@ -326,9 +351,12 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                   </label>
                   <input
                     id="contact-travelers"
+                    name="travelers"
                     type="number"
                     min="1"
                     max="50"
+                    toolparamtitle="Number of Travelers"
+                    toolparamdescription="Total headcount in the traveling group (1 to 50)"
                     value={formData.travelers}
                     onChange={(e) => setFormData({ ...formData, travelers: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-slate-950 tabular-nums"
@@ -341,7 +369,10 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
                   </label>
                   <textarea
                     id="contact-message"
+                    name="notes"
                     rows={3}
+                    toolparamtitle="Custom Requests and Dietary Preferences"
+                    toolparamdescription="Fitness notes, preferred dates, and Pure Veg or strict Jain meal preferences"
                     placeholder="Share your fitness level, dietary notes, or preferred dates..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}

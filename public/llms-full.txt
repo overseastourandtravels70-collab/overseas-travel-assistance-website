@@ -25,6 +25,16 @@
 
 Dedicated Indian Maharaj cooks prepare fresh Sattvic vegetarian and strict Jain meals (no onion, no garlic, no root vegetables) using separate dedicated cookware across Muktinath, Pashupatinath, Pokhara, Kathmandu, and Kailash Mansarovar itineraries.
 
+## Dedicated Landing Pages
+
+- https://overseastravelsassistance.com/everest-base-camp-trek — Everest Base Camp & Kala Patthar Trek (14–15 Days, from $1,300 USD)
+- https://overseastravelsassistance.com/annapurna-circuit-trek — Annapurna Circuit & Thorong La Pass Trek (16 Days, $1,005 USD)
+- https://overseastravelsassistance.com/manaslu-circuit-trek — Manaslu Circuit Remote Expedition (15 Days, $950 USD)
+- https://overseastravelsassistance.com/kailash-mansarovar-yatra — Kailash Mansarovar Yatra 2027–28 (8–17 Days, from $1,850 USD)
+- https://overseastravelsassistance.com/muktinath-jomsom-yatra — Muktinath & Jomsom Sacred Darshan (6 Days, $399 USD)
+- https://overseastravelsassistance.com/jain-vegetarian-tours — Pure Vegetarian & Strict Jain Nepal Tours (from $315 USD)
+- https://overseastravelsassistance.com/pashupatinath-pokhara-tour — Pashupatinath & Pokhara Family Tours (5D $315 / 7D Everest View $560)
+
 ## Machine Endpoints
 
 - `GET https://overseastravelsassistance.com/api/packages` — Featured tours, Kailash routes, and Himalayan treks in JSON.

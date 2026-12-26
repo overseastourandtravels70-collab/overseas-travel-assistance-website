@@ -266,6 +266,44 @@ export const Footer: React.FC<FooterProps> = ({
           </nav>
         </div>
 
+        <nav
+          aria-label="Dedicated Package and Guide Pages"
+          className="mb-8 p-4 sm:p-5 rounded-xl bg-slate-900/70 border border-white/10"
+        >
+          <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-amber-300 mb-3">
+            Direct Expedition, Pilgrimage &amp; Guide Pages
+          </h2>
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-[11px] sm:text-xs">
+            <a href="/everest-base-camp-trek" className="text-slate-200 hover:text-amber-300 transition-colors font-semibold">
+              Everest Base Camp Trek
+            </a>
+            <a href="/annapurna-circuit-trek" className="text-slate-200 hover:text-amber-300 transition-colors font-semibold">
+              Annapurna Circuit Trek
+            </a>
+            <a href="/manaslu-circuit-trek" className="text-slate-200 hover:text-amber-300 transition-colors font-semibold">
+              Manaslu Circuit Trek
+            </a>
+            <a href="/kailash-mansarovar-yatra" className="text-amber-200 hover:text-amber-100 transition-colors font-semibold">
+              Kailash Mansarovar Yatra 2027–28
+            </a>
+            <a href="/muktinath-jomsom-yatra" className="text-slate-200 hover:text-amber-300 transition-colors font-semibold">
+              Muktinath &amp; Jomsom Yatra
+            </a>
+            <a href="/jain-vegetarian-tours" className="text-slate-200 hover:text-amber-300 transition-colors font-semibold">
+              Pure Veg &amp; Jain Tours
+            </a>
+            <a href="/pashupatinath-pokhara-tour" className="text-slate-200 hover:text-amber-300 transition-colors font-semibold">
+              Pashupatinath &amp; Pokhara Tour
+            </a>
+            <a href="/guides/himalayan-trekking-teahouses-seasons-manaslu-everest-guide" className="text-emerald-300 hover:text-emerald-200 transition-colors font-semibold">
+              Teahouses, Seasons &amp; Manaslu vs Everest Guide
+            </a>
+            <a href="/guides/post-trek-ayurveda-sound-healing-recovery" className="text-emerald-300 hover:text-emerald-200 transition-colors font-semibold">
+              Post-Trek Ayurveda &amp; Sound Healing Guide
+            </a>
+          </div>
+        </nav>
+
         <div className="mb-8 p-4 sm:p-5 rounded-xl bg-slate-900/70 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2
