@@ -43,7 +43,7 @@ export const PriceCatalog: React.FC<PriceCatalogProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
             <div className="lg:col-span-7">
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 mb-2">
-                06 / Transparent Expedition Tariffs
+                05 / Transparent Expedition Tariffs
               </div>
               <h2 id="price-list-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
                 Official Price Catalog

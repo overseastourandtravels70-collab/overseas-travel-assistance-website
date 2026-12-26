@@ -76,7 +76,7 @@ export const TrekCatalog: React.FC<TrekCatalogProps> = ({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-rose-600 mb-2">
-                07 / Expedition Portfolio
+                02 / Expedition Portfolio
               </div>
               <h2 id="treks-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
                 Featured Himalayan Treks

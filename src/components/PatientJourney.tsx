@@ -54,7 +54,7 @@ export const PatientJourney: React.FC<PatientJourneyProps> = ({ onOpenInquiry })
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-7">
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-rose-600 mb-2">
-                05 / End-to-End Methodology
+                06 / End-to-End Methodology
               </div>
               <h2
                 id="journey-heading"

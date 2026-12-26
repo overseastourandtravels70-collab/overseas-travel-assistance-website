@@ -42,7 +42,7 @@ export const IndianPackages: React.FC<IndianPackagesProps> = ({ onOpenInquiry })
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
             <div className="lg:col-span-7">
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-rose-600 mb-2">
-                03 / India–Nepal Cross-Border Circuits
+                04 / India–Nepal Cross-Border Circuits
               </div>
               <h2
                 id="indian-tourists-heading"

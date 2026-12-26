@@ -156,13 +156,7 @@ export default function App() {
           onNavigateSection={scrollToSection}
         />
 
-        <Suspense fallback={<div className="min-h-screen bg-[#09101d]" aria-hidden="true" />}>
-          <KailashYatra currentCurrency={currentCurrency} onOpenInquiry={openInquiry} />
-
-          <Accreditations />
-
-          <IndianPackages onOpenInquiry={openInquiry} />
-
+        <Suspense fallback={<div className="min-h-screen bg-white" aria-hidden="true" />}>
           <FourPillars
             onSelectPillar={(pillar) => {
               if (pillar === 'trekking') scrollToSection('treks');
@@ -170,14 +164,6 @@ export default function App() {
               else if (pillar === 'wellness') scrollToSection('wellness');
               else if (pillar === 'tourism') scrollToSection('medical-tourism');
             }}
-            onOpenInquiry={openInquiry}
-          />
-
-          <PatientJourney onOpenInquiry={openInquiry} />
-
-          <PriceCatalog
-            currentCurrency={currentCurrency}
-            onCurrencyChange={handleCurrencyChange}
             onOpenInquiry={openInquiry}
           />
 
@@ -190,7 +176,21 @@ export default function App() {
             onOpenInquiry={openInquiry}
           />
 
+          <Accreditations />
+
+          <IndianPackages onOpenInquiry={openInquiry} />
+
+          <PriceCatalog
+            currentCurrency={currentCurrency}
+            onCurrencyChange={handleCurrencyChange}
+            onOpenInquiry={openInquiry}
+          />
+
+          <PatientJourney onOpenInquiry={openInquiry} />
+
           <SafetyStandards onOpenInquiry={openInquiry} />
+
+          <KailashYatra currentCurrency={currentCurrency} onOpenInquiry={openInquiry} />
 
           <WellnessRetreats currentCurrency={currentCurrency} onOpenInquiry={openInquiry} />
 

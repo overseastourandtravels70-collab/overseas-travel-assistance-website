@@ -85,7 +85,7 @@ export const KailashYatra: React.FC<KailashYatraProps> = ({
           <Reveal>
             <div className="max-w-2xl">
               <div className="text-xs font-bold uppercase tracking-[0.2em] text-amber-400 mb-3">
-                Featured Pilgrimage
+                08 / Featured Pilgrimage
               </div>
               <h2
                 id="kailash-heading"

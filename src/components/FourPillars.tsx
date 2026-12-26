@@ -134,7 +134,7 @@ export const FourPillars: React.FC<FourPillarsProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-7">
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-rose-700 mb-2">
-                04 / Integrated Architecture
+                01 / Himalayan Trekking &amp; Integrated Care
               </div>
               <h2 id="pillars-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-tight">
                 More Than a Trekking Agency
