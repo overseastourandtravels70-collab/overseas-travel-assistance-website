@@ -66,7 +66,31 @@
             "name": "How does Manaslu compare to Everest Base Camp?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Manaslu sees far fewer trekkers than the Khumbu trail, offers deeper Tibetan border culture in Samagaun and Samdo, requires no risky mountain flight, and crosses Larkya La Pass at 5,160m."
+              "text": "Manaslu sees far fewer trekkers than the Khumbu trail, offers deeper Tibetan border culture in Samagaun and Samdo, requires no mountain flight, and crosses Larkya La Pass at 5,160m."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What permits are needed for the Manaslu Circuit Trek?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Three permits are required: the Manaslu Restricted Area Permit (RAP), Manaslu Conservation Area Permit (MCAP), and Annapurna Conservation Area Permit (ACAP) for the Dharapani exit. Our Kathmandu desk handles all three."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is teahouse accommodation like on the Manaslu trail?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Villages up through Samagaun and Samdo offer cozy timber dining rooms with Dal Bhat, soups, and warm stoves; Dharmasala (4,460m) before pass day is rustic high-altitude shelter lodging, so a -10°C sleeping bag is recommended."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the best season to hike the Manaslu Circuit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Autumn (late September–November) brings crisp post-monsoon skies and Spring (March–May) brings blooming rhododendrons and longer daylight hours across Larkya La Pass."
             }
           }
         ]
@@ -89,17 +113,22 @@
     .crumb { font-size: 0.8rem; color: var(--amber); margin-bottom: 10px; }
     .crumb a { color: var(--muted); text-decoration: none; }
     h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; margin-bottom: 14px; }
-    .lead { color: var(--muted); font-size: 1.02rem; max-width: 760px; margin-bottom: 22px; }
+    .lead { color: var(--muted); font-size: 1.02rem; max-width: 780px; margin-bottom: 22px; }
     .hero-img { width: 100%; height: auto; max-height: 460px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 26px; display: block; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 28px; }
     .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
     .stat-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; font-weight: 700; }
     .stat-val { font-size: 1.15rem; font-weight: 800; color: var(--amber); margin-top: 4px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 22px; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .table-wrap { overflow-x: auto; }
     h2 { font-size: 1.3rem; color: #fff; margin-bottom: 12px; }
     h3 { font-size: 1.02rem; color: var(--amber); margin: 14px 0 6px; }
     p, li { color: var(--muted); font-size: 0.96rem; margin-bottom: 10px; }
     ul { padding-left: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.89rem; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); color: var(--muted); vertical-align: top; }
+    th { color: #fff; background: rgba(255,255,255,0.04); white-space: nowrap; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
     .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.86rem; }
     .btn-primary { background: var(--rose); color: #fff; }
@@ -134,7 +163,7 @@
     <div class="crumb"><a href="/">Home</a> / Manaslu Circuit Trek</div>
     <h1>Manaslu Circuit Remote Expedition (15 Days)</h1>
     <p class="lead">
-      Circle Mount Manaslu (8,163m)—the world’s eighth-highest peak—along dramatic Budhi Gandaki gorges, Tibetan Buddhist border villages, Birendra Glacier Lake, and Larkya La Pass (5,160m). Protected as a Restricted Area, Manaslu delivers classic teahouse trekking without Everest-scale crowds.
+      Circle Mount Manaslu (8,163m)—the world’s eighth-highest peak—along dramatic Budhi Gandaki gorges, Tibetan Buddhist border villages, turquoise Birendra Lake, and Larkya La Pass (5,160m). Protected as a Restricted Area, Manaslu delivers raw Himalayan teahouse trekking without Everest-scale crowds.
     </p>
 
     <picture>
@@ -144,7 +173,7 @@
 
     <section class="stats" aria-label="Manaslu Quick Facts">
       <div class="stat"><div class="stat-label">Official Tariff</div><div class="stat-val">$950 USD</div></div>
-      <div class="stat"><div class="stat-label">Duration</div><div class="stat-val">15 Days</div></div>
+      <div class="stat"><div class="stat-label">Duration</div><div class="stat-val">15 Days / 14 Nights</div></div>
       <div class="stat"><div class="stat-label">High Pass</div><div class="stat-val">5,160m (Larkya La)</div></div>
       <div class="stat"><div class="stat-label">Group Rule</div><div class="stat-val">Min. 2 Trekkers (RAP)</div></div>
     </section>
@@ -152,34 +181,72 @@
     <section class="card">
       <h2>Why Experienced Trekkers Pick Manaslu Over Busier Trails</h2>
       <ul>
-        <li><strong>Quiet Restricted Sanctuary:</strong> Government permit limits keep Samagaun, Samdo, and Dharmasala authentically peaceful with preserved Nubri Tibetan monasteries and mani walls.</li>
-        <li><strong>No Mountain Flight Delays:</strong> Reach the trailhead at Machha Khola overland from Kathmandu—no weather-cancelled Lukla flights eating into your vacation window.</li>
-        <li><strong>Acclimatization &amp; Side Excursions:</strong> Rest day in Samagaun (3,530m) with day hike to turquoise Birendra Lake and optional Manaslu Base Camp viewpoint (4,400m+).</li>
-        <li><strong>Remote Safety Coverage:</strong> Satellite InReach tracking, wilderness-certified Sherpa guides (1 guide + 1 assistant per 4 trekkers), and chartered helicopter evacuation protocol.</li>
+        <li><strong>Quiet Restricted Sanctuary:</strong> Government permit limits keep Samagaun, Samdo, and Dharmasala peacefully uncrowded with authentic Nubri Tibetan monasteries and mani walls.</li>
+        <li><strong>No Mountain Flight Delays:</strong> Reach the trailhead at Machha Khola overland from Kathmandu—no weather-cancelled Lukla flights disrupting tight schedules.</li>
+        <li><strong>Birendra Lake &amp; Base Camp Day:</strong> Mandatory acclimatization rest at Samagaun (3,530m) featuring a glacier hike to emerald Birendra Tal and Manaslu Base Camp (4,400m).</li>
+        <li><strong>Remote Safety Coverage:</strong> 1 govt.-licensed guide + 1 assistant per 4 trekkers, satellite InReach tracking, and chartered helicopter evacuation protocol.</li>
       </ul>
       <p style="margin-top:12px;">
-        Still choosing between Khumbu and Manaslu? Read our in-depth <a href="/guides/himalayan-trekking-teahouses-seasons-manaslu-everest-guide" style="color:#fbbf24;">Trekking in the Himalayas: Teahouses, Seasons &amp; Manaslu vs Everest Guide</a>.
+        Still weighing Khumbu vs. Manaslu? Read our <a href="/guides/himalayan-trekking-teahouses-seasons-manaslu-everest-guide" style="color:#fbbf24;">Trekking in the Himalayas: Teahouses, Seasons &amp; Manaslu vs Everest Guide</a>.
       </p>
     </section>
 
     <section class="card">
-      <h2>Stage-by-Stage Overview &amp; Frequently Asked Questions</h2>
-      <p><strong>Days 1–5 — Kathmandu to Machha Khola, Jagat, Deng &amp; Namrung (2,630m):</strong> Complete permit briefing in Kathmandu before driving along the roaring Budhi Gandaki canyon. Cross cliffside suspension bridges past Tatopani springs into Buddhist mani-wall country where oak and pine forests frame Manaslu’s soaring eastern flank.</p>
-      <p><strong>Days 6–9 — Lho, Samagaun Acclimatization &amp; Samdo (3,860m):</strong> Wake to golden sunrise views of Mount Manaslu (8,163m) from Ribung Gompa in Lho. Spend two nights in Samagaun (3,530m) with a glacier acclimatization walk to emerald Birendra Lake and Manaslu Base Camp before climbing to the windswept Tibetan border village of Samdo.</p>
-      <p><strong>Days 10–15 — Dharmasala, Larkya La Pass (5,160m), Bimthang &amp; Kathmandu:</strong> Cross Larkya La pre-dawn with sweeping vistas of Himlung Himal, Cheo Himal, and Annapurna II. Descend into the wide glacial meadow of Bimthang (3,590m), exit through pine forests to Dharapani, and drive back to Kathmandu for your spa recovery and medical debrief.</p>
-      <h3>Can I trek Manaslu solo or do I need a group?</h3>
-      <p>Because Manaslu is a Restricted Area, Nepal law requires at least two trekkers on the permit plus a licensed guide. Solo travelers can contact our desk and we will gladly match your travel window with an existing small departure.</p>
-      <h3>What is teahouse comfort like on the Manaslu trail?</h3>
-      <p>Lodges up through Samagaun and Samdo offer cozy timber dining rooms, Dal Bhat, soups, momos, and hot showers for a small fee; Dharmasala (4,460m) is more rustic shelter accommodation right before pass day, so bring a warm sleeping bag rated to -10°C.</p>
+      <h2>Complete 15-Day Manaslu Circuit Itinerary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Day</th><th>Route &amp; Overnight Elevation</th><th>Distance / Hours</th><th>Key Highlight &amp; Clinical Note</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Day 1</td><td>Kathmandu Briefing &amp; Permits (1,400m)</td><td>Orientation</td><td>RAP/MCAP/ACAP permit verification, gear inspection &amp; travel doctor consultation.</td></tr>
+            <tr><td>Day 2</td><td>Drive Kathmandu → Machha Khola (870m)</td><td>Scenic drive</td><td>Overland journey following the roaring Budhi Gandaki river canyon.</td></tr>
+            <tr><td>Day 3</td><td>Machha Khola → Jagat (1,340m)</td><td>14 km · 6 hrs</td><td>Cantilever cliff walkways and riverside natural hot springs at Tatopani.</td></tr>
+            <tr><td>Day 4</td><td>Jagat → Deng (1,860m)</td><td>15 km · 6 hrs</td><td>Enter Manaslu Conservation Area with first carved Tibetan mani walls.</td></tr>
+            <tr><td>Day 5</td><td>Deng → Namrung (2,630m)</td><td>16 km · 6–7 hrs</td><td>Pine and oak forests dotted with Buddhist prayer wheels and stone chortens.</td></tr>
+            <tr><td>Day 6</td><td>Namrung → Lho (3,180m)</td><td>10 km · 4 hrs</td><td>Stunning twin-summit vistas of Mount Manaslu from Ribung Gompa monastery.</td></tr>
+            <tr><td>Day 7</td><td>Lho → Samagaun (3,530m)</td><td>8 km · 3–4 hrs</td><td>Walk beside glacial streams into the heart of Nubri Tibetan culture.</td></tr>
+            <tr><td>Day 8</td><td>Acclimatization: Birendra Lake &amp; Base Camp (4,400m)</td><td>5 hrs walk</td><td>High acclimatization push with biometric SpO2 tracking and AMS symptom checks.</td></tr>
+            <tr><td>Day 9</td><td>Samagaun → Samdo (3,860m)</td><td>8 km · 3–4 hrs</td><td>Past high yak pastures to the windswept Tibetan border trading village.</td></tr>
+            <tr><td>Day 10</td><td>Samdo → Dharmasala / Larkya Phedi (4,460m)</td><td>7 km · 4 hrs</td><td>Glacial moraine approach to pass camp. Early dinner, pulse &amp; thermal check.</td></tr>
+            <tr><td>Day 11</td><td>Cross Larkya La Pass (5,160m) → Bimthang</td><td>16 km · 8–9 hrs</td><td>Summit panoramas of Himlung &amp; Annapurna II; safe descent to Bimthang meadow.</td></tr>
+            <tr><td>Day 12</td><td>Bimthang → Tilije / Dharapani (1,960m)</td><td>17 km · 6 hrs</td><td>Long forest descent through pine and rhododendron joining the Annapurna trail.</td></tr>
+            <tr><td>Day 13</td><td>Drive Dharapani → Besisahar → Kathmandu</td><td>Overland drive</td><td>Jeep transfer and private drive back to Kathmandu valley (1,400m).</td></tr>
+            <tr><td>Day 14</td><td>Kathmandu Spa &amp; Medical Debrief</td><td>Recovery day</td><td>Full Ayurvedic recovery massage, physician debrief &amp; celebratory dinner.</td></tr>
+            <tr><td>Day 15</td><td>International Departure</td><td>Transfer</td><td>Airport drop-off with our expedition operations team.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="card">
-      <h2>Permits, Key Route Stages &amp; Recovery</h2>
+      <h2>What Is Included &amp; Excluded</h2>
+      <div class="two-col">
+        <div>
+          <h3>Included in $950 USD Package</h3>
+          <ul>
+            <li>Manaslu Restricted Area Permit (RAP), MCAP &amp; ACAP exit permits handled in Kathmandu.</li>
+            <li>1 Govt.-licensed guide + 1 assistant guide per 4 trekkers (groups 2–8 persons).</li>
+            <li>Overland transport Kathmandu–Machha Khola and Dharapani–Kathmandu return.</li>
+            <li>Scheduled teahouse lodging, trail meals, satellite InReach safety tracking &amp; first-aid kit.</li>
+            <li>Day 14 post-trek recovery massage, physician debrief &amp; farewell dinner in Kathmandu.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Excluded (Budget Separately)</h3>
+          <ul>
+            <li>International airfare, Nepal tourist visa (free for Indians) &amp; helicopter rescue insurance.</li>
+            <li>Personal -10°C to -15°C sleeping bag, down parka, boots, Wi-Fi, hot showers &amp; snacks.</li>
+            <li>Optional extra hotel nights in Kathmandu or staff appreciation tips.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Permits, Solo Trekkers &amp; Recovery</h2>
       <p>
-        We process your <strong>Manaslu Restricted Area Permit (RAP)</strong>, <strong>Manaslu Conservation Area Permit (MCAP)</strong>, and <strong>Annapurna Conservation Area Permit (ACAP)</strong> where the trail exits at Dharapani. The route climbs gradually from Machha Khola (870m) through Jagat, Deng, Namrung, and Lho before crossing Larkya La (5,160m) into the breathtaking amphitheater of Bimthang (3,590m).
-      </p>
-      <p>
-        On Day 14 back in Kathmandu, trekkers unwind with a clinical debrief and optional <a href="/guides/post-trek-ayurveda-sound-healing-recovery" style="color:#fbbf24;">post-trek Ayurveda Abhyanga and sound healing recovery session</a>.
+        We process your <strong>Manaslu Restricted Area Permit (RAP)</strong>, <strong>Manaslu Conservation Area Permit (MCAP)</strong>, and <strong>Annapurna Conservation Area Permit (ACAP)</strong>. Traveling solo? Contact our desk with your preferred month and we match solo trekkers into compatible 2+ person permits. Check our <a href="/guides/everest-base-camp-training-gear-checklist" style="color:#fbbf24;">training &amp; layering checklist</a> and <a href="/guides/post-trek-ayurveda-sound-healing-recovery" style="color:#fbbf24;">post-trek Ayurveda recovery guide</a>.
       </p>
       <div class="cta-row">
         <a href="/contact" class="btn btn-primary">Request Manaslu Permits &amp; Dates</a>
@@ -189,9 +256,23 @@
     </section>
 
     <section class="card">
+      <h2>Frequently Asked Questions</h2>
+      <h3>Can I trek Manaslu solo or do I need a group?</h3>
+      <p>Nepal law requires at least two trekkers on a Restricted Area Permit plus a licensed guide. Solo travelers can contact our desk to join an upcoming compatible small departure.</p>
+      <h3>What is teahouse comfort like on the Manaslu trail?</h3>
+      <p>Lodges up through Samagaun and Samdo offer cozy timber dining rooms, hot Dal Bhat, soups, and stoves; Dharmasala (4,460m) is more rustic shelter lodging before pass day, so bring a warm -10°C sleeping bag.</p>
+      <h3>What permits are needed for Manaslu Circuit Trek?</h3>
+      <p>Three permits are required: RAP, MCAP, and ACAP for the Dharapani exit. We handle all government paperwork before you leave Kathmandu.</p>
+      <h3>When is the best season to trek Manaslu?</h3>
+      <p>Late September–November (Autumn) offers crisp views and Spring (March–May) brings blooming rhododendrons and longer pass-day daylight.</p>
+      <h3>How does Manaslu compare to Everest Base Camp?</h3>
+      <p>Manaslu sees far fewer trekkers than the Khumbu trail, offers deeper Tibetan border culture in Samagaun and Samdo, requires no mountain flight, and crosses Larkya La Pass at 5,160m.</p>
+    </section>
+
+    <section class="card">
       <h2>Explore Related Treks &amp; Essential Guides</h2>
       <div class="links-grid">
-        <a href="/everest-base-camp-trek">Everest Base Camp Trek (14–15D)</a>
+        <a href="/everest-base-camp-trek">Everest Base Camp Trek (14D · $1,300)</a>
         <a href="/annapurna-circuit-trek">Annapurna Circuit Trek (16D · $1,005)</a>
         <a href="/guides/himalayan-trekking-teahouses-seasons-manaslu-everest-guide">Teahouses, Seasons &amp; Manaslu vs Everest</a>
         <a href="/guides/altitude-sickness-spo2-acclimatization-guide">Altitude Sickness &amp; SpO2 Guide</a>

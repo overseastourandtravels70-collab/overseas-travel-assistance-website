@@ -68,6 +68,30 @@
               "@type": "Answer",
               "text": "We handle both the Annapurna Conservation Area Permit (ACAP) and the Trekkers' Information Management System (TIMS) card prior to leaving Kathmandu."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the best time of year to trek the Annapurna Circuit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Spring (March–May) and Autumn (September–November) offer the clearest views of Annapurna and Dhaulagiri plus safer snow conditions across Thorong La Pass."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the Annapurna Circuit require a domestic Lukla-style mountain flight?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The trailhead at Dharapani is reached overland by scenic drive via Besisahar, avoiding weather-related mountain flight cancellations at the start of your trek."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are pure vegetarian and Dal Bhat meals available along the circuit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every teahouse serves freshly cooked vegetarian Dal Bhat, noodle soups, Tibetan bread, and hot tea daily, with no-onion/no-garlic Jain meal requests pre-coordinated at lodges."
+            }
           }
         ]
       }
@@ -89,17 +113,22 @@
     .crumb { font-size: 0.8rem; color: var(--amber); margin-bottom: 10px; }
     .crumb a { color: var(--muted); text-decoration: none; }
     h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; margin-bottom: 14px; }
-    .lead { color: var(--muted); font-size: 1.02rem; max-width: 760px; margin-bottom: 22px; }
+    .lead { color: var(--muted); font-size: 1.02rem; max-width: 780px; margin-bottom: 22px; }
     .hero-img { width: 100%; height: auto; max-height: 460px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 26px; display: block; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 28px; }
     .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
     .stat-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; font-weight: 700; }
     .stat-val { font-size: 1.15rem; font-weight: 800; color: var(--amber); margin-top: 4px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 22px; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .table-wrap { overflow-x: auto; }
     h2 { font-size: 1.3rem; color: #fff; margin-bottom: 12px; }
     h3 { font-size: 1.02rem; color: var(--amber); margin: 14px 0 6px; }
     p, li { color: var(--muted); font-size: 0.96rem; margin-bottom: 10px; }
     ul { padding-left: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.89rem; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); color: var(--muted); vertical-align: top; }
+    th { color: #fff; background: rgba(255,255,255,0.04); white-space: nowrap; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
     .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.86rem; }
     .btn-primary { background: var(--rose); color: #fff; }
@@ -134,7 +163,7 @@
     <div class="crumb"><a href="/">Home</a> / Annapurna Circuit Trek</div>
     <h1>Annapurna Circuit &amp; Thorong La Pass Trek (16 Days)</h1>
     <p class="lead">
-      Journey from subtropical Marsyangdi river gorges through medieval Tibetan villages in Manang and across the famed Thorong La Pass (5,416m) down to sacred Muktinath Temple, Tatopani hot springs, and Poon Hill sunrise—guided by licensed Sherpa leaders with full ACAP/TIMS permits and clinical altitude checks.
+      Journey from subtropical Marsyangdi river gorges through medieval Tibetan villages in Manang and across the famed Thorong La Pass (5,416m) down to sacred Muktinath Temple, Tatopani mineral hot springs, and Poon Hill sunrise—guided by licensed Sherpa leaders (1 guide per 4 trekkers) with full ACAP/TIMS permits and clinical altitude checks.
     </p>
 
     <picture>
@@ -144,44 +173,83 @@
 
     <section class="stats" aria-label="Annapurna Circuit Quick Facts">
       <div class="stat"><div class="stat-label">Official Tariff</div><div class="stat-val">$1,005 USD</div></div>
-      <div class="stat"><div class="stat-label">Duration</div><div class="stat-val">16 Days</div></div>
+      <div class="stat"><div class="stat-label">Duration</div><div class="stat-val">16 Days / 15 Nights</div></div>
       <div class="stat"><div class="stat-label">Max Altitude</div><div class="stat-val">5,416m (Thorong La)</div></div>
-      <div class="stat"><div class="stat-label">Difficulty</div><div class="stat-val">Challenging</div></div>
+      <div class="stat"><div class="stat-label">Guide Ratio</div><div class="stat-val">1 Guide / 4 Trekkers</div></div>
     </section>
 
     <section class="card">
       <h2>Highlights of the Classic Himalayan Crossing</h2>
       <ul>
         <li><strong>Thorong La Pass (5,416m):</strong> Pre-dawn summit crossing with sweeping views of Annapurna I–IV, Dhaulagiri, and Gangapurna peaks.</li>
-        <li><strong>Upper Trail via Ghyaru &amp; Manang (3,540m):</strong> Dedicated acclimatization day with Gangapurna Lake walk, Himalayan Rescue Association briefing, and Ice Lake option.</li>
+        <li><strong>Upper Trail via Ghyaru &amp; Manang (3,540m):</strong> Dedicated acclimatization day with Gangapurna Lake walk, Himalayan Rescue Association altitude lecture, and Lake Louise symptom check.</li>
         <li><strong>Sacred Muktinath Sanctuary:</strong> Descend directly into Mustang’s pilgrimage hub featuring 108 holy water spouts and eternal natural flame.</li>
-        <li><strong>Tatopani Thermal Recovery &amp; Poon Hill:</strong> Soothe trekking legs in riverside mineral springs before climbing through rhododendrons for a 3,210m sunrise panorama and Pokhara lakeside rest.</li>
+        <li><strong>Tatopani Thermal Recovery &amp; Poon Hill (3,210m):</strong> Soothe trekking legs in riverside mineral springs before climbing through rhododendrons for sunrise and a Pokhara lakeside wellness day.</li>
+        <li><strong>Overland Trailhead Access:</strong> Drive directly to Dharapani via Besisahar—zero Lukla-style weather-delayed flights to start your trek.</li>
       </ul>
     </section>
 
     <section class="card">
-      <h2>Key Stages of the 16-Day Annapurna Circuit Route</h2>
-      <p><strong>Days 1–4 — Kathmandu to Dharapani, Chame &amp; Pisang (3,200m):</strong> Health briefing and permit issue in Kathmandu followed by a scenic Marsyangdi gorge drive to Dharapani. Trek through pine forests under Lamjung Himal and the sweeping Paungda Danda curved rock face into Upper Manang.</p>
-      <p><strong>Days 5–6 — Upper Trail via Ghyaru to Manang (3,540m) + Acclimatization:</strong> Choose the high trail past medieval stone villages for uninterrupted vistas of Annapurna II and IV. Spend a full acclimatization day attending the Himalayan Rescue Association altitude lecture and hiking near Gangapurna Lake.</p>
-      <p><strong>Days 7–9 — Yak Kharka, Thorong Phedi &amp; Thorong La Pass (5,416m):</strong> Ascend into high alpine yak pastures, sleep at Phedi or High Camp (4,850m) with pre-pass vital checks, and make a pre-dawn summit push across Thorong La before descending sharply to Muktinath (3,800m) where oxygen density immediately recovers.</p>
-      <p><strong>Days 10–16 — Tatopani Hot Springs, Poon Hill, Pokhara &amp; Kathmandu:</strong> Explore Muktinath’s 108 spouts, unwind in natural sulfur hot springs at Tatopani, climb through rhododendron ridges to Poon Hill (3,210m), rest beside Phewa Lake in Pokhara, and fly back to Kathmandu for your final debrief and cultural visits.</p>
+      <h2>Complete 16-Day Annapurna Circuit Itinerary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Day</th><th>Route &amp; Overnight Elevation</th><th>Distance / Hours</th><th>Key Highlight &amp; Clinical Note</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Day 1</td><td>Kathmandu Arrival (1,400m)</td><td>Orientation</td><td>Hotel transfer, medical gear review, travel medicine consultation &amp; baseline fitness check.</td></tr>
+            <tr><td>Day 2</td><td>Drive to Dharapani via Besisahar (1,860m)</td><td>Drive · 1 hr walk</td><td>Scenic Marsyangdi River drive into the lush green foothills of Annapurna.</td></tr>
+            <tr><td>Day 3</td><td>Dharapani → Chame (2,670m)</td><td>15 km · 5–6 hrs</td><td>Pine forest gorge trail with Lamjung Himal and Annapurna II views.</td></tr>
+            <tr><td>Day 4</td><td>Chame → Pisang (3,200m)</td><td>14 km · 5 hrs</td><td>Curved Paungda Danda rock face rising 1,500m above the trail entering Upper Manang.</td></tr>
+            <tr><td>Day 5</td><td>Upper Route via Ghyaru → Manang (3,540m)</td><td>17 km · 6–7 hrs</td><td>High scenic ridge past medieval villages with sweeping Annapurna II, IV &amp; Tilicho views.</td></tr>
+            <tr><td>Day 6</td><td>Manang Acclimatization Day (3,540m)</td><td>3–4 hrs walk</td><td>Gangapurna Lake hike, Himalayan Rescue Association lecture &amp; Lake Louise self-assessment.</td></tr>
+            <tr><td>Day 7</td><td>Manang → Yak Kharka (4,050m)</td><td>10 km · 4–5 hrs</td><td>High alpine scrubland dotted with grazing yaks and Himalayan blue sheep.</td></tr>
+            <tr><td>Day 8</td><td>Yak Kharka → Thorong Phedi / High Camp (4,850m)</td><td>7 km · 4–5 hrs</td><td>Early dinner &amp; rest. Pre-pass vital signs check and cold-injury prevention briefing.</td></tr>
+            <tr><td>Day 9</td><td>Thorong La Pass (5,416m) → Muktinath (3,800m)</td><td>16 km · 8–9 hrs</td><td>Pre-dawn summit push beneath prayer flags; rapid descent to 3,800m restores breathing.</td></tr>
+            <tr><td>Day 10</td><td>Muktinath Pilgrimage → Tatopani (1,200m)</td><td>2 hrs walk + drive</td><td>Visit sacred Muktinath shrine, Kali Gandaki gorge &amp; natural mineral thermal springs.</td></tr>
+            <tr><td>Day 11</td><td>Tatopani → Ghorepani (2,860m)</td><td>16 km · 7 hrs</td><td>Steady climb through dense, world-famous rhododendron forests to Ghorepani ridge.</td></tr>
+            <tr><td>Day 12</td><td>Poon Hill Sunrise (3,210m) → Nayapul / Pokhara</td><td>12 km · 5 hrs</td><td>Dawn panorama of Dhaulagiri &amp; Annapurna ranges, descend &amp; transfer to Pokhara.</td></tr>
+            <tr><td>Day 13</td><td>Pokhara Lakeside Recovery Day (820m)</td><td>Rest</td><td>Morning lakeside yoga, Phewa Lake boating, optional Ayurvedic massage &amp; reflection.</td></tr>
+            <tr><td>Day 14</td><td>Pokhara → Kathmandu (1,400m)</td><td>Flight / Drive</td><td>Return to Kathmandu; relaxed afternoon for Thamel crafts or local temples.</td></tr>
+            <tr><td>Day 15</td><td>Kathmandu Heritage &amp; Medical Debrief</td><td>City tour</td><td>Guided visits to Pashupatinath and Boudhanath Stupa plus final travel-medicine review.</td></tr>
+            <tr><td>Day 16</td><td>International Departure</td><td>Transfer</td><td>Airport drop-off with lasting memories of the full Annapurna massif crossing.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="card">
-      <h2>Frequently Asked Questions</h2>
-      <h3>How hard is crossing Thorong La Pass (5,416m)?</h3>
-      <p>Pass day is a long 8–9 hour pre-dawn effort covering roughly 16 km with cold wind above 5,000m. Our acclimatization day in Manang, hydration plan, supplemental oxygen backup, and slow guide-led pacing prepare steady hikers safely.</p>
-      <h3>What permits are included on the Annapurna Circuit?</h3>
-      <p>We process both your Annapurna Conservation Area Permit (ACAP) and your TIMS card before departure from Kathmandu, along with pure vegetarian or Dal Bhat teahouse meal coordination throughout the loop.</p>
+      <h2>What Is Included &amp; Excluded</h2>
+      <div class="two-col">
+        <div>
+          <h3>Included in $1,005 USD Package</h3>
+          <ul>
+            <li>ACAP (Annapurna Conservation Area Permit) &amp; TIMS card arranged in Kathmandu.</li>
+            <li>Licensed Sherpa trekking guide (1 per 4 trekkers, groups 2–12) and support logistics.</li>
+            <li>Teahouse lodge stays along the circuit plus scheduled trail &amp; Kathmandu hotel nights.</li>
+            <li>Pre-pass SpO2 oximetry checks, Lake Louise symptom logs &amp; high-altitude first-aid kit.</li>
+            <li>Guided Kathmandu heritage visits (Pashupatinath &amp; Boudhanath) and final debrief.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Excluded (Budget Separately)</h3>
+          <ul>
+            <li>International flights, Nepal visa (free for Indian citizens) &amp; mandatory evacuation insurance.</li>
+            <li>Personal -15°C down parka, sleeping bag, trekking boots, hot showers, Wi-Fi &amp; bottled drinks.</li>
+            <li>Optional Pokhara–Kathmandu flight upgrade or extra recovery spa treatments.</li>
+            <li>Appreciation tips for guides and porters.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="card">
-      <h2>Medical Safety, Permits &amp; Best Seasons</h2>
+      <h2>Best Seasons, Packing &amp; Booking</h2>
       <p>
-        We secure your <strong>ACAP (Annapurna Conservation Area Permit)</strong> and <strong>TIMS card</strong>, schedule a pre-pass pulse oximetry and hydration check in Manang, and maintain supplemental oxygen plus emergency descent plans on pass day. Best trekking windows run <strong>March–May</strong> and <strong>September–November</strong>.
+        Best trekking windows are <strong>Spring (March–May)</strong> for blooming rhododendrons and <strong>Autumn (September–November)</strong> for crystal-clear sky views and stable snow conditions over Thorong La Pass. Essential gear includes merino base layers, fleece, down parka, windproof shell, polarized sunglasses, trekking poles, headlamp, and broken-in waterproof boots.
       </p>
       <p>
-        Preparing your kit? Check our <a href="/guides/everest-base-camp-training-gear-checklist" style="color:#fbbf24;">8-week Himalayan fitness and layering checklist</a> and <a href="/guides/himalayan-trekking-teahouses-seasons-manaslu-everest-guide" style="color:#fbbf24;">teahouse living &amp; season comparison guide</a>. After descending to Pokhara, many trekkers add our <a href="/guides/post-trek-ayurveda-sound-healing-recovery" style="color:#fbbf24;">Ayurveda Abhyanga and sound healing recovery</a>.
+        Review our <a href="/guides/everest-base-camp-training-gear-checklist" style="color:#fbbf24;">8-week Himalayan fitness and layering checklist</a>, <a href="/guides/altitude-sickness-spo2-acclimatization-guide" style="color:#fbbf24;">SpO2 acclimatization guide</a>, and <a href="/guides/post-trek-ayurveda-sound-healing-recovery" style="color:#fbbf24;">post-trek Ayurveda &amp; sound healing recovery</a>.
       </p>
       <div class="cta-row">
         <a href="/contact" class="btn btn-primary">Book Annapurna Circuit</a>
@@ -191,11 +259,25 @@
     </section>
 
     <section class="card">
+      <h2>Frequently Asked Questions</h2>
+      <h3>How hard is crossing Thorong La Pass (5,416m)?</h3>
+      <p>Pass day is an 8–9 hour pre-dawn effort covering roughly 16 km with cold winds above 5,000m. Our Manang acclimatization day, pre-pass vital checks, and supplemental oxygen readiness keep steady hikers safe.</p>
+      <h3>What permits are included on the Annapurna Circuit?</h3>
+      <p>We process both your Annapurna Conservation Area Permit (ACAP) and your TIMS card before leaving Kathmandu.</p>
+      <h3>Do I need a mountain flight to start the Annapurna Circuit?</h3>
+      <p>No. You reach Dharapani overland via Besisahar, avoiding weather-related mountain flight cancellations at the start of the trek.</p>
+      <h3>Are pure vegetarian and Jain meals available along the route?</h3>
+      <p>Yes. Teahouses serve fresh Dal Bhat, vegetable soups, and vegetarian meals daily, and no-onion/no-garlic Jain requests can be pre-coordinated at lodges.</p>
+      <h3>What is the best time of year to trek the Annapurna Circuit?</h3>
+      <p>Spring (March–May) and Autumn (September–November) offer the clearest views of Annapurna and Dhaulagiri plus safer snow conditions across Thorong La Pass.</p>
+    </section>
+
+    <section class="card">
       <h2>Explore Related Treks &amp; Field Guides</h2>
       <div class="links-grid">
-        <a href="/everest-base-camp-trek">Everest Base Camp Trek (14–15D)</a>
+        <a href="/everest-base-camp-trek">Everest Base Camp Trek (14D · $1,300)</a>
         <a href="/manaslu-circuit-trek">Manaslu Circuit Trek (15D · $950)</a>
-        <a href="/muktinath-jomsom-yatra">Muktinath &amp; Jomsom Darshan (6D)</a>
+        <a href="/muktinath-jomsom-yatra">Muktinath &amp; Jomsom Darshan (6D · $399)</a>
         <a href="/guides/altitude-sickness-spo2-acclimatization-guide">SpO2 Acclimatization &amp; AMS Guide</a>
         <a href="/guides/himalayan-trekking-teahouses-seasons-manaslu-everest-guide">Teahouses, Seasons &amp; Manaslu vs Everest</a>
         <a href="/guides/post-trek-ayurveda-sound-healing-recovery">Post-Trek Ayurveda &amp; Sound Healing</a>

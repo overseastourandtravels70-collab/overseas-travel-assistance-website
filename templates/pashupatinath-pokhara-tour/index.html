@@ -68,6 +68,30 @@
               "@type": "Answer",
               "text": "Yes. We arrange private AC tourist vehicles for Kathmandu airport transfers as well as cross-border pickups via Sitamarhi–Bhithamore, Raxaul, and Sunauli."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "Do Indian citizens need a passport or visa for Kathmandu and Pokhara?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No visa is required. Indian citizens may enter Nepal with either a valid Indian Passport or an original Election Commission Voter ID card."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are pure vegetarian and Jain meals provided on family tours?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We pre-book pure vegetarian restaurants and can arrange strict no-onion/no-garlic Jain meal plans or traveling Maharaj chefs for larger family groups."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can we extend the 5-day tour to Muktinath Temple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Adding 1–2 extra days from Pokhara lets families visit Jomsom and Muktinath’s 108 sacred Mukti Dhara spouts by scenic mountain flight or private 4WD."
+            }
           }
         ]
       }
@@ -89,20 +113,22 @@
     .crumb { font-size: 0.8rem; color: var(--amber); margin-bottom: 10px; }
     .crumb a { color: var(--muted); text-decoration: none; }
     h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; margin-bottom: 14px; }
-    .lead { color: var(--muted); font-size: 1.02rem; max-width: 760px; margin-bottom: 22px; }
+    .lead { color: var(--muted); font-size: 1.02rem; max-width: 780px; margin-bottom: 22px; }
     .hero-img { width: 100%; height: auto; max-height: 460px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 26px; display: block; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 28px; }
     .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
     .stat-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; font-weight: 700; }
     .stat-val { font-size: 1.15rem; font-weight: 800; color: var(--amber); margin-top: 4px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 22px; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .table-wrap { overflow-x: auto; }
     h2 { font-size: 1.3rem; color: #fff; margin-bottom: 12px; }
     h3 { font-size: 1.02rem; color: var(--amber); margin: 14px 0 6px; }
     p, li { color: var(--muted); font-size: 0.96rem; margin-bottom: 10px; }
     ul { padding-left: 20px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--muted); }
-    th { color: #fff; background: rgba(255,255,255,0.04); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.89rem; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); color: var(--muted); vertical-align: top; }
+    th { color: #fff; background: rgba(255,255,255,0.04); white-space: nowrap; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
     .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.86rem; }
     .btn-primary { background: var(--rose); color: #fff; }
@@ -154,41 +180,66 @@
 
     <section class="card">
       <h2>Choose Your Comfort-First Nepal Itinerary</h2>
-      <table>
-        <thead>
-          <tr><th>Package</th><th>Duration</th><th>Key Highlights</th><th>Offer Tariff</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Kathmandu &amp; Pokhara Scenic Family Holiday</td><td>5D / 4N</td><td>Pashupatinath, Jal Narayan, Swayambhunath, Sarangkot sunrise &amp; Phewa Lake</td><td>$315 USD</td></tr>
-          <tr><td>Pashupatinath &amp; Everest Panorama Luxury View</td><td>7D / 6N</td><td>Special evening Maha Aarti, scenic Everest mountain flight &amp; deluxe heritage stays</td><td>$560 USD</td></tr>
-          <tr><td>Add-On: Muktinath Sacred Darshan</td><td>+1–2 Days</td><td>Extend from Pokhara to Jomsom &amp; 108 Mukti Dhara spouts</td><td>Custom Quote</td></tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Package</th><th>Duration</th><th>Key Highlights</th><th>Offer Tariff</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Kathmandu &amp; Pokhara Scenic Family Holiday</td><td>5D / 4N</td><td>Pashupatinath, Jal Narayan, Swayambhunath, Sarangkot sunrise &amp; Phewa Lake</td><td>$315 USD</td></tr>
+            <tr><td>Pashupatinath &amp; Everest Panorama Luxury View</td><td>7D / 6N</td><td>Special evening Maha Aarti, scenic Everest mountain flight &amp; deluxe heritage stays</td><td>$560 USD</td></tr>
+            <tr><td>Add-On: Muktinath Sacred Darshan</td><td>+1–2 Days</td><td>Extend from Pokhara to Jomsom &amp; 108 Mukti Dhara spouts</td><td>Custom Quote</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="card">
-      <h2>Sample 5-Day Kathmandu &amp; Pokhara Family Itinerary</h2>
-      <p><strong>Day 1 — Arrival &amp; Pashupatinath Maha Aarti:</strong> Private airport or border transfer from Sitamarhi–Bhithamore, Raxaul, or Sunauli. Check in to your Kathmandu hotel and attend the sacred evening Maha Aarti on the banks of the Bagmati River.</p>
-      <p><strong>Day 2 — Kathmandu Heritage Circuit:</strong> Morning darshan at Pashupatinath Temple, Guhyeshwari Shaktipeeth, Jal Narayan (Budhanilkantha sleeping Vishnu), and panoramic Swayambhunath Stupa with pure vegetarian dining.</p>
-      <p><strong>Day 3 — Scenic Drive or Flight to Pokhara:</strong> Arrive by Pokhara’s tranquil Phewa Lake (820m), enjoy a gentle boat ride to Tal Barahi Island Temple, and stroll the lakeside promenade.</p>
-      <p><strong>Day 4 — Sarangkot Sunrise &amp; Pokhara Sightseeing:</strong> Witness golden dawn light over Annapurna and Machhapuchhre (Fishtail), then explore Bindhyabasini Temple, Devi’s Fall, Gupteshwor Mahadev Cave, and the World Peace Pagoda.</p>
-      <p><strong>Day 5 — Return &amp; Departure (or Extend to Everest Panorama / Muktinath):</strong> Easy breakfast and private drop to Pokhara/Kathmandu airport or cross-border pickup hub.</p>
-      <h3>Can we see Mount Everest without trekking?</h3>
-      <p>Yes. Upgrading to our <strong>7-Day Pashupatinath &amp; Everest Panorama Luxury View ($560 USD)</strong> adds scenic mountain flight views of Mount Everest, Lhotse, and Ama Dablam plus deluxe heritage accommodations.</p>
-      <h3>Are Indian Rupees and UPI accepted during the tour?</h3>
-      <p>Our Nepal desk accepts INR (in ₹100/₹200/₹500 notes per current cross-border limits), UPI, VISA, MasterCard, and bank transfers for complete convenience.</p>
+      <h2>Day-by-Day 5-Day Kathmandu &amp; Pokhara Itinerary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Day</th><th>Destination &amp; Elevation</th><th>Darshan, Sightseeing &amp; Comfort Details</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Day 1</td><td>Arrival Kathmandu (1,400m)</td><td>Private airport or border pickup (Sitamarhi–Bhithamore, Raxaul, or Sunauli), hotel check-in &amp; evening Maha Aarti at holy Pashupatinath Temple on the Bagmati River.</td></tr>
+            <tr><td>Day 2</td><td>Kathmandu Heritage Circuit</td><td>Guided visits to Pashupatinath Temple, Guhyeshwari Shaktipeeth, Jal Narayan (Budhanilkantha sleeping Vishnu) &amp; Swayambhunath Stupa with pure vegetarian dining.</td></tr>
+            <tr><td>Day 3</td><td>Kathmandu → Pokhara (820m)</td><td>Scenic private AC drive (or optional flight) to Pokhara Lakeside; gentle boat ride on Phewa Lake to Tal Barahi Island Temple.</td></tr>
+            <tr><td>Day 4</td><td>Sarangkot Sunrise &amp; Pokhara</td><td>Golden dawn over Annapurna &amp; Machhapuchhre (Fishtail), then Bindhyabasini Temple, Devi’s Fall, Gupteshwor Mahadev Cave &amp; World Peace Pagoda.</td></tr>
+            <tr><td>Day 5</td><td>Return &amp; Departure</td><td>Relaxed breakfast &amp; private transfer to airport or border hub (optional upgrade to 7D Everest Panorama or Muktinath extension).</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="card">
-      <h2>What Families Love About Traveling With Us</h2>
-      <ul>
-        <li><strong>24/7 Hindi &amp; English Tour Manager:</strong> Door-to-door support from Sitamarhi–Bhithamore, Raxaul, Sunauli, or Kathmandu Tribhuvan Airport.</li>
-        <li><strong>Pure Veg &amp; Strict Jain Dining:</strong> Verified sattvic restaurants and optional traveling Maharaj service for larger family groups.</li>
-        <li><strong>Relaxed Senior-Friendly Pacing:</strong> Low-elevation valley stays (820m–1,400m), clean private vehicles, and flexible temple-darshan timing.</li>
-        <li><strong>Wellness Upgrade Available:</strong> Add a soothing <a href="/guides/post-trek-ayurveda-sound-healing-recovery" style="color:#fbbf24;">Tibetan singing bowl sound bath &amp; Ayurveda spa afternoon</a> in Pokhara or Kathmandu.</li>
-      </ul>
-      <p style="margin-top:10px;">
-        Traveling from India? Double-check ID rules, UPI acceptance, and border tips in our <a href="/guides/indian-tourists-nepal-entry-documents" style="color:#fbbf24;">Nepal Entry Rules guide for Indian citizens</a>.
+      <h2>What Is Included &amp; Excluded</h2>
+      <div class="two-col">
+        <div>
+          <h3>Included in Family Packages</h3>
+          <ul>
+            <li>Comfortable hotel stays in Kathmandu and Pokhara (heritage upgrades on 7D plan).</li>
+            <li>Deluxe private AC tourist vehicle for all airport, temple &amp; sightseeing transfers.</li>
+            <li>Guided Kathmandu spiritual circuit &amp; Phewa Lake boat ride to Tal Barahi.</li>
+            <li>24/7 dedicated Hindi &amp; English-speaking tour manager assistance.</li>
+            <li>Pure vegetarian and strict Jain meal coordination at verified kitchens.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Excluded (Optional Add-Ons)</h3>
+          <ul>
+            <li>International airfare/train fare &amp; personal monument entry fees where applicable.</li>
+            <li>Domestic mountain flights if upgrading from private AC drive.</li>
+            <li>Temple priest dakshina, Ayurvedic spa sessions &amp; staff appreciation tips.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Border Pickup, Indian Currency &amp; Senior Comfort</h2>
+      <p>
+        Low valley elevations (820m–1,400m) keep this itinerary gentle for seniors, children, and multi-generation families. Indian citizens need zero visa—bring a valid Passport or original Voter ID, plus clean ₹100/₹200 notes or UPI. Read our <a href="/guides/indian-tourists-nepal-entry-documents" style="color:#fbbf24;">Nepal Entry Rules guide for Indian citizens</a> and explore our <a href="/guides/post-trek-ayurveda-sound-healing-recovery" style="color:#fbbf24;">Ayurveda spa &amp; sound bath recovery extension</a>.
       </p>
       <div class="cta-row">
         <a href="/contact" class="btn btn-primary">Plan Family Nepal Holiday</a>
@@ -198,12 +249,26 @@
     </section>
 
     <section class="card">
+      <h2>Frequently Asked Questions</h2>
+      <h3>Can we see Mount Everest without trekking?</h3>
+      <p>Yes. Our <strong>7-Day Pashupatinath &amp; Everest Panorama Luxury View ($560 USD)</strong> includes scenic mountain flight views of Mount Everest, Lhotse, and Ama Dablam paired with deluxe heritage stays.</p>
+      <h3>Are private AC vehicles included from Indian borders?</h3>
+      <p>Yes. We arrange private AC tourist vehicles for Kathmandu airport transfers as well as cross-border pickups via Sitamarhi–Bhithamore, Raxaul, and Sunauli.</p>
+      <h3>Can we extend this tour to Muktinath Temple?</h3>
+      <p>Yes. Adding 1–2 extra days from Pokhara lets families visit Jomsom and Muktinath’s 108 holy water spouts by scenic flight or 4WD.</p>
+      <h3>Are Indian Rupees and UPI accepted during the tour?</h3>
+      <p>Yes. Clean ₹100 and ₹200 notes work across Kathmandu and Pokhara at 1 INR = 1.60 NPR, and authorized cross-border UPI terminals operate in major hotels and shops.</p>
+      <h3>Do Indian citizens need a passport or visa for Kathmandu and Pokhara?</h3>
+      <p>No visa is required. Indian citizens may enter Nepal with either a valid Indian Passport or an original Election Commission Voter ID card.</p>
+    </section>
+
+    <section class="card">
       <h2>Related Packages &amp; Guides</h2>
       <div class="links-grid">
         <a href="/muktinath-jomsom-yatra">Muktinath &amp; Jomsom Yatra (6D · $399)</a>
         <a href="/jain-vegetarian-tours">Pure Veg &amp; Jain Maharaj Tours</a>
         <a href="/kailash-mansarovar-yatra">Kailash Mansarovar Yatra 2027–28</a>
-        <a href="/everest-base-camp-trek">Everest Base Camp Trek (14–15D)</a>
+        <a href="/everest-base-camp-trek">Everest Base Camp Trek (14D · $1,300)</a>
         <a href="/guides/indian-tourists-nepal-entry-documents">Passport, Voter ID &amp; UPI Guide</a>
         <a href="/guides/pure-veg-jain-maharaj-kitchen-himalayas">Pure Veg &amp; Jain Kitchen Protocol</a>
       </div>

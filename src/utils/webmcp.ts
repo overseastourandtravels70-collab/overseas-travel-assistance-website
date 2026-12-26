@@ -7,6 +7,75 @@ interface WebMcpRegistrationOptions {
   onOpenInquiry: (subject?: string) => void;
 }
 
+const RATES_FALLBACK: Record<string, number> = {
+  USD: 1.0,
+  INR: 84.5,
+  NPR: 135.2,
+  EUR: 0.92,
+  GBP: 0.79,
+  AUD: 1.52,
+};
+
+const PACKAGE_PRICES_USD: Record<string, { title: string; priceUSD: number; path: string }> = {
+  'everest-base-camp': { title: 'Everest Base Camp & Kala Patthar Trek (14 Days)', priceUSD: 1300, path: '/everest-base-camp-trek' },
+  'annapurna-circuit': { title: 'Annapurna Circuit & Thorong La Pass Trek (16 Days)', priceUSD: 1005, path: '/annapurna-circuit-trek' },
+  'manaslu-circuit': { title: 'Manaslu Circuit Remote Expedition (15 Days)', priceUSD: 950, path: '/manaslu-circuit-trek' },
+  'mardi-himal': { title: 'Mardi Himal Ridge Trek (7 Days)', priceUSD: 550, path: '/' },
+  'annapurna-base-camp-short': { title: 'Annapurna Base Camp Short Trek (8 Days)', priceUSD: 450, path: '/' },
+  'muktinath-jomsom': { title: 'Muktinath & Jomsom Sacred Darshan (6 Days)', priceUSD: 399, path: '/muktinath-jomsom-yatra' },
+  'kathmandu-pokhara': { title: 'Kathmandu Valley & Pokhara Family Holiday (5 Days)', priceUSD: 315, path: '/pashupatinath-pokhara-tour' },
+  'pashupatinath-everest': { title: 'Pashupatinath & Everest Panorama Luxury View (7 Days)', priceUSD: 560, path: '/pashupatinath-pokhara-tour' },
+  'kailash-overland': { title: 'Kailash Mansarovar Yatra 14-Day Overland via Kyirong', priceUSD: 2450, path: '/kailash-mansarovar-yatra' },
+  'kailash-helicopter': { title: 'Kailash Mansarovar Yatra 11-Day VIP Helicopter via Simikot', priceUSD: 3450, path: '/kailash-mansarovar-yatra' },
+  'kailash-lapcha': { title: 'Kailash Darshan 8-Day Lapcha Syar Pass (No Chinese Visa)', priceUSD: 1850, path: '/kailash-mansarovar-yatra' },
+  'kailash-lhasa': { title: 'Kailash Mansarovar 17-Day Lhasa Heritage & Kora', priceUSD: 3850, path: '/kailash-mansarovar-yatra' },
+};
+
+const FIELD_GUIDES = [
+  {
+    title: 'Trekking in the Himalayas: Teahouses, Seasons & Manaslu vs Everest',
+    category: 'Trekking Guides',
+    path: '/guides/himalayan-trekking-teahouses-seasons-manaslu-everest-guide',
+    summary: 'Teahouse expectations, Spring vs Autumn windows, and Manaslu Circuit vs Everest Base Camp comparison.',
+  },
+  {
+    title: 'Altitude Sickness Prevention & SpO2 Acclimatization Science',
+    category: 'Altitude Medicine',
+    path: '/guides/altitude-sickness-spo2-acclimatization-guide',
+    summary: 'Twice-daily pulse oximetry thresholds, Lake Louise scoring, acclimatization pacing, and helicopter medevac criteria.',
+  },
+  {
+    title: 'Kailash Mansarovar Yatra 2027-28 Route Comparison',
+    category: 'Kailash & Pilgrimage',
+    path: '/guides/kailash-mansarovar-routes-2026-comparison',
+    summary: 'Side-by-side comparison of Kyirong Overland, Simikot Helicopter, Lapcha Syar Pass, and Lhasa Heritage routes.',
+  },
+  {
+    title: 'Pure Vegetarian & Jain Food in the Himalayas: Maharaj Kitchen Protocol',
+    category: 'Nepal Travel Tips',
+    path: '/guides/pure-veg-jain-maharaj-kitchen-himalayas',
+    summary: 'Separate cookware SOP, zero onion/garlic/root vegetable guarantees, Chauvihar timing, and high-altitude menus.',
+  },
+  {
+    title: 'Nepal Entry Rules for Indian Citizens: Passport, Voter ID & Currency',
+    category: 'Nepal Travel Tips',
+    path: '/guides/indian-tourists-nepal-entry-documents',
+    summary: 'Passport and Voter ID rules, INR 100/200 note acceptance, UPI payments, and Sitamarhi/Raxaul/Sunauli border pickups.',
+  },
+  {
+    title: 'Everest Base Camp & Annapurna 8-Week Fitness & Layering Checklist',
+    category: 'Trekking Guides',
+    path: '/guides/everest-base-camp-training-gear-checklist',
+    summary: 'Cardio and stair-climb preparation plan plus layering, boot, and sleeping bag checklist for 5,000m+ passes.',
+  },
+  {
+    title: 'Post-Trek Himalayan Recovery: Ayurveda Abhyanga & Sound Healing',
+    category: 'Trekking Guides',
+    path: '/guides/post-trek-ayurveda-sound-healing-recovery',
+    summary: 'Guided post-expedition recovery in Pokhara and Kathmandu combining Abhyanga massage and Himalayan singing bowls.',
+  },
+];
+
 const toToolResult = (payload: unknown) => ({
   content: [
     {
@@ -26,6 +95,7 @@ const buildWebMcpTools = (options: WebMcpRegistrationOptions): WebMcpToolDefinit
       'Retrieve Himalayan trekking expeditions (Everest Base Camp, Annapurna Circuit, Manaslu), Kailash Mansarovar Yatra 2027-28 routes, and Pure Veg/Jain Indian tourist packages with USD pricing.',
     annotations: {
       readOnlyHint: true,
+      consequentialHint: false,
       idempotentHint: true,
       destructiveHint: false,
       openWorldHint: false,
@@ -57,12 +127,165 @@ const buildWebMcpTools = (options: WebMcpRegistrationOptions): WebMcpToolDefinit
     },
   },
   {
+    name: 'estimate_trip_cost',
+    title: 'Estimate Package Tariff by Group Size & Currency',
+    description:
+      'Calculate an instant estimated total tariff in USD, INR, NPR, EUR, GBP, or AUD for any Himalayan trek, Kailash Yatra route, or Indian pilgrimage package.',
+    annotations: {
+      readOnlyHint: true,
+      consequentialHint: false,
+      idempotentHint: true,
+      destructiveHint: false,
+      openWorldHint: false,
+    },
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['packageId'],
+      properties: {
+        packageId: {
+          type: 'string',
+          enum: Object.keys(PACKAGE_PRICES_USD),
+          description: 'Package identifier to price',
+        },
+        travelers: {
+          type: 'integer',
+          minimum: 1,
+          maximum: 50,
+          description: 'Number of travelers (defaults to 1)',
+        },
+        currency: {
+          type: 'string',
+          enum: ['USD', 'INR', 'NPR', 'EUR', 'GBP', 'AUD'],
+          description: 'Quote currency (defaults to USD)',
+        },
+      },
+    },
+    execute: (input) => {
+      const pkgId = String(input?.packageId || 'everest-base-camp');
+      const pkg = PACKAGE_PRICES_USD[pkgId];
+      if (!pkg) {
+        return toToolResult({ error: 'Unknown packageId', availableIds: Object.keys(PACKAGE_PRICES_USD) });
+      }
+      const count = Math.max(1, Math.min(50, Math.round(Number(input?.travelers) || 1)));
+      const curr = String(input?.currency || 'USD').toUpperCase();
+      const rate = RATES_FALLBACK[curr] ?? 1.0;
+      const perPerson = Math.round(pkg.priceUSD * rate * 100) / 100;
+      return toToolResult({
+        packageId: pkgId,
+        title: pkg.title,
+        travelers: count,
+        currency: RATES_FALLBACK[curr] ? curr : 'USD',
+        perPersonAmount: perPerson,
+        estimatedTotal: Math.round(perPerson * count * 100) / 100,
+        basePriceUSD: pkg.priceUSD,
+        pageUrl: `https://overseastravelsassistance.com${pkg.path}`,
+      });
+    },
+  },
+  {
+    name: 'search_field_guides',
+    title: 'Search Himalayan Field Guides',
+    description:
+      'Search physician-reviewed Nepal trekking, altitude sickness (SpO2), Kailash route comparison, Jain kitchen protocol, and Indian entry requirement guides.',
+    annotations: {
+      readOnlyHint: true,
+      consequentialHint: false,
+      idempotentHint: true,
+      destructiveHint: false,
+      openWorldHint: false,
+    },
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        query: {
+          type: 'string',
+          description: 'Optional keyword filter such as altitude, jain, kailash, voter id, gear, or manaslu',
+        },
+      },
+    },
+    execute: (input) => {
+      const q = String(input?.query || '').toLowerCase().trim();
+      const matches = FIELD_GUIDES.filter((g) => {
+        if (!q) return true;
+        return (
+          g.title.toLowerCase().includes(q) ||
+          g.category.toLowerCase().includes(q) ||
+          g.summary.toLowerCase().includes(q)
+        );
+      }).map((g) => ({
+        title: g.title,
+        category: g.category,
+        summary: g.summary,
+        url: `https://overseastravelsassistance.com${g.path}`,
+      }));
+      return toToolResult({ query: q || 'all', count: matches.length, guides: matches });
+    },
+  },
+  {
+    name: 'get_nepal_entry_requirements',
+    title: 'Get Nepal & Tibet Entry Rules',
+    description:
+      'Retrieve entry document rules, visa status, currency/UPI tips, and trekking permit requirements for Nepal and Kailash Mansarovar (Tibet).',
+    annotations: {
+      readOnlyHint: true,
+      consequentialHint: false,
+      idempotentHint: true,
+      destructiveHint: false,
+      openWorldHint: false,
+    },
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        destination: {
+          type: 'string',
+          enum: ['nepal-general', 'everest', 'annapurna', 'manaslu', 'kailash-tibet', 'lapcha-nepal'],
+          description: 'Target destination or route',
+        },
+      },
+    },
+    execute: (input) => {
+      const dest = String(input?.destination || 'nepal-general');
+      const info: Record<string, Record<string, unknown>> = {
+        'nepal-general': {
+          indianCitizens: 'Zero visa required. Enter with valid Indian Passport or original Election Commission Voter ID card.',
+          otherNationalities: 'Visa on arrival available at Tribhuvan International Airport (KTM) and major land borders.',
+          currency: 'Clean INR 100 & 200 notes accepted at 1 INR = 1.60 NPR; cross-border UPI supported at major hotels.',
+        },
+        everest: {
+          permits: ['Khumbu Pasang Lhamu Rural Municipality Permit', 'Sagarmatha National Park Entry Permit'],
+          medicalNote: 'Acclimatization days built in at Namche (3,440m) and Dingboche (4,410m) with twice-daily SpO2 checks.',
+        },
+        annapurna: {
+          permits: ['Annapurna Conservation Area Permit (ACAP)', 'TIMS Card'],
+          access: 'Overland trailhead access via Besisahar to Dharapani (no mountain flight required).',
+        },
+        manaslu: {
+          permits: ['Restricted Area Permit (RAP)', 'Manaslu Conservation Area Permit (MCAP)', 'ACAP exit permit'],
+          groupRule: 'Minimum 2 trekkers and a licensed Nepali guide required by Nepal regulations.',
+        },
+        'kailash-tibet': {
+          documents: 'Passport with 6+ months validity required for all nationalities including Indian citizens.',
+          permits: 'Tibet Travel Permit and Chinese Group Visa processed by Overseas Travel Assistance Nepal.',
+        },
+        'lapcha-nepal': {
+          documents: 'Stays entirely inside Nepal — zero Chinese visa required. Indian Passport or Voter ID accepted.',
+          highlight: 'Remote Humla route offering sacred Mount Kailash and Lake Mansarovar views from Lapcha Syar Pass.',
+        },
+      };
+      return toToolResult({ destination: dest, details: info[dest] ?? info['nepal-general'] });
+    },
+  },
+  {
     name: 'get_exchange_rates',
     title: 'Get Multi-Currency Exchange Rates',
     description:
       'Fetch reference exchange rates for USD, INR, NPR, EUR, GBP, and AUD used for expedition tariff quotes.',
     annotations: {
       readOnlyHint: true,
+      consequentialHint: false,
       idempotentHint: true,
       destructiveHint: false,
       openWorldHint: false,
@@ -84,6 +307,7 @@ const buildWebMcpTools = (options: WebMcpRegistrationOptions): WebMcpToolDefinit
       'Retrieve verified 24/7 India (Sitamarhi) and Nepal (Kathmandu) WhatsApp hotlines, official email, address, and Govt. of India registration details.',
     annotations: {
       readOnlyHint: true,
+      consequentialHint: false,
       idempotentHint: true,
       destructiveHint: false,
       openWorldHint: false,
@@ -117,6 +341,7 @@ const buildWebMcpTools = (options: WebMcpRegistrationOptions): WebMcpToolDefinit
       'Switch displayed expedition tariff currency on the page across USD, INR, NPR, EUR, GBP, and AUD.',
     annotations: {
       readOnlyHint: false,
+      consequentialHint: false,
       idempotentHint: true,
       destructiveHint: false,
       openWorldHint: false,
@@ -151,6 +376,7 @@ const buildWebMcpTools = (options: WebMcpRegistrationOptions): WebMcpToolDefinit
       'Filter the Himalayan trek catalog by region, difficulty level, and duration and scroll to the catalog.',
     annotations: {
       readOnlyHint: true,
+      consequentialHint: false,
       idempotentHint: true,
       destructiveHint: false,
       openWorldHint: false,
@@ -192,6 +418,7 @@ const buildWebMcpTools = (options: WebMcpRegistrationOptions): WebMcpToolDefinit
       'Navigate the browser directly to a dedicated Himalayan trek, Kailash Yatra, Muktinath, Jain tours, or field guide page.',
     annotations: {
       readOnlyHint: true,
+      consequentialHint: false,
       idempotentHint: true,
       destructiveHint: false,
       openWorldHint: false,
@@ -243,6 +470,7 @@ const buildWebMcpTools = (options: WebMcpRegistrationOptions): WebMcpToolDefinit
       'Scroll smoothly to a key page section or open the inquiry modal for a specific expedition.',
     annotations: {
       readOnlyHint: true,
+      consequentialHint: false,
       idempotentHint: true,
       destructiveHint: false,
       openWorldHint: false,
@@ -289,6 +517,7 @@ const buildWebMcpTools = (options: WebMcpRegistrationOptions): WebMcpToolDefinit
       'Submit a custom expedition, Kailash Mansarovar Yatra 2027-28, or Indian Darshan package inquiry to Overseas Travel Assistance Nepal.',
     annotations: {
       readOnlyHint: false,
+      consequentialHint: true,
       idempotentHint: false,
       destructiveHint: false,
       openWorldHint: true,
@@ -321,16 +550,37 @@ function applyToolsToContext(
   tools: WebMcpToolDefinition[]
 ) {
   if (typeof mc.registerTool === 'function') {
-    for (const tool of tools) {
+    const existingNames = new Set<string>();
+    if (typeof mc.getTools === 'function') {
       try {
-        mc.unregisterTool?.(tool.name);
+        for (const t of mc.getTools() || []) {
+          if (t && typeof t.name === 'string') existingNames.add(t.name);
+        }
       } catch {
-        // Ignore if not previously registered
+        // Ignore if getTools throws
+      }
+    }
+    for (const tool of tools) {
+      if (existingNames.has(tool.name) && typeof mc.unregisterTool === 'function') {
+        try {
+          mc.unregisterTool(tool.name);
+        } catch {
+          // Ignore if unregister fails
+        }
       }
       try {
         mc.registerTool(tool);
       } catch {
-        // Ignore duplicate tool errors if unregisterTool is unavailable
+        try {
+          mc.registerTool({
+            name: tool.name,
+            description: tool.description,
+            inputSchema: tool.inputSchema,
+            execute: tool.execute,
+          });
+        } catch {
+          // Ignore duplicate tool errors in locked contexts
+        }
       }
     }
     return;
@@ -348,49 +598,80 @@ export function registerWebMcpTools(options: WebMcpRegistrationOptions): () => v
   const tools = buildWebMcpTools(options);
 
   try {
-    if (!navigator.modelContext) {
+    const existingDoc = typeof document !== 'undefined' ? document.modelContext : undefined;
+    const existingNav = navigator.modelContext;
+    if (!existingDoc && !existingNav) {
       const registered = new Map<string, WebMcpToolDefinition>();
+      const listeners = new Set<(evt: Event) => void>();
+      const notify = () => {
+        const evt = new Event('toolchange');
+        listeners.forEach((fn) => {
+          try {
+            fn(evt);
+          } catch {
+            // ignore
+          }
+        });
+      };
+      const shared = {
+        provideContext: (ctx: { tools: WebMcpToolDefinition[] }) => {
+          registered.clear();
+          for (const tool of ctx.tools) registered.set(tool.name, tool);
+          notify();
+        },
+        registerTool: (tool: WebMcpToolDefinition, opts?: { signal?: AbortSignal }) => {
+          registered.set(tool.name, tool);
+          opts?.signal?.addEventListener(
+            'abort',
+            () => {
+              registered.delete(tool.name);
+              notify();
+            },
+            { once: true }
+          );
+          notify();
+        },
+        unregisterTool: (name: string) => {
+          if (registered.delete(name)) notify();
+        },
+        clearContext: () => {
+          registered.clear();
+          notify();
+        },
+        getTools: () => Array.from(registered.values()),
+        addEventListener: (type: string, listener: (evt: Event) => void) => {
+          if (type === 'toolchange') listeners.add(listener);
+        },
+        removeEventListener: (type: string, listener: (evt: Event) => void) => {
+          if (type === 'toolchange') listeners.delete(listener);
+        },
+      };
+      if (typeof document !== 'undefined') {
+        Object.defineProperty(document, 'modelContext', {
+          configurable: true,
+          enumerable: true,
+          writable: true,
+          value: shared,
+        });
+      }
       Object.defineProperty(navigator, 'modelContext', {
         configurable: true,
         enumerable: true,
         writable: true,
-        value: {
-          provideContext: (ctx: { tools: WebMcpToolDefinition[] }) => {
-            registered.clear();
-            for (const tool of ctx.tools) {
-              registered.set(tool.name, tool);
-            }
-          },
-          registerTool: (tool: WebMcpToolDefinition) => {
-            registered.set(tool.name, tool);
-          },
-          unregisterTool: (name: string) => {
-            registered.delete(name);
-          },
-          clearContext: () => {
-            registered.clear();
-          },
-          getTools: () => Array.from(registered.values()),
-        },
+        value: shared,
       });
     }
 
-    if (navigator.modelContext) {
-      applyToolsToContext(navigator.modelContext, tools);
-    }
-    if (
-      typeof document !== 'undefined' &&
-      document.modelContext &&
-      document.modelContext !== navigator.modelContext
-    ) {
+    if (typeof document !== 'undefined' && document.modelContext) {
       applyToolsToContext(document.modelContext, tools);
+    }
+    if (navigator.modelContext && navigator.modelContext !== document.modelContext) {
+      applyToolsToContext(navigator.modelContext, tools);
     }
     window.dispatchEvent(new CustomEvent('webmcp:ready', { detail: { count: tools.length } }));
   } catch {
     // Gracefully ignore in locked browser contexts
   }
 
-  // Intentionally keep WebMCP tools registered across React lifecycle transitions
-  // so in-browser agents always discover the complete tool catalog.
   return () => {};
 }

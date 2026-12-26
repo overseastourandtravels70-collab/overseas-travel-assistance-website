@@ -4,9 +4,15 @@
   "serverInfo": {
     "name": "overseas-travel-assistance-nepal",
     "title": "Overseas Travel Assistance Nepal",
-    "version": "1.1.0",
-    "description": "Official expedition, Kailash Mansarovar Yatra 2027-28, sacred Indian pilgrimage, and clinical altitude support MCP interface for Overseas Travel Assistance Nepal (Regd. 10ICYPM6628G1Z4).",
+    "version": "1.2.0",
+    "description": "Official expedition, Kailash Mansarovar Yatra 2027-28, sacred Indian pilgrimage, and clinical altitude support MCP & WebMCP interface for Overseas Travel Assistance Nepal (Regd. 10ICYPM6628G1Z4).",
     "websiteUrl": "https://overseastravelsassistance.com"
+  },
+  "webmcp": {
+    "enabled": true,
+    "entryPoints": ["document.modelContext", "navigator.modelContext"],
+    "registryScript": "https://overseastravelsassistance.com/webmcp.js",
+    "declarativeForms": ["submit_inquiry_form", "filter_treks_form"]
   },
   "transport": {
     "type": "streamable-http",
@@ -35,6 +41,7 @@
       "description": "Retrieve Kailash Mansarovar Yatra 2027-28 routes, Special Indian Tourist Packages (Pure Veg & Jain), and Himalayan trekking expeditions with transparent USD tariffs.",
       "annotations": {
         "readOnlyHint": true,
+        "consequentialHint": false,
         "idempotentHint": true,
         "destructiveHint": false,
         "openWorldHint": false
@@ -52,11 +59,105 @@
       }
     },
     {
+      "name": "estimate_trip_cost",
+      "title": "Estimate Package Tariff by Group Size & Currency",
+      "description": "Calculate an instant estimated total tariff in USD, INR, NPR, EUR, GBP, or AUD for any Himalayan trek, Kailash Yatra route, or Indian pilgrimage package.",
+      "annotations": {
+        "readOnlyHint": true,
+        "consequentialHint": false,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["packageId"],
+        "properties": {
+          "packageId": {
+            "type": "string",
+            "enum": [
+              "everest-base-camp",
+              "annapurna-circuit",
+              "manaslu-circuit",
+              "mardi-himal",
+              "annapurna-base-camp-short",
+              "muktinath-jomsom",
+              "kathmandu-pokhara",
+              "pashupatinath-everest",
+              "kailash-overland",
+              "kailash-helicopter",
+              "kailash-lapcha",
+              "kailash-lhasa"
+            ],
+            "description": "Package identifier to price"
+          },
+          "travelers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Number of travelers (defaults to 1)"
+          },
+          "currency": {
+            "type": "string",
+            "enum": ["USD", "INR", "NPR", "EUR", "GBP", "AUD"],
+            "description": "Quote currency (defaults to USD)"
+          }
+        }
+      }
+    },
+    {
+      "name": "search_field_guides",
+      "title": "Search Himalayan Field Guides",
+      "description": "Search physician-reviewed Nepal trekking, altitude sickness (SpO2), Kailash route comparison, Jain kitchen protocol, and Indian entry requirement guides.",
+      "annotations": {
+        "readOnlyHint": true,
+        "consequentialHint": false,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Optional keyword filter such as altitude, jain, kailash, voter id, gear, or manaslu"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_nepal_entry_requirements",
+      "title": "Get Nepal & Tibet Entry Rules",
+      "description": "Retrieve entry document rules, visa status, currency/UPI tips, and trekking permit requirements for Nepal and Kailash Mansarovar (Tibet).",
+      "annotations": {
+        "readOnlyHint": true,
+        "consequentialHint": false,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "destination": {
+            "type": "string",
+            "enum": ["nepal-general", "everest", "annapurna", "manaslu", "kailash-tibet", "lapcha-nepal"],
+            "description": "Target destination or route"
+          }
+        }
+      }
+    },
+    {
       "name": "get_exchange_rates",
       "title": "Get Multi-Currency Exchange Rates",
       "description": "Get supported tariff conversion rates for USD, INR, NPR, EUR, GBP, and AUD.",
       "annotations": {
         "readOnlyHint": true,
+        "consequentialHint": false,
         "idempotentHint": true,
         "destructiveHint": false,
         "openWorldHint": false
@@ -73,6 +174,7 @@
       "description": "Retrieve verified 24/7 India (Sitamarhi) and Nepal (Kathmandu) WhatsApp hotlines, official email, address, and Govt. of India registration details.",
       "annotations": {
         "readOnlyHint": true,
+        "consequentialHint": false,
         "idempotentHint": true,
         "destructiveHint": false,
         "openWorldHint": false
@@ -89,6 +191,7 @@
       "description": "Submit a customized expedition or pilgrimage inquiry directly to the India & Nepal operations desk.",
       "annotations": {
         "readOnlyHint": false,
+        "consequentialHint": true,
         "idempotentHint": false,
         "destructiveHint": false,
         "openWorldHint": true
@@ -122,6 +225,11 @@
       "uri": "https://overseastravelsassistance.com/api/packages",
       "name": "Live Expedition Packages JSON",
       "mimeType": "application/json"
+    },
+    {
+      "uri": "https://overseastravelsassistance.com/webmcp.js",
+      "name": "WebMCP In-Browser Tool Registry (W3C document.modelContext)",
+      "mimeType": "application/javascript"
     }
   ],
   "prompts": []

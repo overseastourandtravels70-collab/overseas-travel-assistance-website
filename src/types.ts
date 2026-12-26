@@ -180,6 +180,7 @@ export interface WebMcpToolDefinition {
   execute?: (input: Record<string, unknown>) => Promise<unknown> | unknown;
   annotations?: {
     readOnlyHint?: boolean;
+    consequentialHint?: boolean;
     idempotentHint?: boolean;
     destructiveHint?: boolean;
     openWorldHint?: boolean;
@@ -187,11 +188,13 @@ export interface WebMcpToolDefinition {
 }
 
 export interface WebMcpModelContext {
-  registerTool?: (tool: WebMcpToolDefinition) => void;
+  registerTool?: (tool: WebMcpToolDefinition, options?: { signal?: AbortSignal }) => void;
   provideContext?: (context: { tools: WebMcpToolDefinition[] }) => void;
   unregisterTool?: (name: string) => void;
   clearContext?: () => void;
   getTools?: () => WebMcpToolDefinition[];
+  addEventListener?: (type: string, listener: (evt: Event) => void) => void;
+  removeEventListener?: (type: string, listener: (evt: Event) => void) => void;
 }
 
 declare global {

@@ -4,9 +4,15 @@
   "serverInfo": {
     "name": "overseas-travel-assistance-nepal",
     "title": "Overseas Travel Assistance Nepal",
-    "version": "1.1.0",
-    "description": "Official expedition, Kailash Mansarovar Yatra 2027-28, sacred Indian pilgrimage, and clinical altitude support MCP interface for Overseas Travel Assistance Nepal.",
+    "version": "1.2.0",
+    "description": "Official expedition, Kailash Mansarovar Yatra 2027-28, sacred Indian pilgrimage, and clinical altitude support MCP & WebMCP interface for Overseas Travel Assistance Nepal.",
     "websiteUrl": "https://overseastravelsassistance.com"
+  },
+  "webmcp": {
+    "enabled": true,
+    "entryPoints": ["document.modelContext", "navigator.modelContext"],
+    "registryScript": "https://overseastravelsassistance.com/webmcp.js",
+    "declarativeForms": ["submit_inquiry_form", "filter_treks_form"]
   },
   "transport": {
     "type": "streamable-http",
@@ -26,7 +32,7 @@
       "name": "list_expedition_packages",
       "title": "List Expedition & Pilgrimage Packages",
       "description": "Retrieve Kailash Mansarovar Yatra 2027-28 routes, Special Indian Tourist Packages, and Himalayan treks with tariffs.",
-      "annotations": { "readOnlyHint": true, "idempotentHint": true, "destructiveHint": false, "openWorldHint": false },
+      "annotations": { "readOnlyHint": true, "consequentialHint": false, "idempotentHint": true, "destructiveHint": false, "openWorldHint": false },
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -36,24 +42,66 @@
       }
     },
     {
+      "name": "estimate_trip_cost",
+      "title": "Estimate Package Tariff by Group Size & Currency",
+      "description": "Calculate an instant estimated total tariff in USD, INR, NPR, EUR, GBP, or AUD.",
+      "annotations": { "readOnlyHint": true, "consequentialHint": false, "idempotentHint": true, "destructiveHint": false, "openWorldHint": false },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["packageId"],
+        "properties": {
+          "packageId": { "type": "string" },
+          "travelers": { "type": "integer", "minimum": 1, "maximum": 50 },
+          "currency": { "type": "string", "enum": ["USD", "INR", "NPR", "EUR", "GBP", "AUD"] }
+        }
+      }
+    },
+    {
+      "name": "search_field_guides",
+      "title": "Search Himalayan Field Guides",
+      "description": "Search Nepal trekking, altitude safety (SpO2), Kailash route comparison, Jain kitchen, and Indian entry guides.",
+      "annotations": { "readOnlyHint": true, "consequentialHint": false, "idempotentHint": true, "destructiveHint": false, "openWorldHint": false },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "get_nepal_entry_requirements",
+      "title": "Get Nepal & Tibet Entry Rules",
+      "description": "Retrieve entry documents, visa rules, currency/UPI tips, and trekking permits for Nepal and Tibet.",
+      "annotations": { "readOnlyHint": true, "consequentialHint": false, "idempotentHint": true, "destructiveHint": false, "openWorldHint": false },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "destination": { "type": "string", "enum": ["nepal-general", "everest", "annapurna", "manaslu", "kailash-tibet", "lapcha-nepal"] }
+        }
+      }
+    },
+    {
       "name": "get_exchange_rates",
       "title": "Get Multi-Currency Exchange Rates",
       "description": "Get live tariff currency conversion rates across USD, INR, NPR, EUR, GBP, and AUD.",
-      "annotations": { "readOnlyHint": true, "idempotentHint": true, "destructiveHint": false, "openWorldHint": false },
+      "annotations": { "readOnlyHint": true, "consequentialHint": false, "idempotentHint": true, "destructiveHint": false, "openWorldHint": false },
       "inputSchema": { "type": "object", "additionalProperties": false, "properties": {} }
     },
     {
       "name": "get_contact_info",
       "title": "Get Operations Desk Contact Info",
       "description": "Retrieve verified 24/7 India and Nepal WhatsApp hotlines, official email, address, and registration details.",
-      "annotations": { "readOnlyHint": true, "idempotentHint": true, "destructiveHint": false, "openWorldHint": false },
+      "annotations": { "readOnlyHint": true, "consequentialHint": false, "idempotentHint": true, "destructiveHint": false, "openWorldHint": false },
       "inputSchema": { "type": "object", "additionalProperties": false, "properties": {} }
     },
     {
       "name": "submit_travel_inquiry",
       "title": "Submit Travel & Expedition Inquiry",
       "description": "Submit a customized Nepal or Tibet travel inquiry to Overseas Travel Assistance Nepal.",
-      "annotations": { "readOnlyHint": false, "idempotentHint": false, "destructiveHint": false, "openWorldHint": true },
+      "annotations": { "readOnlyHint": false, "consequentialHint": true, "idempotentHint": false, "destructiveHint": false, "openWorldHint": true },
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -73,6 +121,11 @@
       "uri": "https://overseastravelsassistance.com/llms.txt",
       "name": "Site Summary (llms.txt)",
       "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://overseastravelsassistance.com/webmcp.js",
+      "name": "WebMCP Tool Registry",
+      "mimeType": "application/javascript"
     }
   ]
 }

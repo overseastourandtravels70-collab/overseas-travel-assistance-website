@@ -174,16 +174,25 @@
       <form
         action="/api/inquiry"
         method="post"
-        toolname="submit_travel_inquiry"
+        toolname="submit_inquiry_form"
         tooldescription="Submit a customized Nepal trekking, Kailash Mansarovar Yatra 2027-28, or Indian Darshan inquiry to Overseas Travel Assistance Nepal"
-        toolautosubmit="false"
         style="display:grid;gap:12px;margin-top:12px;max-width:640px;"
       >
-        <input type="text" name="name" required placeholder="Full Name *" toolparamtitle="Full Name" toolparamdescription="Full name of the lead traveler" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b14;color:#f8fafc;" />
-        <input type="tel" name="phone" required placeholder="WhatsApp / Phone *" toolparamtitle="WhatsApp or Phone" toolparamdescription="WhatsApp or phone number with country code" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b14;color:#f8fafc;" />
-        <input type="email" name="email" placeholder="Email Address (Optional)" toolparamtitle="Email Address" toolparamdescription="Optional email address for receiving itinerary quotes" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b14;color:#f8fafc;" />
-        <input type="text" name="service" placeholder="Package or Trek Name" toolparamtitle="Package or Trek Name" toolparamdescription="Selected expedition or pilgrimage package" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b14;color:#f8fafc;" />
-        <textarea name="notes" rows="3" placeholder="Preferred dates, group size, and Pure Veg / Jain dietary notes" toolparamtitle="Travel Notes and Dietary Preferences" toolparamdescription="Travel dates, group size, and dietary preferences" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b14;color:#f8fafc;"></textarea>
+        <label for="contact-page-name" style="display:grid;gap:4px;font-size:0.82rem;color:#cbd5e1;font-weight:600;">Full Name *
+          <input id="contact-page-name" type="text" name="name" required placeholder="Full Name *" toolparamtitle="Full Name" toolparamdescription="Full name of the lead traveler" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b14;color:#f8fafc;" />
+        </label>
+        <label for="contact-page-phone" style="display:grid;gap:4px;font-size:0.82rem;color:#cbd5e1;font-weight:600;">WhatsApp / Phone *
+          <input id="contact-page-phone" type="tel" name="phone" required placeholder="WhatsApp / Phone *" toolparamtitle="WhatsApp or Phone" toolparamdescription="WhatsApp or phone number with country code" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b14;color:#f8fafc;" />
+        </label>
+        <label for="contact-page-email" style="display:grid;gap:4px;font-size:0.82rem;color:#cbd5e1;font-weight:600;">Email Address (Optional)
+          <input id="contact-page-email" type="email" name="email" placeholder="Email Address (Optional)" toolparamtitle="Email Address" toolparamdescription="Optional email address for receiving itinerary quotes" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b14;color:#f8fafc;" />
+        </label>
+        <label for="contact-page-service" style="display:grid;gap:4px;font-size:0.82rem;color:#cbd5e1;font-weight:600;">Package or Trek Name
+          <input id="contact-page-service" type="text" name="service" placeholder="Package or Trek Name" toolparamtitle="Package or Trek Name" toolparamdescription="Selected expedition or pilgrimage package" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b14;color:#f8fafc;" />
+        </label>
+        <label for="contact-page-notes" style="display:grid;gap:4px;font-size:0.82rem;color:#cbd5e1;font-weight:600;">Preferred Dates, Group Size &amp; Dietary Notes
+          <textarea id="contact-page-notes" name="notes" rows="3" placeholder="Preferred dates, group size, and Pure Veg / Jain dietary notes" toolparamtitle="Travel Notes and Dietary Preferences" toolparamdescription="Travel dates, group size, and dietary preferences" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b14;color:#f8fafc;"></textarea>
+        </label>
         <button type="submit" style="padding:11px 18px;border-radius:8px;border:none;background:#be123c;color:#fff;font-weight:700;cursor:pointer;">Submit Inquiry</button>
       </form>
     </section>

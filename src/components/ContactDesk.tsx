@@ -229,9 +229,8 @@ export const ContactDesk: React.FC<ContactDeskProps> = ({ initialSubject = '' })
             ) : (
               <form
                 onSubmit={handleSubmit}
-                toolname="submit_travel_inquiry"
+                toolname="submit_inquiry_form"
                 tooldescription="Submit a customized Nepal or Tibet expedition inquiry to Overseas Travel Assistance Nepal"
-                toolautosubmit="false"
                 className="space-y-4"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

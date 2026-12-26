@@ -228,20 +228,31 @@ app.use((req, res, next) => {
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('X-XSS-Protection', '1; mode=block');
 
-  const origin = req.headers.origin;
-  const currentOrigin = getRequestOrigin(req);
-  if (
-    origin &&
-    (origin === currentOrigin ||
-      origin === 'https://overseastravelsassistance.com' ||
-      origin === 'https://www.overseastravelsassistance.com' ||
-      origin.endsWith('.run.app') ||
-      origin.includes('localhost') ||
-      origin.includes('127.0.0.1'))
-  ) {
-    res.setHeader('Access-Control-Allow-Origin', origin);
+  const isPublicAgentEndpoint =
+    req.path === '/api/mcp' ||
+    req.path === '/webmcp.js' ||
+    req.path.startsWith('/.well-known/');
+
+  if (isPublicAgentEndpoint) {
+    res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept, Mcp-Session-Id');
+  } else {
+    const origin = req.headers.origin;
+    const currentOrigin = getRequestOrigin(req);
+    if (
+      origin &&
+      (origin === currentOrigin ||
+        origin === 'https://overseastravelsassistance.com' ||
+        origin === 'https://www.overseastravelsassistance.com' ||
+        origin.endsWith('.run.app') ||
+        origin.includes('localhost') ||
+        origin.includes('127.0.0.1'))
+    ) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    }
   }
 
   if (req.method === 'OPTIONS') {
@@ -403,42 +414,70 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
     <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>${baseUrl}/images/himalayan-teahouse-trail.jpg</image:loc>
+      <image:title>Himalayan Trekking Guide: Teahouses, Seasons &amp; Manaslu vs Everest</image:title>
+    </image:image>
   </url>
   <url>
     <loc>${baseUrl}/guides/altitude-sickness-spo2-acclimatization-guide</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>${baseUrl}/images/hero-everest-960.webp</image:loc>
+      <image:title>Altitude Sickness, SpO2 Monitoring &amp; Acclimatization Guide</image:title>
+    </image:image>
   </url>
   <url>
     <loc>${baseUrl}/guides/kailash-mansarovar-routes-2026-comparison</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>${baseUrl}/images/kailash-mansarovar-dawn.jpg</image:loc>
+      <image:title>Kailash Mansarovar Routes Comparison: Overland, Heli &amp; Lhasa</image:title>
+    </image:image>
   </url>
   <url>
     <loc>${baseUrl}/guides/pure-veg-jain-maharaj-kitchen-himalayas</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>${baseUrl}/images/machhapuchhre.jpg</image:loc>
+      <image:title>Pure Vegetarian &amp; Jain Maharaj Kitchen Protocol in the Himalayas</image:title>
+    </image:image>
   </url>
   <url>
     <loc>${baseUrl}/guides/indian-tourists-nepal-entry-documents</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>${baseUrl}/images/machhapuchhre.jpg</image:loc>
+      <image:title>Indian Tourists Nepal Entry Documents, Currency &amp; UPI Guide</image:title>
+    </image:image>
   </url>
   <url>
     <loc>${baseUrl}/guides/everest-base-camp-training-gear-checklist</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>${baseUrl}/assets/aistudio/OIP_edb5d56b.webp</image:loc>
+      <image:title>Everest Base Camp 12-Week Training &amp; Gear Checklist</image:title>
+    </image:image>
   </url>
   <url>
     <loc>${baseUrl}/guides/post-trek-ayurveda-sound-healing-recovery</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>${baseUrl}/images/machhapuchhre.jpg</image:loc>
+      <image:title>Post-Trek Ayurveda &amp; Sound Healing Recovery in Nepal</image:title>
+    </image:image>
   </url>
   <url>
     <loc>${baseUrl}/about</loc>
@@ -980,7 +1019,31 @@ app.post('/api/inquiry', (req: Request, res: Response) => {
 });
 
 // 5. Model Context Protocol (MCP) Streamable HTTP JSON-RPC 2.0 Endpoint
+app.options('/api/mcp', (_req: Request, res: Response) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept, Mcp-Session-Id');
+  return res.status(204).end();
+});
+
+app.get('/api/mcp', (_req: Request, res: Response) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=300');
+  const card = readPublicOrDistText(path.join('.well-known', 'mcp', 'server-card.json'));
+  if (card) {
+    return res.status(200).send(card);
+  }
+  return res.json({
+    protocolVersion: '2025-06-18',
+    serverInfo: { name: 'overseas-travel-assistance-nepal', version: '1.2.0' },
+    transport: { type: 'streamable-http', endpoint: `${CANONICAL_SITE_URL}/api/mcp` },
+  });
+});
+
 app.post('/api/mcp', (req: Request, res: Response) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept, Mcp-Session-Id');
   const { id = null, method, params } = req.body ?? {};
   const baseCatalog = {
     company: 'Overseas Travel Assistance Nepal',
@@ -1047,6 +1110,75 @@ app.post('/api/mcp', (req: Request, res: Response) => {
         id,
         result: { content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }] },
       });
+    }
+    if (toolName === 'estimate_trip_cost') {
+      const priceMap: Record<string, { title: string; priceUSD: number; path: string }> = {
+        'everest-base-camp': { title: 'Everest Base Camp & Kala Patthar Trek (14 Days)', priceUSD: 1300, path: '/everest-base-camp-trek' },
+        'annapurna-circuit': { title: 'Annapurna Circuit & Thorong La Pass Trek (16 Days)', priceUSD: 1005, path: '/annapurna-circuit-trek' },
+        'manaslu-circuit': { title: 'Manaslu Circuit Remote Expedition (15 Days)', priceUSD: 950, path: '/manaslu-circuit-trek' },
+        'mardi-himal': { title: 'Mardi Himal Ridge Trek (7 Days)', priceUSD: 550, path: '/' },
+        'annapurna-base-camp-short': { title: 'Annapurna Base Camp Short Trek (8 Days)', priceUSD: 450, path: '/' },
+        'muktinath-jomsom': { title: 'Muktinath & Jomsom Sacred Darshan (6 Days)', priceUSD: 399, path: '/muktinath-jomsom-yatra' },
+        'kathmandu-pokhara': { title: 'Kathmandu Valley & Pokhara Family Holiday (5 Days)', priceUSD: 315, path: '/pashupatinath-pokhara-tour' },
+        'pashupatinath-everest': { title: 'Pashupatinath & Everest Panorama Luxury View (7 Days)', priceUSD: 560, path: '/pashupatinath-pokhara-tour' },
+        'kailash-overland': { title: 'Kailash Mansarovar Yatra 14-Day Overland via Kyirong', priceUSD: 2450, path: '/kailash-mansarovar-yatra' },
+        'kailash-helicopter': { title: 'Kailash Mansarovar Yatra 11-Day VIP Helicopter via Simikot', priceUSD: 3450, path: '/kailash-mansarovar-yatra' },
+        'kailash-lapcha': { title: 'Kailash Darshan 8-Day Lapcha Syar Pass (No Chinese Visa)', priceUSD: 1850, path: '/kailash-mansarovar-yatra' },
+        'kailash-lhasa': { title: 'Kailash Mansarovar 17-Day Lhasa Heritage & Kora', priceUSD: 3850, path: '/kailash-mansarovar-yatra' },
+      };
+      const rates: Record<string, number> = { USD: 1.0, INR: 84.5, NPR: 135.2, EUR: 0.92, GBP: 0.79, AUD: 1.52 };
+      const pkgId = String(args.packageId || 'everest-base-camp');
+      const pkg = priceMap[pkgId];
+      if (!pkg) {
+        return res.status(400).json({ jsonrpc: '2.0', id, error: { code: -32602, message: `Unknown packageId: ${pkgId}` } });
+      }
+      const travelers = Math.max(1, Math.min(50, Math.round(Number(args.travelers) || 1)));
+      const currency = String(args.currency || 'USD').toUpperCase();
+      const rate = rates[currency] ?? 1.0;
+      const perPersonAmount = Math.round(pkg.priceUSD * rate * 100) / 100;
+      const payload = {
+        packageId: pkgId,
+        title: pkg.title,
+        travelers,
+        currency: rates[currency] ? currency : 'USD',
+        perPersonAmount,
+        estimatedTotal: Math.round(perPersonAmount * travelers * 100) / 100,
+        basePriceUSD: pkg.priceUSD,
+        pageUrl: `${CANONICAL_SITE_URL}${pkg.path}`,
+      };
+      return res.json({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }], structuredContent: payload } });
+    }
+    if (toolName === 'search_field_guides') {
+      const guides = [
+        { title: 'Trekking in the Himalayas: Teahouses, Seasons & Manaslu vs Everest', category: 'Trekking Guides', url: `${CANONICAL_SITE_URL}/guides/himalayan-trekking-teahouses-seasons-manaslu-everest-guide` },
+        { title: 'Altitude Sickness Prevention & SpO2 Acclimatization Science', category: 'Altitude Medicine', url: `${CANONICAL_SITE_URL}/guides/altitude-sickness-spo2-acclimatization-guide` },
+        { title: 'Kailash Mansarovar Yatra 2027-28 Route Comparison', category: 'Kailash & Pilgrimage', url: `${CANONICAL_SITE_URL}/guides/kailash-mansarovar-routes-2026-comparison` },
+        { title: 'Pure Vegetarian & Jain Food in the Himalayas: Maharaj Kitchen Protocol', category: 'Nepal Travel Tips', url: `${CANONICAL_SITE_URL}/guides/pure-veg-jain-maharaj-kitchen-himalayas` },
+        { title: 'Nepal Entry Rules for Indian Citizens: Passport, Voter ID & Currency', category: 'Nepal Travel Tips', url: `${CANONICAL_SITE_URL}/guides/indian-tourists-nepal-entry-documents` },
+        { title: 'Everest Base Camp & Annapurna 8-Week Fitness & Layering Checklist', category: 'Trekking Guides', url: `${CANONICAL_SITE_URL}/guides/everest-base-camp-training-gear-checklist` },
+        { title: 'Post-Trek Himalayan Recovery: Ayurveda Abhyanga & Sound Healing', category: 'Trekking Guides', url: `${CANONICAL_SITE_URL}/guides/post-trek-ayurveda-sound-healing-recovery` },
+      ];
+      const q = String(args.query || '').toLowerCase().trim();
+      const matches = q ? guides.filter((g) => g.title.toLowerCase().includes(q) || g.category.toLowerCase().includes(q) || g.url.toLowerCase().includes(q)) : guides;
+      const payload = { query: q || 'all', count: matches.length, guides: matches };
+      return res.json({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }], structuredContent: payload } });
+    }
+    if (toolName === 'get_nepal_entry_requirements') {
+      const dest = String(args.destination || 'nepal-general');
+      const info: Record<string, Record<string, unknown>> = {
+        'nepal-general': {
+          indianCitizens: 'Zero visa required. Enter with valid Indian Passport or original Election Commission Voter ID card.',
+          otherNationalities: 'Visa on arrival available at Tribhuvan International Airport (KTM) and major land borders.',
+          currency: 'Clean INR 100 & 200 notes accepted at 1 INR = 1.60 NPR; cross-border UPI supported at major hotels.',
+        },
+        everest: { permits: ['Khumbu Pasang Lhamu Rural Municipality Permit', 'Sagarmatha National Park Entry Permit'] },
+        annapurna: { permits: ['Annapurna Conservation Area Permit (ACAP)', 'TIMS Card'] },
+        manaslu: { permits: ['Restricted Area Permit (RAP)', 'MCAP', 'ACAP exit permit'], groupRule: 'Minimum 2 trekkers and a licensed Nepali guide.' },
+        'kailash-tibet': { documents: 'Passport with 6+ months validity required.', permits: 'Tibet Travel Permit and Chinese Group Visa processed by our team.' },
+        'lapcha-nepal': { documents: 'Stays inside Nepal — zero Chinese visa required. Indian Passport or Voter ID accepted.' },
+      };
+      const payload = { destination: dest, details: info[dest] ?? info['nepal-general'] };
+      return res.json({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }], structuredContent: payload } });
     }
     if (toolName === 'get_exchange_rates') {
       return res.json({
@@ -1230,6 +1362,7 @@ Contact: overseastourandtravels70@gmail.com | +91 9157655752
 const AGENT_DISCOVERY_LINKS = [
   '</llms.txt>; rel="alternate"; type="text/markdown"',
   '</.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"',
+  '</webmcp.js>; rel="webmcp"; type="application/javascript"',
 ];
 
 const LCP_PRELOAD_LINK =

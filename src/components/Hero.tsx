@@ -165,9 +165,8 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="mt-12 pt-8 border-t border-white/10">
           <form
             onSubmit={handleSubmit}
-            toolname="filter_trek_catalog"
+            toolname="filter_treks_form"
             tooldescription="Filter Himalayan trekking expeditions by region, difficulty grade, duration window, and tariff currency"
-            toolautosubmit="false"
             className="bg-[#0C1322]/90 border border-white/15 rounded-xl p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end"
           >
             <div>
