@@ -1,6 +1,7 @@
 (function () {
   if (window.__GA_INITIALIZED__) return;
-  var id = 'G-T8BZFFCMHX';
+  var gaId = 'G-T8BZFFCMHX';
+  var gtmId = 'GTM-NQVRBQTN';
   window.dataLayer = window.dataLayer || [];
   function gtag() {
     window.dataLayer.push(arguments);
@@ -8,13 +9,18 @@
   window.gtag = window.gtag || gtag;
   window.__GA_INITIALIZED__ = true;
 
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
-  document.head.appendChild(s);
+  var gtm = document.createElement('script');
+  gtm.async = true;
+  gtm.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId);
+  document.head.appendChild(gtm);
+
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+  document.head.appendChild(ga);
 
   gtag('js', new Date());
-  gtag('config', id, { send_page_view: true, anonymize_ip: true });
+  gtag('config', gaId, { send_page_view: true, anonymize_ip: true });
 
   document.addEventListener(
     'click',

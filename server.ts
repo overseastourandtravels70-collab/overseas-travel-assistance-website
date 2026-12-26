@@ -525,22 +525,32 @@ app.get('/webmcp.js', (_req: Request, res: Response) => {
 });
 
 const DEFAULT_GA_MEASUREMENT_ID = 'G-T8BZFFCMHX';
+const DEFAULT_GTM_CONTAINER_ID = 'GTM-NQVRBQTN';
 
 app.get('/analytics.js', (_req: Request, res: Response) => {
   const gaId = String(process.env.VITE_GA_MEASUREMENT_ID || DEFAULT_GA_MEASUREMENT_ID).trim();
+  const gtmId = String(process.env.VITE_GTM_CONTAINER_ID || DEFAULT_GTM_CONTAINER_ID).trim();
   res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=300');
   if (!/^G-[A-Z0-9]+$/i.test(gaId)) {
     return res.send('/* GA4 inactive: invalid Measurement ID */');
   }
   const safeId = JSON.stringify(gaId);
+  const safeGtm = /^GTM-[A-Z0-9]+$/i.test(gtmId) ? JSON.stringify(gtmId) : 'null';
   return res.send(`(function(){
   if (window.__GA_INITIALIZED__) return;
   var id = ${safeId};
+  var gtmId = ${safeGtm};
   window.dataLayer = window.dataLayer || [];
   function gtag(){ window.dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
   window.__GA_INITIALIZED__ = true;
+  if (gtmId) {
+    var gtm = document.createElement('script');
+    gtm.async = true;
+    gtm.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId);
+    document.head.appendChild(gtm);
+  }
   var s = document.createElement('script');
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
@@ -566,9 +576,12 @@ app.get('/api/seo-profile', (_req: Request, res: Response) => {
     .map((u) => String(u || '').trim())
     .filter((u) => /^https:\/\/[^\s]+$/i.test(u));
   const gaId = String(process.env.VITE_GA_MEASUREMENT_ID || DEFAULT_GA_MEASUREMENT_ID).trim();
+  const gtmId = String(process.env.VITE_GTM_CONTAINER_ID || DEFAULT_GTM_CONTAINER_ID).trim();
   res.json({
     ga4Configured: /^G-[A-Z0-9]+$/i.test(gaId),
     ga4MeasurementId: /^G-[A-Z0-9]+$/i.test(gaId) ? gaId : null,
+    gtmConfigured: /^GTM-[A-Z0-9]+$/i.test(gtmId),
+    gtmContainerId: /^GTM-[A-Z0-9]+$/i.test(gtmId) ? gtmId : null,
     sameAs: ['https://wa.me/9157655752', 'https://wa.me/9779812117278', ...candidates],
   });
 });
