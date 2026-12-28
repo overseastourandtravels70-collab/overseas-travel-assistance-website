@@ -118,20 +118,14 @@ export const IndianPackages: React.FC<IndianPackagesProps> = ({ onOpenInquiry })
                     <div className="flex items-baseline justify-between">
                       <div>
                         <span className="text-[10px] text-slate-600 uppercase tracking-[0.14em] block font-semibold">
-                          Special Tariff
+                          Package Tariff
                         </span>
                         <div className="flex items-baseline gap-2 tabular-nums">
                           <span className="text-2xl font-extrabold text-slate-950 font-display">
                             {tour.priceUSD} USD
                           </span>
-                          <span className="text-xs text-slate-600 line-through">
-                            {tour.originalPriceUSD}
-                          </span>
                         </div>
                       </div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                        Save 10%
-                      </span>
                     </div>
 
                     <div className="flex gap-2">

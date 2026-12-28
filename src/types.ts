@@ -78,7 +78,6 @@ export interface IndianTour {
   title: string;
   subtitle: string;
   duration: string;
-  originalPriceUSD: string;
   priceUSD: string;
   badge: string;
   image: string;

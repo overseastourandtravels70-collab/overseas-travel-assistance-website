@@ -1345,7 +1345,7 @@ Contact: overseastourandtravels70@gmail.com | +91 9157655752
     case '/kailash-mansarovar-yatra':
       return `# Kailash Mansarovar Yatra 2027–28\n\n- **14-Day Overland via Kyirong**: $2,450 USD\n- **11-Day VIP Helicopter via Simikot**: $3,450 USD\n- **8-Day Lapcha Syar Pass (No Chinese Visa)**: $1,850 USD\n- **17-Day Lhasa Heritage & Kora**: $3,850 USD\n- **URL**: https://overseastravelsassistance.com/kailash-mansarovar-yatra\n`;
     case '/muktinath-jomsom-yatra':
-      return `# Muktinath & Jomsom Sacred Darshan (6 Days)\n\n- **Tariff**: $399 USD (was $420)\n- **Highlights**: 108 Mukti Dhara spouts, Tatopani hot springs, Pokhara lakeside, pure veg/Jain meals, and Indian Passport or Voter ID entry.\n- **URL**: https://overseastravelsassistance.com/muktinath-jomsom-yatra\n`;
+      return `# Muktinath & Jomsom Sacred Darshan (6 Days)\n\n- **Tariff**: $399 USD\n- **Highlights**: 108 Mukti Dhara spouts, Tatopani hot springs, Pokhara lakeside, pure veg/Jain meals, and Indian Passport or Voter ID entry.\n- **URL**: https://overseastravelsassistance.com/muktinath-jomsom-yatra\n`;
     case '/jain-vegetarian-tours':
       return `# Pure Vegetarian & Jain Nepal Tours (Maharaj Kitchen)\n\n- **Starting Tariff**: $315 USD\n- **Standards**: Separate cookware, zero onion/garlic/root vegetables, early Chauvihar dinner option, and boiled water across Muktinath, Pokhara, Kathmandu, and Kailash.\n- **URL**: https://overseastravelsassistance.com/jain-vegetarian-tours\n`;
     case '/annapurna-circuit-trek':
@@ -1555,7 +1555,7 @@ export function injectQuery(url) {
         res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
         res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=yes');
         res.setHeader('Link', AGENT_DISCOVERY_LINKS);
-        res.setHeader('X-Robots-Tag', 'noindex, follow');
+        res.setHeader('X-Robots-Tag', getRobotsHeader(req, 'index, follow'));
         return res.status(200).send(html);
       } catch (err) {
         return next(err);
@@ -1634,7 +1634,7 @@ export function injectQuery(url) {
       res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
       res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=yes');
       res.setHeader('Link', AGENT_DISCOVERY_LINKS);
-      res.setHeader('X-Robots-Tag', 'noindex, follow');
+      res.setHeader('X-Robots-Tag', getRobotsHeader(req, 'index, follow'));
       return res.status(200).send(html);
     });
     app.get(['/standalone.html', '/code.html'], (req: Request, res: Response) => {

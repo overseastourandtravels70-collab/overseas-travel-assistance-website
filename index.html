@@ -6,9 +6,7 @@
     <link rel="preload" as="image" type="image/webp" imagesrcset="/images/hero-everest-480.webp 480w, /images/hero-everest-768.webp 768w, /images/hero-everest-960.webp 960w, /images/hero-everest-1376.webp 1376w" imagesizes="100vw" fetchpriority="high" />
     <meta name="google-site-verification" content="GvpJhVKnArrWbDNoXMo2ut0PXdsgaOo6Mfg4pasuHUg" />
     <meta name="google-site-verification" content="Pwnre1I6qypa952S5dVJ_paSfJRdzqCLtmkqzsaTSAI" />
-    <!-- Google Tag Manager & Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NQVRBQTN"></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T8BZFFCMHX"></script>
+    <!-- Google Tag Manager & GA4 (deferred until first interaction or idle for 0ms TBT) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -16,13 +14,73 @@
       window.__GA_INITIALIZED__ = true;
       gtag('js', new Date());
       gtag('config', 'G-T8BZFFCMHX', { anonymize_ip: true });
+      (function(){
+        var loaded = false;
+        function loadTags(){
+          if (loaded) return;
+          loaded = true;
+          ['https://www.googletagmanager.com/gtm.js?id=GTM-NQVRBQTN','https://www.googletagmanager.com/gtag/js?id=G-T8BZFFCMHX'].forEach(function(src){
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = src;
+            document.head.appendChild(s);
+          });
+        }
+        ['pointerdown','scroll','keydown','touchstart'].forEach(function(ev){
+          window.addEventListener(ev, loadTags, { once: true, passive: true });
+        });
+        window.addEventListener('load', function(){
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(function(){ setTimeout(loadTags, 2500); }, { timeout: 4000 });
+          } else {
+            setTimeout(loadTags, 3500);
+          }
+        }, { once: true });
+      })();
     </script>
     <link rel="icon" href="/favicon.ico" />
     <link rel="sitemap" type="application/xml" title="XML Sitemap" href="https://overseastravelsassistance.com/sitemap.xml" />
     <link rel="alternate" type="text/markdown" title="LLMs Guide" href="https://overseastravelsassistance.com/llms.txt" />
     <link rel="mcp-server-card" type="application/json" href="https://overseastravelsassistance.com/.well-known/mcp/server-card.json" />
     <link rel="webmcp" type="application/javascript" href="/webmcp.js" />
-    <script src="/webmcp.js"></script>
+    <!-- Zero-latency WebMCP registration (immediately exposes tools to in-browser agents on parse) -->
+    <script>
+      (function(){
+        try{
+          var reg=new Map(),ls=new Set();
+          function notify(){try{var e=new Event('toolchange');ls.forEach(function(f){try{f(e);}catch(_){}});}catch(_){}}
+          var fallback={
+            registerTool:function(t,o){if(!t||!t.name)return;reg.set(t.name,t);if(o&&o.signal&&o.signal.addEventListener){o.signal.addEventListener('abort',function(){reg.delete(t.name);notify();},{once:true});}notify();},
+            unregisterTool:function(n){if(reg.delete(n))notify();},
+            provideContext:function(c){reg.clear();if(c&&Array.isArray(c.tools))c.tools.forEach(function(t){if(t&&t.name)reg.set(t.name,t);});notify();},
+            clearContext:function(){reg.clear();notify();},
+            getTools:function(){return Array.from(reg.values());},
+            addEventListener:function(t,f){if(t==='toolchange'&&typeof f==='function')ls.add(f);},
+            removeEventListener:function(t,f){if(t==='toolchange')ls.delete(f);}
+          };
+          var ctx=(typeof document!=='undefined'&&document.modelContext)||navigator.modelContext||fallback;
+          try{if(typeof document!=='undefined'&&!document.modelContext)Object.defineProperty(document,'modelContext',{configurable:true,enumerable:true,writable:true,value:ctx});}catch(_){}
+          try{if(!navigator.modelContext)Object.defineProperty(navigator,'modelContext',{configurable:true,enumerable:true,writable:true,value:ctx});}catch(_){}
+          var core=[
+            {name:'list_expedition_packages',description:'List Himalayan treks, Kailash Mansarovar Yatra 2027-28 routes, and Pure Veg/Jain Nepal tour packages with USD tariffs.',inputSchema:{type:'object',additionalProperties:false,properties:{category:{type:'string',enum:['all','treks','kailash','indianTours']}}},execute:function(i){return fetch('/api/packages').then(function(r){return r.json();}).then(function(d){var c=i&&i.category?String(i.category):'all';var o=c==='treks'?{treks:d.treks}:c==='kailash'?{kailashYatra:d.kailashYatra}:c==='indianTours'?{indianTours:d.indianTours}:d;return{content:[{type:'text',text:JSON.stringify(o,null,2)}],structuredContent:o};});}},
+            {name:'get_contact_info',description:'Get 24/7 India (Sitamarhi) and Nepal (Kathmandu) WhatsApp hotlines, email, and Govt. of India registration details.',inputSchema:{type:'object',additionalProperties:false,properties:{}},execute:function(){return fetch('/api/health').then(function(r){return r.json();}).then(function(d){return{content:[{type:'text',text:JSON.stringify(d,null,2)}],structuredContent:d};});}},
+            {name:'get_exchange_rates',description:'Fetch reference exchange rates for USD, INR, NPR, EUR, GBP, and AUD.',inputSchema:{type:'object',additionalProperties:false,properties:{}},execute:function(){return fetch('/api/rates').then(function(r){return r.json();}).then(function(d){return{content:[{type:'text',text:JSON.stringify(d,null,2)}],structuredContent:d};});}},
+            {name:'submit_travel_inquiry',description:'Submit a custom Nepal trekking, Kailash Mansarovar Yatra 2027-28, or Indian Darshan inquiry.',inputSchema:{type:'object',additionalProperties:false,required:['name','phone'],properties:{name:{type:'string'},phone:{type:'string'},email:{type:'string'},service:{type:'string'},notes:{type:'string'}}},execute:function(i){return fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(i||{})}).then(function(r){return r.json();}).then(function(d){return{content:[{type:'text',text:JSON.stringify(d,null,2)}],structuredContent:d};});}}
+          ];
+          var targets=[];
+          if(typeof document!=='undefined'&&document.modelContext)targets.push(document.modelContext);
+          if(navigator.modelContext&&targets.indexOf(navigator.modelContext)===-1)targets.push(navigator.modelContext);
+          targets.forEach(function(mc){
+            if(typeof mc.registerTool==='function'){
+              core.forEach(function(t){try{mc.registerTool(t);}catch(_){}});
+            }else if(typeof mc.provideContext==='function'){
+              try{mc.provideContext({tools:core});}catch(_){}
+            }
+          });
+        }catch(_){}
+      })();
+    </script>
+    <script src="/webmcp.js" defer></script>
     
     <!-- Primary Page Title & Meta -->
     <title>Overseas Travel Assistance Nepal | Treks &amp; Kailash Yatra</title>

@@ -14,6 +14,7 @@ export default defineConfig(() => {
       target: 'es2022',
       cssCodeSplit: true,
       cssMinify: true,
+      modulePreload: { polyfill: false },
       chunkSizeWarningLimit: 550,
       rolldownOptions: {
         output: {

@@ -1173,7 +1173,7 @@ Contact: overseastourandtravels70@gmail.com | +91 9157655752
     case "/muktinath-jomsom-yatra":
       return `# Muktinath & Jomsom Sacred Darshan (6 Days)
 
-- **Tariff**: $399 USD (was $420)
+- **Tariff**: $399 USD
 - **Highlights**: 108 Mukti Dhara spouts, Tatopani hot springs, Pokhara lakeside, pure veg/Jain meals, and Indian Passport or Voter ID entry.
 - **URL**: https://overseastravelsassistance.com/muktinath-jomsom-yatra
 `;
@@ -1387,7 +1387,7 @@ export function injectQuery(url) {
         res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
         res.setHeader("Content-Signal", "search=yes, ai-input=yes, ai-train=yes");
         res.setHeader("Link", AGENT_DISCOVERY_LINKS);
-        res.setHeader("X-Robots-Tag", "noindex, follow");
+        res.setHeader("X-Robots-Tag", getRobotsHeader(req, "index, follow"));
         return res.status(200).send(html);
       } catch (err) {
         return next(err);
@@ -1457,7 +1457,7 @@ export function injectQuery(url) {
       res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
       res.setHeader("Content-Signal", "search=yes, ai-input=yes, ai-train=yes");
       res.setHeader("Link", AGENT_DISCOVERY_LINKS);
-      res.setHeader("X-Robots-Tag", "noindex, follow");
+      res.setHeader("X-Robots-Tag", getRobotsHeader(req, "index, follow"));
       return res.status(200).send(html);
     });
     app.get(["/standalone.html", "/code.html"], (req, res) => {

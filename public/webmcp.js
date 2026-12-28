@@ -285,7 +285,7 @@
           estimatedTotal: Math.round(perPerson * count * 100) / 100,
           basePriceUSD: pkg.priceUSD,
           pageUrl: 'https://overseastravelsassistance.com' + pkg.path,
-          note: 'Reference estimate. Contact WhatsApp +91 9157655752 or +977 9812117278 for group discounts and exact departure dates.',
+          note: 'Reference estimate. Contact WhatsApp +91 9157655752 or +977 9812117278 for group quotes and exact departure dates.',
         });
       },
     },

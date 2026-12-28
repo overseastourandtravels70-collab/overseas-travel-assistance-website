@@ -127,6 +127,7 @@ export const Hero: React.FC<HeroProps> = ({
                 height={1000}
                 loading="eager"
                 decoding="async"
+                fetchPriority="low"
                 referrerPolicy="no-referrer"
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
               />
