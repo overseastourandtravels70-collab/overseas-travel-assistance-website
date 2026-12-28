@@ -258,7 +258,7 @@ app.get("/sitemap.xml", (req, res) => {
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>${baseUrl}/images/everest-base-camp-ridge.jpg</image:loc>
+      <image:loc>${baseUrl}/assets/aistudio/1_from-kathmandu-15-day-everest-base-camp-kala-patthar-trek-2_da89f4c5.jpg</image:loc>
       <image:title>Everest Base Camp &amp; Kala Patthar Trek (14 Days, 5,545m)</image:title>
     </image:image>
   </url>

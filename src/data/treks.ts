@@ -17,8 +17,9 @@ export const treks: Trek[] = [
     "priceUSD": 1300,
     "isFeatured": true,
     "badge": "Physician Accompanied Protocol",
-    "image": heroEverestImg,
+    "image": "/assets/aistudio/1_from-kathmandu-15-day-everest-base-camp-kala-patthar-trek-2_da89f4c5.jpg",
     "gallery": [
+      "/assets/aistudio/1_from-kathmandu-15-day-everest-base-camp-kala-patthar-trek-2_da89f4c5.jpg",
       heroEverestImg,
       "/assets/aistudio/OIP_edb5d56b.webp",
       "/images/thorong-la-pass.webp"
