@@ -153,41 +153,50 @@
     };
   }
 
-  function ensureContexts() {
-    var existingDoc = typeof document !== 'undefined' ? document.modelContext : null;
-    var existingNav = navigator.modelContext || null;
-    var shared = existingDoc || existingNav || createSharedContext();
+  function getNativeContexts() {
+    var targets = [];
+    try {
+      if (typeof navigator !== 'undefined' && navigator.modelContext) {
+        targets.push(navigator.modelContext);
+      }
+    } catch (e) {}
+    try {
+      if (
+        typeof document !== 'undefined' &&
+        document.modelContext &&
+        targets.indexOf(document.modelContext) === -1
+      ) {
+        targets.push(document.modelContext);
+      }
+    } catch (e) {}
+    return targets;
+  }
 
-    if (typeof document !== 'undefined' && !existingDoc) {
-      try {
+  function ensureFallbackContextIfEmpty() {
+    var targets = getNativeContexts();
+    if (targets.length > 0) return targets;
+    var shared = createSharedContext();
+    try {
+      if (typeof document !== 'undefined' && !document.modelContext) {
         Object.defineProperty(document, 'modelContext', {
           configurable: true,
           enumerable: true,
           writable: true,
           value: shared,
         });
-      } catch (e) {}
-    }
-
-    if (!existingNav) {
-      try {
+      }
+    } catch (e) {}
+    try {
+      if (!navigator.modelContext) {
         Object.defineProperty(navigator, 'modelContext', {
           configurable: true,
           enumerable: true,
           writable: true,
           value: shared,
         });
-      } catch (e) {}
-    }
-
-    var targets = [];
-    if (typeof document !== 'undefined' && document.modelContext) {
-      targets.push(document.modelContext);
-    }
-    if (navigator.modelContext && targets.indexOf(navigator.modelContext) === -1) {
-      targets.push(navigator.modelContext);
-    }
-    return targets;
+      }
+    } catch (e) {}
+    return getNativeContexts();
   }
 
   var baseTools = [
@@ -542,52 +551,107 @@
     },
   ];
 
+  var tracked =
+    window.__OTA_WEBMCP_REGISTERED__ || (window.__OTA_WEBMCP_REGISTERED__ = new WeakMap());
+
   function registerAll(mc, tools) {
     if (!mc) return;
+    var seen = tracked.get(mc);
+    if (!seen) {
+      seen = new Set();
+      tracked.set(mc, seen);
+    }
     if (typeof mc.registerTool === 'function') {
-      var existingNames = new Set();
       if (typeof mc.getTools === 'function') {
         try {
           var current = mc.getTools() || [];
           current.forEach(function (t) {
-            if (t && typeof t.name === 'string') existingNames.add(t.name);
+            if (t && typeof t.name === 'string') seen.add(t.name);
           });
         } catch (e) {}
       }
       tools.forEach(function (tool) {
-        if (existingNames.has(tool.name) && typeof mc.unregisterTool === 'function') {
-          try {
-            mc.unregisterTool(tool.name);
-          } catch (e) {}
-        }
-        try {
-          mc.registerTool(tool);
-        } catch (e) {
-          try {
-            mc.registerTool({
+        if (!tool || seen.has(tool.name)) return;
+        var cleanTool = {
+          name: tool.name,
+          description: tool.description,
+          inputSchema: tool.inputSchema,
+          execute: tool.execute,
+        };
+        var withReadOnly = tool.annotations && typeof tool.annotations.readOnlyHint === 'boolean'
+          ? {
               name: tool.name,
               description: tool.description,
               inputSchema: tool.inputSchema,
+              annotations: { readOnlyHint: tool.annotations.readOnlyHint },
               execute: tool.execute,
-            });
+            }
+          : cleanTool;
+        try {
+          var res = mc.registerTool(withReadOnly);
+          seen.add(tool.name);
+          if (res && typeof res.catch === 'function') {
+            res.catch(function () {});
+          }
+        } catch (e) {
+          try {
+            var res2 = mc.registerTool(cleanTool);
+            seen.add(tool.name);
+            if (res2 && typeof res2.catch === 'function') {
+              res2.catch(function () {});
+            }
           } catch (e2) {}
         }
       });
       return;
     }
-    if (typeof mc.provideContext === 'function') {
+    if (typeof mc.provideContext === 'function' && seen.size === 0) {
       try {
-        mc.provideContext({ tools: tools });
+        var provideRes = mc.provideContext({
+          tools: tools.map(function (t) {
+            return {
+              name: t.name,
+              description: t.description,
+              inputSchema: t.inputSchema,
+              execute: t.execute,
+            };
+          }),
+        });
+        tools.forEach(function (t) {
+          seen.add(t.name);
+        });
+        if (provideRes && typeof provideRes.catch === 'function') {
+          provideRes.catch(function () {});
+        }
       } catch (e) {}
     }
   }
 
-  var contexts = ensureContexts();
-  contexts.forEach(function (mc) {
-    registerAll(mc, baseTools);
-  });
+  function runRegistration(allowFallback) {
+    var contexts = allowFallback ? ensureFallbackContextIfEmpty() : getNativeContexts();
+    contexts.forEach(function (mc) {
+      registerAll(mc, baseTools);
+    });
+  }
 
   window.__OTA_WEBMCP_BASE_TOOLS__ = baseTools;
+  runRegistration(false);
+  if (typeof document !== 'undefined') {
+    document.addEventListener(
+      'DOMContentLoaded',
+      function () {
+        runRegistration(false);
+      },
+      { once: true }
+    );
+  }
+  window.addEventListener(
+    'load',
+    function () {
+      runRegistration(true);
+    },
+    { once: true }
+  );
   try {
     window.dispatchEvent(new CustomEvent('webmcp:ready', { detail: { count: baseTools.length } }));
   } catch (e) {}

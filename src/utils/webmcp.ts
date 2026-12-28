@@ -545,48 +545,79 @@ const buildWebMcpTools = (options: WebMcpRegistrationOptions): WebMcpToolDefinit
   },
 ];
 
+function getSharedTracker(): WeakMap<object, Set<string>> {
+  const win = window as unknown as { __OTA_WEBMCP_REGISTERED__?: WeakMap<object, Set<string>> };
+  if (!win.__OTA_WEBMCP_REGISTERED__) {
+    win.__OTA_WEBMCP_REGISTERED__ = new WeakMap<object, Set<string>>();
+  }
+  return win.__OTA_WEBMCP_REGISTERED__;
+}
+
 function applyToolsToContext(
   mc: NonNullable<Navigator['modelContext']>,
   tools: WebMcpToolDefinition[]
 ) {
+  const tracked = getSharedTracker();
+  let seen = tracked.get(mc);
+  if (!seen) {
+    seen = new Set<string>();
+    tracked.set(mc, seen);
+  }
   if (typeof mc.registerTool === 'function') {
-    const existingNames = new Set<string>();
     if (typeof mc.getTools === 'function') {
       try {
         for (const t of mc.getTools() || []) {
-          if (t && typeof t.name === 'string') existingNames.add(t.name);
+          if (t && typeof t.name === 'string') seen.add(t.name);
         }
       } catch {
         // Ignore if getTools throws
       }
     }
     for (const tool of tools) {
-      if (existingNames.has(tool.name) && typeof mc.unregisterTool === 'function') {
-        try {
-          mc.unregisterTool(tool.name);
-        } catch {
-          // Ignore if unregister fails
-        }
-      }
+      if (seen.has(tool.name)) continue;
+      const cleanTool: WebMcpToolDefinition = {
+        name: tool.name,
+        description: tool.description,
+        inputSchema: tool.inputSchema,
+        execute: tool.execute,
+      };
+      const withReadOnly: WebMcpToolDefinition =
+        tool.annotations && typeof tool.annotations.readOnlyHint === 'boolean'
+          ? {
+              ...cleanTool,
+              annotations: { readOnlyHint: tool.annotations.readOnlyHint },
+            }
+          : cleanTool;
       try {
-        mc.registerTool(tool);
+        const res = mc.registerTool(withReadOnly) as unknown as Promise<unknown> | void;
+        seen.add(tool.name);
+        if (res && typeof res.catch === 'function') res.catch(() => {});
       } catch {
         try {
-          mc.registerTool({
-            name: tool.name,
-            description: tool.description,
-            inputSchema: tool.inputSchema,
-            execute: tool.execute,
-          });
+          const res2 = mc.registerTool(cleanTool) as unknown as Promise<unknown> | void;
+          seen.add(tool.name);
+          if (res2 && typeof res2.catch === 'function') res2.catch(() => {});
         } catch {
-          // Ignore duplicate tool errors in locked contexts
+          // Ignore duplicate or locked context errors
         }
       }
     }
     return;
   }
-  if (typeof mc.provideContext === 'function') {
-    mc.provideContext({ tools });
+  if (typeof mc.provideContext === 'function' && seen.size === 0) {
+    try {
+      const cleanTools = tools.map((t) => ({
+        name: t.name,
+        description: t.description,
+        inputSchema: t.inputSchema,
+        execute: t.execute,
+      }));
+      const res = mc.provideContext({ tools: cleanTools }) as unknown as Promise<unknown> | void;
+      for (const t of cleanTools) seen.add(t.name);
+      if (res && typeof res.catch === 'function') res.catch(() => {});
+    } catch {
+      // Ignore locked context errors
+    }
   }
 }
 
@@ -598,75 +629,24 @@ export function registerWebMcpTools(options: WebMcpRegistrationOptions): () => v
   const tools = buildWebMcpTools(options);
 
   try {
-    const existingDoc = typeof document !== 'undefined' ? document.modelContext : undefined;
-    const existingNav = navigator.modelContext;
-    if (!existingDoc && !existingNav) {
-      const registered = new Map<string, WebMcpToolDefinition>();
-      const listeners = new Set<(evt: Event) => void>();
-      const notify = () => {
-        const evt = new Event('toolchange');
-        listeners.forEach((fn) => {
-          try {
-            fn(evt);
-          } catch {
-            // ignore
-          }
-        });
-      };
-      const shared = {
-        provideContext: (ctx: { tools: WebMcpToolDefinition[] }) => {
-          registered.clear();
-          for (const tool of ctx.tools) registered.set(tool.name, tool);
-          notify();
-        },
-        registerTool: (tool: WebMcpToolDefinition, opts?: { signal?: AbortSignal }) => {
-          registered.set(tool.name, tool);
-          opts?.signal?.addEventListener(
-            'abort',
-            () => {
-              registered.delete(tool.name);
-              notify();
-            },
-            { once: true }
-          );
-          notify();
-        },
-        unregisterTool: (name: string) => {
-          if (registered.delete(name)) notify();
-        },
-        clearContext: () => {
-          registered.clear();
-          notify();
-        },
-        getTools: () => Array.from(registered.values()),
-        addEventListener: (type: string, listener: (evt: Event) => void) => {
-          if (type === 'toolchange') listeners.add(listener);
-        },
-        removeEventListener: (type: string, listener: (evt: Event) => void) => {
-          if (type === 'toolchange') listeners.delete(listener);
-        },
-      };
-      if (typeof document !== 'undefined') {
-        Object.defineProperty(document, 'modelContext', {
-          configurable: true,
-          enumerable: true,
-          writable: true,
-          value: shared,
-        });
-      }
-      Object.defineProperty(navigator, 'modelContext', {
-        configurable: true,
-        enumerable: true,
-        writable: true,
-        value: shared,
-      });
+    let existingNav: Navigator['modelContext'];
+    let existingDoc: Document['modelContext'];
+    try {
+      existingNav = navigator.modelContext;
+    } catch {
+      existingNav = undefined;
+    }
+    try {
+      existingDoc = typeof document !== 'undefined' ? document.modelContext : undefined;
+    } catch {
+      existingDoc = undefined;
     }
 
-    if (typeof document !== 'undefined' && document.modelContext) {
-      applyToolsToContext(document.modelContext, tools);
+    if (existingNav) {
+      applyToolsToContext(existingNav, tools);
     }
-    if (navigator.modelContext && navigator.modelContext !== document.modelContext) {
-      applyToolsToContext(navigator.modelContext, tools);
+    if (existingDoc && existingDoc !== existingNav) {
+      applyToolsToContext(existingDoc, tools);
     }
     window.dispatchEvent(new CustomEvent('webmcp:ready', { detail: { count: tools.length } }));
   } catch {

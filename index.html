@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preload" as="image" type="image/webp" imagesrcset="/images/hero-everest-480.webp 480w, /images/hero-everest-768.webp 768w, /images/hero-everest-960.webp 960w, /images/hero-everest-1376.webp 1376w" imagesizes="100vw" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href="/images/hero-everest-768.webp" imagesrcset="/images/hero-everest-480.webp 480w, /images/hero-everest-768.webp 768w, /images/hero-everest-960.webp 960w, /images/hero-everest-1376.webp 1376w" imagesizes="100vw" fetchpriority="high" />
     <meta name="google-site-verification" content="GvpJhVKnArrWbDNoXMo2ut0PXdsgaOo6Mfg4pasuHUg" />
     <meta name="google-site-verification" content="Pwnre1I6qypa952S5dVJ_paSfJRdzqCLtmkqzsaTSAI" />
     <!-- Google Tag Manager & GA4 (deferred until first interaction or idle for 0ms TBT) -->
@@ -43,40 +43,57 @@
     <link rel="alternate" type="text/markdown" title="LLMs Guide" href="https://overseastravelsassistance.com/llms.txt" />
     <link rel="mcp-server-card" type="application/json" href="https://overseastravelsassistance.com/.well-known/mcp/server-card.json" />
     <link rel="webmcp" type="application/javascript" href="/webmcp.js" />
-    <!-- Zero-latency WebMCP registration (immediately exposes tools to in-browser agents on parse) -->
+    <!-- Zero-latency WebMCP registration (pure spec, non-invasive, handles sync/async/late modelContext) -->
     <script>
       (function(){
         try{
-          var reg=new Map(),ls=new Set();
-          function notify(){try{var e=new Event('toolchange');ls.forEach(function(f){try{f(e);}catch(_){}});}catch(_){}}
-          var fallback={
-            registerTool:function(t,o){if(!t||!t.name)return;reg.set(t.name,t);if(o&&o.signal&&o.signal.addEventListener){o.signal.addEventListener('abort',function(){reg.delete(t.name);notify();},{once:true});}notify();},
-            unregisterTool:function(n){if(reg.delete(n))notify();},
-            provideContext:function(c){reg.clear();if(c&&Array.isArray(c.tools))c.tools.forEach(function(t){if(t&&t.name)reg.set(t.name,t);});notify();},
-            clearContext:function(){reg.clear();notify();},
-            getTools:function(){return Array.from(reg.values());},
-            addEventListener:function(t,f){if(t==='toolchange'&&typeof f==='function')ls.add(f);},
-            removeEventListener:function(t,f){if(t==='toolchange')ls.delete(f);}
-          };
-          var ctx=(typeof document!=='undefined'&&document.modelContext)||navigator.modelContext||fallback;
-          try{if(typeof document!=='undefined'&&!document.modelContext)Object.defineProperty(document,'modelContext',{configurable:true,enumerable:true,writable:true,value:ctx});}catch(_){}
-          try{if(!navigator.modelContext)Object.defineProperty(navigator,'modelContext',{configurable:true,enumerable:true,writable:true,value:ctx});}catch(_){}
           var core=[
             {name:'list_expedition_packages',description:'List Himalayan treks, Kailash Mansarovar Yatra 2027-28 routes, and Pure Veg/Jain Nepal tour packages with USD tariffs.',inputSchema:{type:'object',additionalProperties:false,properties:{category:{type:'string',enum:['all','treks','kailash','indianTours']}}},execute:function(i){return fetch('/api/packages').then(function(r){return r.json();}).then(function(d){var c=i&&i.category?String(i.category):'all';var o=c==='treks'?{treks:d.treks}:c==='kailash'?{kailashYatra:d.kailashYatra}:c==='indianTours'?{indianTours:d.indianTours}:d;return{content:[{type:'text',text:JSON.stringify(o,null,2)}],structuredContent:o};});}},
             {name:'get_contact_info',description:'Get 24/7 India (Sitamarhi) and Nepal (Kathmandu) WhatsApp hotlines, email, and Govt. of India registration details.',inputSchema:{type:'object',additionalProperties:false,properties:{}},execute:function(){return fetch('/api/health').then(function(r){return r.json();}).then(function(d){return{content:[{type:'text',text:JSON.stringify(d,null,2)}],structuredContent:d};});}},
             {name:'get_exchange_rates',description:'Fetch reference exchange rates for USD, INR, NPR, EUR, GBP, and AUD.',inputSchema:{type:'object',additionalProperties:false,properties:{}},execute:function(){return fetch('/api/rates').then(function(r){return r.json();}).then(function(d){return{content:[{type:'text',text:JSON.stringify(d,null,2)}],structuredContent:d};});}},
             {name:'submit_travel_inquiry',description:'Submit a custom Nepal trekking, Kailash Mansarovar Yatra 2027-28, or Indian Darshan inquiry.',inputSchema:{type:'object',additionalProperties:false,required:['name','phone'],properties:{name:{type:'string'},phone:{type:'string'},email:{type:'string'},service:{type:'string'},notes:{type:'string'}}},execute:function(i){return fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(i||{})}).then(function(r){return r.json();}).then(function(d){return{content:[{type:'text',text:JSON.stringify(d,null,2)}],structuredContent:d};});}}
           ];
-          var targets=[];
-          if(typeof document!=='undefined'&&document.modelContext)targets.push(document.modelContext);
-          if(navigator.modelContext&&targets.indexOf(navigator.modelContext)===-1)targets.push(navigator.modelContext);
-          targets.forEach(function(mc){
-            if(typeof mc.registerTool==='function'){
-              core.forEach(function(t){try{mc.registerTool(t);}catch(_){}});
-            }else if(typeof mc.provideContext==='function'){
-              try{mc.provideContext({tools:core});}catch(_){}
+          var tracked=window.__OTA_WEBMCP_REGISTERED__||(window.__OTA_WEBMCP_REGISTERED__=new WeakMap());
+          function regOne(mc,t){
+            var s=tracked.get(mc);
+            if(!s){s=new Set();tracked.set(mc,s);}
+            if(s.has(t.name))return;
+            if(typeof mc.getTools==='function'){
+              try{
+                var ex=mc.getTools();
+                if(Array.isArray(ex)&&ex.some(function(x){return x&&x.name===t.name;})){s.add(t.name);return;}
+              }catch(_){}
             }
-          });
+            try{
+              var res=mc.registerTool(t);
+              s.add(t.name);
+              if(res&&typeof res.catch==='function'){res.catch(function(){});}
+            }catch(_){}
+          }
+          function tryRegister(){
+            var targets=[];
+            try{if(typeof navigator!=='undefined'&&navigator.modelContext)targets.push(navigator.modelContext);}catch(_){}
+            try{if(typeof document!=='undefined'&&document.modelContext&&targets.indexOf(document.modelContext)===-1)targets.push(document.modelContext);}catch(_){}
+            targets.forEach(function(mc){
+              if(typeof mc.registerTool==='function'){
+                core.forEach(function(t){regOne(mc,t);});
+              }else if(typeof mc.provideContext==='function'){
+                var s=tracked.get(mc);
+                if(!s){s=new Set();tracked.set(mc,s);}
+                if(s.size===0){
+                  try{
+                    var r=mc.provideContext({tools:core});
+                    core.forEach(function(t){s.add(t.name);});
+                    if(r&&typeof r.catch==='function'){r.catch(function(){});}
+                  }catch(_){}
+                }
+              }
+            });
+          }
+          window.__OTA_WEBMCP_CORE__=core;
+          tryRegister();
+          document.addEventListener('DOMContentLoaded',tryRegister,{once:true});
+          window.addEventListener('load',tryRegister,{once:true});
         }catch(_){}
       })();
     </script>

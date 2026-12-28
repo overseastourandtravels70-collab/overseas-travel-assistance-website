@@ -127,3 +127,11 @@ Options -Indexes
     Header set X-Robots-Tag "noindex, nofollow"
   </IfModule>
 </FilesMatch>
+
+<FilesMatch "^webmcp\.js$">
+  ForceType application/javascript
+  <IfModule mod_headers.c>
+    Header set Content-Type "application/javascript; charset=utf-8"
+    Header set Access-Control-Allow-Origin "*"
+  </IfModule>
+</FilesMatch>
