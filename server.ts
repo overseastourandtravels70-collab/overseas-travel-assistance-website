@@ -188,7 +188,7 @@ app.use((req, res, next) => {
     const rawQuery = qIdx >= 0 ? req.originalUrl.slice(qIdx) : '';
     let cleanPath = rawPath.replace(/\/index\.html$/i, '') || '/';
     if (cleanPath === '/legal') cleanPath = '/terms';
-    if (/^\/(about|contact|privacy-policy|terms|guides|everest-base-camp-trek|kailash-mansarovar-yatra|muktinath-jomsom-yatra|jain-vegetarian-tours|annapurna-circuit-trek|manaslu-circuit-trek|pashupatinath-pokhara-tour|sitemap\.html)\/$/.test(cleanPath)) {
+    if (/^\/(about|contact|privacy-policy|terms|guides|nepal-travel-checklist|everest-base-camp-trek|kailash-mansarovar-yatra|muktinath-jomsom-yatra|jain-vegetarian-tours|annapurna-circuit-trek|manaslu-circuit-trek|pashupatinath-pokhara-tour|sitemap\.html)\/$/.test(cleanPath)) {
       cleanPath = cleanPath.slice(0, -1);
     } else if (/^\/guides\/[a-z0-9-]+\/$/.test(cleanPath)) {
       cleanPath = cleanPath.slice(0, -1);
@@ -296,7 +296,7 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
     return res.redirect(301, `${targetBase}/sitemap.xml`);
   }
   const baseUrl = CANONICAL_SITE_URL;
-  const lastmod = '2026-12-25';
+  const lastmod = '2026-12-29';
   const host = getRequestHost(req);
 
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
@@ -496,6 +496,22 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
     <lastmod>${lastmod}</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/nepal-travel-checklist</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>${baseUrl}/preview-card.jpg</image:loc>
+      <image:title>Free Nepal &amp; Kailash Pre-Departure Travel Checklist</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>${baseUrl}/sitemap.html</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>${baseUrl}/terms</loc>
@@ -1354,6 +1370,8 @@ Contact: overseastourandtravels70@gmail.com | +91 9157655752
       return `# Manaslu Circuit Remote Expedition (15 Days)\n\n- **Tariff**: $950 USD\n- **Max Altitude**: 5,160m (Larkya La Pass)\n- **Highlights**: Restricted Area Permit handling (min. 2 trekkers), satellite InReach comms, Samagaun & Birendra Lake.\n- **URL**: https://overseastravelsassistance.com/manaslu-circuit-trek\n`;
     case '/pashupatinath-pokhara-tour':
       return `# Pashupatinath, Kathmandu & Pokhara Family Tours\n\n- **5-Day Family Holiday**: $315 USD\n- **7-Day Everest Panorama Luxury View**: $560 USD\n- **Highlights**: Private AC vehicle, Maha Aarti, Sarangkot sunrise, Phewa Lake, Indian Voter ID welcome.\n- **URL**: https://overseastravelsassistance.com/pashupatinath-pokhara-tour\n`;
+    case '/nepal-travel-checklist':
+      return `# Free Nepal & Kailash Pre-Departure Travel Checklist\n\nInteractive checklist generator for Muktinath, Pashupatinath, Kailash Mansarovar Yatra 2027–28, Everest Base Camp, and Annapurna/Manaslu treks. Covers entry documents (Indian Passport/Voter ID vs international VoA), INR 100/200 & UPI currency tips, Pure Veg/Jain dining prep, altitude medical items, and packing gear — shareable via WhatsApp with zero sign-up.\n\n- **URL**: https://overseastravelsassistance.com/nepal-travel-checklist\n`;
     default:
       return readPublicOrDistText('llms.txt') || '# Overseas Travel Assistance Nepal\n\nhttps://overseastravelsassistance.com/\n';
   }
@@ -1426,6 +1444,7 @@ async function startServer() {
     { route: '/guides/indian-tourists-nepal-entry-documents', file: path.join('guides', 'indian-tourists-nepal-entry-documents', 'index.html') },
     { route: '/guides/everest-base-camp-training-gear-checklist', file: path.join('guides', 'everest-base-camp-training-gear-checklist', 'index.html') },
     { route: '/guides/post-trek-ayurveda-sound-healing-recovery', file: path.join('guides', 'post-trek-ayurveda-sound-healing-recovery', 'index.html') },
+    { route: '/nepal-travel-checklist', file: path.join('nepal-travel-checklist', 'index.html') },
     { route: '/about', file: path.join('about', 'index.html') },
     { route: '/contact', file: path.join('contact', 'index.html') },
     { route: '/privacy-policy', file: path.join('privacy-policy', 'index.html') },
